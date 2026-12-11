@@ -43,6 +43,8 @@ func (h *Handler) handleApiRoot(w http.ResponseWriter, r *http.Request) {
 			{"path": "/api/search_events", "method": "POST", "description": "Record a search query (analytics)."},
 			{"path": "/api/pwa_install_events", "method": "POST", "description": "Record a PWA install (analytics)."},
 			{"path": "/api/contributions", "method": "POST", "description": "Submit a user contribution."},
+			{"path": "/api/checklists", "method": "GET", "description": "List the approved \"Read before you do\" checklists."},
+			{"path": "/api/checklists", "method": "POST", "description": "Suggest a checklist (registered students; published after admin approval)."},
 		},
 	}
 

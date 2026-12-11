@@ -59,6 +59,7 @@ func main() {
 		ContributionService: services.ContributionService,
 		ExtraSectionService: services.ExtraSectionService,
 		ServiceService:      services.ServiceService,
+		ChecklistService:    services.ChecklistService,
 		Logger:              logger.With("component", "api"),
 	})
 	if err != nil {

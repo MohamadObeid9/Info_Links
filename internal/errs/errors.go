@@ -89,6 +89,17 @@ var (
 	ErrContributionInvalidStatus = errors.New("status must be pending, approved, or rejected")
 )
 
+var (
+	ErrChecklistNotFound      = errors.New("checklist not found")
+	ErrChecklistInvalidID     = errors.New("invalid checklist id")
+	ErrChecklistTitleRequired = errors.New("checklist title is required")
+	ErrChecklistTooLong       = errors.New("checklist title, description or an item is too long")
+	ErrChecklistInvalidItems  = errors.New("checklist needs 1-30 items, each with text, at most 30 sub-items, and http(s) links")
+	ErrChecklistInvalidStatus = errors.New("status must be pending, approved, or rejected")
+	ErrChecklistInvalidOrder  = errors.New("checklist order must be between 0 and 9999")
+	ErrChecklistPatchEmpty    = errors.New("checklist update has no fields")
+)
+
 // Common Errors
 var (
 	ErrDatabaseDown                 = errors.New("db is down")

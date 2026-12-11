@@ -53,6 +53,8 @@ Browsing never does. Search, filter, and look through courses without signing up
 | Report a broken link | Yes |
 | Contribute a new resource | Yes |
 | Send feedback | Yes |
+| Read and tick checklists | No |
+| Suggest a checklist | Yes |
 
 When you try one of these without an account, a short signup form appears and the action continues right after you finish.
 
@@ -69,6 +71,7 @@ When you try one of these without an account, a short signup form appears and th
 - **Community services** — discover student businesses and tutoring listed by admins
 - **Tips** — link-type badges, starring courses, promoting a service, and contributing via the [Telegram guide](https://t.me/Info_Links_Contributing_Guide)
 - **Feedback** — rate the platform (1–5 stars) by category
+- **Checklists ("Read before you do")** — what to prepare before the DELF, the Licence, or the Master. Each checklist starts collapsed; open the one you need and tick items as you go (ticks stay on your device). Students can suggest a new checklist, and it shows to everyone once an admin approves it
 - **PWA** — installable with offline service worker support
 - **SEO pages** — server-rendered course and program pages for search engines
 
@@ -82,6 +85,7 @@ When you try one of these without an account, a short signup form appears and th
 4. **Services** — manage community listings (title, owner, category, links, trial/active/frozen status). Renew, freeze, or unfreeze from the same tab. Expired trials freeze automatically.
 5. **Analytics** — unique students per range alongside visit counts and top clicked links; export JSON when needed. Includes top community services by opens.
 6. **Students** — browse every registered student, search by name, and open one to see their full history.
+7. **Checklists** — review checklists students suggest (shown with the sender's handle): **approve** to publish, **reject** to keep it out of view, or **edit** first. Admins can also write checklists directly, unpublish them, set their order, and delete them.
 
 Admin login is unchanged and stays separate from student accounts: admins sign in with Supabase credentials, students never do.
 
@@ -118,6 +122,7 @@ Counting is done in the database rather than in the browser, so the dashboard st
 - Sender handle on contributions, reports, and feedback
 - Contribution, report, and feedback review workflows
 - Community services CRUD with trial/renew/freeze workflows
+- Checklist review (approve / reject / edit) and direct checklist CRUD with ordering
 - JWT-secured admin panel via the Go API
 - Extra resources sections beyond regular courses
 

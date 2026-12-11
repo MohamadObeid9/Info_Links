@@ -39,6 +39,7 @@ type handlerTestDeps struct {
 	extraSection *fakeExtraSectionService
 	extraLink    *fakeExtraLinkService
 	service      *fakeServiceService
+	checklist    *fakeChecklistService
 }
 
 type testHandlerOption func(*handlerTestDeps)
@@ -88,6 +89,9 @@ func withExtraSection(s *fakeExtraSectionService) testHandlerOption {
 func withExtraLink(s *fakeExtraLinkService) testHandlerOption {
 	return func(d *handlerTestDeps) { d.extraLink = s }
 }
+func withChecklist(s *fakeChecklistService) testHandlerOption {
+	return func(d *handlerTestDeps) { d.checklist = s }
+}
 
 // testHandler builds a Handler for HTTP tests. Pass only the fakes you care about;
 // omitted services get empty defaults that satisfy NewHandler.
@@ -109,6 +113,7 @@ func testHandler(t *testing.T, opts ...testHandlerOption) *Handler {
 		extraSection: &fakeExtraSectionService{},
 		extraLink:    &fakeExtraLinkService{},
 		service:      &fakeServiceService{},
+		checklist:    &fakeChecklistService{},
 	}
 	for _, opt := range opts {
 		opt(&deps)
@@ -133,6 +138,7 @@ func testHandler(t *testing.T, opts ...testHandlerOption) *Handler {
 		ExtraSectionService: deps.extraSection,
 		ExtraLinkService:    deps.extraLink,
 		ServiceService:      deps.service,
+		ChecklistService:    deps.checklist,
 	})
 	if err != nil {
 		t.Fatalf("NewHandler: %v", err)
