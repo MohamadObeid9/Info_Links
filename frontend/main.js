@@ -14,6 +14,7 @@ import "./js/views.js";
 import "./js/modals.js";
 import "./js/session.js";
 import "./js/services.js";
+import "./js/checklists.js";
 import { initPwaInstall } from "./js/pwa-install.js";
 
 // --- EVENT ROUTER (Professional Event Delegation) ---
@@ -144,6 +145,9 @@ document.addEventListener("click", (e) => {
         break;
       case "submitFeedback":
         window.submitFeedback();
+        break;
+      case "openSuggestChecklist":
+        window.openSuggestChecklist();
         break;
       case "logout":
         window.logout();

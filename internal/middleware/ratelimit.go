@@ -178,7 +178,7 @@ func routeClassFor(r *http.Request, jwtSecret string) routeClass {
 		switch p {
 		case "/api/users/guest", "/api/users/register", "/api/users/login":
 			return classIdentity
-		case "/api/contributions", "/api/reports", "/api/feedback":
+		case "/api/contributions", "/api/reports", "/api/feedback", "/api/checklists":
 			return classWriteUser
 		}
 	}

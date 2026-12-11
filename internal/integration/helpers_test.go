@@ -49,6 +49,7 @@ TRUNCATE TABLE
 	years,
 	programs,
 	services,
+	checklists,
 	users
 RESTART IDENTITY CASCADE
 `
@@ -119,6 +120,7 @@ func newTestHandler(t *testing.T, dbClient *database.Client) *api.Handler {
 		ContributionService: deps.ContributionService,
 		ExtraSectionService: deps.ExtraSectionService,
 		ServiceService:      deps.ServiceService,
+		ChecklistService:    deps.ChecklistService,
 		Logger:              logger,
 	})
 	if err != nil {
@@ -152,4 +154,9 @@ func newContentRepo(t *testing.T, db *sql.DB) repository.ContentRepository {
 func newServiceRepo(t *testing.T, db *sql.DB) repository.ServiceRepository {
 	t.Helper()
 	return repository.NewPostgresServiceRepository(db)
+}
+
+func newChecklistRepo(t *testing.T, db *sql.DB) repository.ChecklistRepository {
+	t.Helper()
+	return repository.NewPostgresChecklistRepository(db)
 }

@@ -309,6 +309,8 @@ func TestRouteClassFor(t *testing.T) {
 		{http.MethodPost, "/api/contributions", classWriteUser},
 		{http.MethodPost, "/api/reports", classWriteUser},
 		{http.MethodPost, "/api/feedback", classWriteUser},
+		{http.MethodPost, "/api/checklists", classWriteUser},
+		{http.MethodGet, "/api/checklists", classDefault},
 		{http.MethodGet, "/api/content", classDefault},
 		{http.MethodPost, "/api/page_views", classDefault},
 	}

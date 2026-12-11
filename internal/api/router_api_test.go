@@ -100,6 +100,10 @@ func TestRouterAdminRoutesRequireAuth(t *testing.T) {
 		{http.MethodPost, "/api/admin/services/1/renew"},
 		{http.MethodPost, "/api/admin/services/1/freeze"},
 		{http.MethodPost, "/api/admin/services/1/unfreeze"},
+		{http.MethodGet, "/api/admin/checklists"},
+		{http.MethodPost, "/api/admin/checklists"},
+		{http.MethodPatch, "/api/admin/checklists/1"},
+		{http.MethodDelete, "/api/admin/checklists/1"},
 	}
 
 	for i, rt := range routes {

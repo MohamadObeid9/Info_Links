@@ -32,6 +32,7 @@ type Handler struct {
 	extraSectionService extraSectionService
 	extraLinkService    extraLinkService
 	serviceService      serviceService
+	checklistService    checklistService
 }
 
 type Dependencies struct {
@@ -53,6 +54,7 @@ type Dependencies struct {
 	ExtraSectionService extraSectionService
 	ExtraLinkService    extraLinkService
 	ServiceService      serviceService
+	ChecklistService    checklistService
 }
 
 type dbPinger interface {
@@ -140,6 +142,15 @@ type extraLinkService interface {
 	Delete(ctx context.Context, idStr string) error
 }
 
+type checklistService interface {
+	ListPublic(ctx context.Context) ([]models.Checklist, error)
+	List(ctx context.Context, limit int, offset int, q string, status string) ([]models.Checklist, error)
+	Submit(ctx context.Context, checklist models.Checklist, userID int) error
+	Create(ctx context.Context, checklist models.Checklist) error
+	Update(ctx context.Context, patch models.ChecklistPatch, idStr string) error
+	Delete(ctx context.Context, idStr string) error
+}
+
 type serviceService interface {
 	List(ctx context.Context, limit int, offset int, q string) ([]models.Service, error)
 	Get(ctx context.Context, idStr string) (models.Service, error)
@@ -223,6 +234,10 @@ func NewHandler(deps Dependencies) (*Handler, error) {
 		return nil, fmt.Errorf("service service is required")
 	}
 
+	if deps.ChecklistService == nil {
+		return nil, fmt.Errorf("checklist service is required")
+	}
+
 	newHandler := Handler{
 		db:                  deps.DB,
 		logger:              deps.Logger,
@@ -242,6 +257,7 @@ func NewHandler(deps Dependencies) (*Handler, error) {
 		contributionService: deps.ContributionService,
 		extraSectionService: deps.ExtraSectionService,
 		serviceService:      deps.ServiceService,
+		checklistService:    deps.ChecklistService,
 		httpClient:          http.DefaultClient,
 	}
 

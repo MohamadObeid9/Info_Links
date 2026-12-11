@@ -76,10 +76,12 @@ func registerPublicRoutes(mux *http.ServeMux, h *Handler, cfg config.Config) {
 
 	mux.HandleFunc("GET /api/services", h.handleGetServices)
 	mux.HandleFunc("POST /api/service_clicks", h.skipForAdmin(middleware.RequireUser(jwtSecret, h.handlePostServiceClick)))
+
+	mux.HandleFunc("GET /api/checklists", h.handleGetChecklists)
+	mux.HandleFunc("POST /api/checklists", middleware.RequireRegisteredUser(jwtSecret, h.handlePostChecklist))
 }
 
 func registerAdminRoutes(mux *http.ServeMux, h *Handler, jwtSecret string) {
-
 	mux.HandleFunc("GET /api/admin/page_views", middleware.RequireAdmin(jwtSecret, h.handleAdminGetPageViews))
 	mux.HandleFunc("GET /api/admin/link_clicks", middleware.RequireAdmin(jwtSecret, h.handleAdminGetLinkClicks))
 
@@ -126,6 +128,11 @@ func registerAdminRoutes(mux *http.ServeMux, h *Handler, jwtSecret string) {
 	mux.HandleFunc("POST /api/admin/services/{id}/renew", middleware.RequireAdmin(jwtSecret, h.handleAdminRenewService))
 	mux.HandleFunc("POST /api/admin/services/{id}/freeze", middleware.RequireAdmin(jwtSecret, h.handleAdminFreezeService))
 	mux.HandleFunc("POST /api/admin/services/{id}/unfreeze", middleware.RequireAdmin(jwtSecret, h.handleAdminUnfreezeService))
+
+	mux.HandleFunc("GET /api/admin/checklists", middleware.RequireAdmin(jwtSecret, h.handleAdminGetChecklists))
+	mux.HandleFunc("POST /api/admin/checklists", middleware.RequireAdmin(jwtSecret, h.handleAdminPostChecklist))
+	mux.HandleFunc("PATCH /api/admin/checklists/{id}", middleware.RequireAdmin(jwtSecret, h.handleAdminPatchChecklist))
+	mux.HandleFunc("DELETE /api/admin/checklists/{id}", middleware.RequireAdmin(jwtSecret, h.handleAdminDeleteChecklist))
 }
 
 func metricsHandler(cfg config.Config) http.Handler {
@@ -229,7 +236,7 @@ func newStaticFileHandler(staticDir string) http.Handler {
 
 func isSPAPath(path string) bool {
 	switch path {
-	case "/", "/report-submit", "/feedback", "/about", "/admin-gate", "/admin":
+	case "/", "/report-submit", "/feedback", "/about", "/checklists", "/admin-gate", "/admin":
 		return true
 	default:
 		return false
