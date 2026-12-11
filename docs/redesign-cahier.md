@@ -1,6 +1,6 @@
 # Frontend redesign entry: "Cahiers"
 
-**Live preview: https://infolinks-redesign.vercel.app**
+**Live preview: https://infolinks.rachadghanem.com** (also at https://infolinks-redesign.vercel.app)
 
 A redesign of the public student pages for the frontend redesign competition, built from the brief and the `infolinks-backup-2026-12-04.json` dataset.
 
