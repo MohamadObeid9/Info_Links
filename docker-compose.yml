@@ -73,6 +73,8 @@ services:
             - frontend/node_modules/
             - .git/
             - frontend/dist/
+            - frontend-cahier/node_modules/
+            - frontend-cahier/dist/
             - db/migrations/
 
 volumes:

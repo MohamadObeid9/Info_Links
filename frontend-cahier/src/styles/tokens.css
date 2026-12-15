@@ -1,0 +1,94 @@
+:root {
+  --paper: #ffffff;
+  --paper-2: #f3f5fb;
+  --grid-minor: rgba(58, 108, 222, 0.17);
+  --grid-major: rgba(40, 88, 214, 0.4);
+  --grid-vertical: rgba(146, 72, 204, 0.26);
+
+  --ink: #1532c6;
+  --ink-2: #0b1f8c;
+  --text: #0e1116;
+  --muted: #3f4656;
+  --margin: #e1251b;
+  --marker: #ffe600;
+  --postit: #ffe14d;
+  --line: #0e1116;
+  --outline: #0e1116;
+  --field-soft: #7d8bb2;
+  --star: #9a6700;
+  --pen: #c41d14;
+  --on-ink: #ffffff;
+
+  --cover-blue: #1f4fe0;
+  --cover-red: #e3271b;
+  --cover-green: #0a8f50;
+  --cover-violet: #6f37d8;
+  --cover-yellow: #ffc61a;
+  --cover-orange: #ff7417;
+  --cover-graphite: #2b2f38;
+  --cover-teal: #008f8f;
+  --cover-pink: #e23d84;
+
+  --tg: #1a78b4;
+  --gd: #188038;
+  --gc: #965800;
+  --ot: #3f4656;
+
+  --display: "Bricolage Grotesque Variable", "Cairo Variable", "Readex Pro Variable", system-ui, sans-serif;
+  --font: "Readex Pro Variable", "Cairo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat Variable", "Aref Ruqaa", cursive;
+
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.125rem;
+  --fs-xl: 1.3125rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 3rem;
+  --fs-5xl: 4.5rem;
+
+  --margin-col: 6rem;
+  --gutter: 1.5rem;
+  --mast-h: 8.5rem;
+  --measure: 70ch;
+  --shadow: 6px 6px 0 var(--line);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0c1330;
+  --paper-2: #131c40;
+  --grid-minor: rgba(120, 160, 255, 0.08);
+  --grid-major: rgba(120, 160, 255, 0.22);
+  --grid-vertical: rgba(190, 140, 255, 0.14);
+
+  --ink: #8fb0ff;
+  --ink-2: #c3d3ff;
+  --text: #f2f4fb;
+  --muted: #b9c1da;
+  --margin: #ff5a4e;
+  --line: #000000;
+  --outline: #c9d2ee;
+  --field-soft: #5a69ad;
+  --star: #f0b429;
+  --pen: #ff6f62;
+  --on-ink: #0c1330;
+
+  --tg: #4cb3ec;
+  --gd: #45b369;
+  --gc: #e3a23a;
+  --ot: #9aa3c2;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --margin-col: 3.5rem;
+    --gutter: 1rem;
+    --mast-h: 7.5rem;
+    --shadow: 4px 4px 0 var(--line);
+  }
+}

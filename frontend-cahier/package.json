@@ -1,0 +1,27 @@
+{
+  "name": "infolinks-frontend-cahier",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Info Links student frontend, the \"Cahiers\" redesign.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/cairo": "^5.3.1",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/readex-pro": "^5.3.1",
+    "@fontsource/aref-ruqaa": "^5.3.1"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "vite": "^6.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

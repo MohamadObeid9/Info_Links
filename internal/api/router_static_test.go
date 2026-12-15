@@ -52,6 +52,8 @@ func TestStaticHandler_spaPathsReturn200(t *testing.T) {
 		"/feedback",
 		"/about",
 		"/report-submit",
+		"/tips",
+		"/checklists",
 		"/admin-gate",
 		"/admin",
 	} {
@@ -131,6 +133,86 @@ func TestStaticHandler_assetCacheControl(t *testing.T) {
 			}
 			if cc := rr.Header().Get("Cache-Control"); cc != tt.want {
 				t.Fatalf("Cache-Control: got %q want %q", cc, tt.want)
+			}
+		})
+	}
+}
+
+func writeStaticFiles(t *testing.T, files map[string]string) {
+	t.Helper()
+	for path, body := range files {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestStaticHandler_cahierServesStudentPagesAndKeepsAdmin(t *testing.T) {
+	frontendDir := t.TempDir()
+	cahierDir := t.TempDir()
+	writeStaticFiles(t, map[string]string{
+		filepath.Join(frontendDir, "index.html"):                  "<html>admin app</html>",
+		filepath.Join(frontendDir, "assets", "admin-AbCdEf12.js"): "admin js",
+		filepath.Join(frontendDir, "assets", "favicon-32x32.png"): "png",
+		filepath.Join(cahierDir, "index.html"):                    "<html>cahier app</html>",
+		filepath.Join(cahierDir, "assets", "index-GhIjKl34.js"):   "cahier js",
+		filepath.Join(cahierDir, "sw.js"):                         "cahier sw",
+		filepath.Join(frontendDir, "sw.js"):                       "old sw",
+	})
+	handler := newStaticFileHandler(frontendDir, cahierDir)
+
+	tests := []struct {
+		path string
+		code int
+		body string
+	}{
+		{path: "/", code: http.StatusOK, body: "cahier app"},
+		{path: "/tips", code: http.StatusOK, body: "cahier app"},
+		{path: "/checklists", code: http.StatusOK, body: "cahier app"},
+		{path: "/report-submit", code: http.StatusOK, body: "cahier app"},
+		{path: "/feedback", code: http.StatusOK, body: "cahier app"},
+		{path: "/admin", code: http.StatusOK, body: "admin app"},
+		{path: "/admin-gate", code: http.StatusOK, body: "admin app"},
+		{path: "/assets/index-GhIjKl34.js", code: http.StatusOK, body: "cahier js"},
+		{path: "/assets/admin-AbCdEf12.js", code: http.StatusOK, body: "admin js"},
+		{path: "/assets/favicon-32x32.png", code: http.StatusOK, body: "png"},
+		{path: "/sw.js", code: http.StatusOK, body: "cahier sw"},
+		{path: "/assets/missing-file.js", code: http.StatusNotFound},
+		{path: "/assets", code: http.StatusNotFound},
+		{path: "/course/nfa031", code: http.StatusNotFound},
+	}
+	for _, tt := range tests {
+		t.Run(tt.path, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, tt.path, nil)
+			rr := httptest.NewRecorder()
+			handler.ServeHTTP(rr, req)
+			if rr.Code != tt.code {
+				t.Fatalf("status: got %d want %d", rr.Code, tt.code)
+			}
+			if tt.body != "" && !strings.Contains(rr.Body.String(), tt.body) {
+				t.Fatalf("body: got %q want it to contain %q", rr.Body.String(), tt.body)
+			}
+		})
+	}
+}
+
+func TestStaticHandler_withoutCahierServesFrontendEverywhere(t *testing.T) {
+	frontendDir := t.TempDir()
+	writeStaticFiles(t, map[string]string{
+		filepath.Join(frontendDir, "index.html"): "<html>current app</html>",
+	})
+	handler := newStaticFileHandler(frontendDir, "")
+
+	for _, path := range []string{"/", "/tips", "/admin"} {
+		t.Run(path, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, path, nil)
+			rr := httptest.NewRecorder()
+			handler.ServeHTTP(rr, req)
+			if rr.Code != http.StatusOK || !strings.Contains(rr.Body.String(), "current app") {
+				t.Fatalf("got %d %q", rr.Code, rr.Body.String())
 			}
 		})
 	}

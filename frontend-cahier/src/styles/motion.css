@@ -1,0 +1,155 @@
+:root {
+  --ease-drop: cubic-bezier(0.2, 0.85, 0.25, 1.18);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes il-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-4deg);
+  }
+}
+
+@keyframes il-open {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(-34deg);
+  }
+}
+
+@keyframes il-open-rtl {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(34deg);
+  }
+}
+
+@keyframes il-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-3deg);
+  }
+}
+
+@keyframes il-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes il-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(-10deg);
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes il-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes il-write-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes il-stick {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) rotate(-8deg) scale(1.06);
+  }
+}
+
+@keyframes il-tab {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(2) { --i: 1; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(3) { --i: 2; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(4) { --i: 3; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(5) { --i: 4; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(6) { --i: 5; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(7) { --i: 6; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(8) { --i: 7; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(9) { --i: 8; }
+:is(.notebooks, .slims, .courses, .pick-semesters, .card-grid, .checklists, .side-list) > :nth-child(n + 10) { --i: 9; }
+
+:is([data-enter="first"], [data-enter="page"]) .notebook {
+  animation: il-drop 0.5s var(--ease-drop) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+:is([data-enter="first"], [data-enter="page"]) .slim {
+  animation: il-drop 0.42s var(--ease-drop) backwards;
+  animation-delay: calc(260ms + var(--i, 0) * 50ms);
+}
+
+:is([data-enter="first"], [data-enter="page"]) .cover-inner {
+  transform-origin: left center;
+  animation: il-open 0.55s var(--ease-out) backwards;
+}
+
+[dir="rtl"] :is([data-enter="first"], [data-enter="page"]) .cover-inner {
+  transform-origin: right center;
+  animation-name: il-open-rtl;
+}
+
+:is([data-enter="first"], [data-enter="page"]) .cover-inner .etiquette {
+  animation: il-pop 0.32s var(--ease-drop) 0.22s backwards;
+}
+
+[data-enter="page"] .tab[aria-current="page"] {
+  animation: il-tab 0.22s var(--ease-out);
+}
+
+[data-enter] .sheet::before {
+  transform-origin: top;
+  animation: il-draw 0.7s var(--ease-out) backwards;
+}
+
+[data-enter] .numeral {
+  animation: il-stamp 0.4s var(--ease-out) 0.18s backwards;
+}
+
+[data-enter] .course {
+  animation: il-write 0.45s ease-out backwards;
+  animation-delay: calc(0.2s + var(--i, 0) * 45ms);
+}
+
+[dir="rtl"] [data-enter] .course {
+  animation-name: il-write-rtl;
+}
+
+[data-enter] .sem-pick {
+  animation: il-drop 0.4s var(--ease-drop) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+[data-enter] :is(.company, .checklist) {
+  animation: il-drop 0.45s var(--ease-drop) backwards;
+  animation-delay: calc(0.15s + var(--i, 0) * 60ms);
+}
+
+[data-enter] .card-grid > .service {
+  animation: il-stick 0.45s var(--ease-drop) backwards;
+  animation-delay: calc(0.15s + var(--i, 0) * 70ms);
+}
+
+[data-enter="first"] .side-list > .service {
+  animation: il-stick 0.45s var(--ease-drop) backwards;
+  animation-delay: calc(0.35s + var(--i, 0) * 90ms);
+}
