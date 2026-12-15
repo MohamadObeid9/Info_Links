@@ -27,18 +27,18 @@ const (
 
 	// Sign-in cannot claim the guest row (that name already belongs to a student),
 	// so activity is moved across and the empty guest is deleted.
-	lockGuestForAdoptQuery      = `SELECT id FROM users WHERE id = $1 AND is_guest = true FOR UPDATE`
-	reassignPageViewsQuery      = `UPDATE page_views SET user_id = $2 WHERE user_id = $1`
-	reassignLinkClicksQuery     = `UPDATE link_clicks SET user_id = $2 WHERE user_id = $1`
-	reassignReportsQuery        = `UPDATE reports SET user_id = $2 WHERE user_id = $1`
-	reassignContributionsQuery  = `UPDATE contributions SET user_id = $2 WHERE user_id = $1`
-	reassignFeedbackQuery       = `UPDATE feedback SET user_id = $2 WHERE user_id = $1`
-	reassignFavoriteEventsQuery = `UPDATE favorite_events SET user_id = $2 WHERE user_id = $1`
+	lockGuestForAdoptQuery        = `SELECT id FROM users WHERE id = $1 AND is_guest = true FOR UPDATE`
+	reassignPageViewsQuery        = `UPDATE page_views SET user_id = $2 WHERE user_id = $1`
+	reassignLinkClicksQuery       = `UPDATE link_clicks SET user_id = $2 WHERE user_id = $1`
+	reassignReportsQuery          = `UPDATE reports SET user_id = $2 WHERE user_id = $1`
+	reassignContributionsQuery    = `UPDATE contributions SET user_id = $2 WHERE user_id = $1`
+	reassignFeedbackQuery         = `UPDATE feedback SET user_id = $2 WHERE user_id = $1`
+	reassignFavoriteEventsQuery   = `UPDATE favorite_events SET user_id = $2 WHERE user_id = $1`
 	reassignSearchEventsQuery     = `UPDATE search_events SET user_id = $2 WHERE user_id = $1`
 	reassignBrowseEventsQuery     = `UPDATE browse_events SET user_id = $2 WHERE user_id = $1`
 	reassignServiceClicksQuery    = `UPDATE service_clicks SET user_id = $2 WHERE user_id = $1`
 	reassignPwaInstallEventsQuery = `UPDATE pwa_install_events SET user_id = $2 WHERE user_id = $1`
-	deleteGuestQuery            = `DELETE FROM users WHERE id = $1 AND is_guest = true`
+	deleteGuestQuery              = `DELETE FROM users WHERE id = $1 AND is_guest = true`
 	// Cascades page_views / search / browse for those guests; registered rows are untouched.
 	deleteStaleGuestsQuery = `DELETE FROM users WHERE is_guest = true AND last_seen_at < $1`
 	// Admin delete: only registered students. Related analytics cascade; reports /

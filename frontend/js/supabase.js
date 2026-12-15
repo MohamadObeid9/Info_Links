@@ -172,15 +172,42 @@ async function sbLogout() {
   localStorage.removeItem("infolinks_token");
 }
 
-function _visitDay() {
-  const d = new Date();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${m}-${day}`;
+// One page_view per user per cooldown. sessionStorage+calendar-day was too weak:
+// visibilitychange/pageshow, uid going anon→real, and per-tab storage caused dozens
+// of POSTs for one sitting. localStorage + user id + TTL survives tab focus churn.
+const VISIT_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour
+const PV_TRACKED_KEY = "pv_tracked";
+
+function _readVisitGuard() {
+  try {
+    const raw = localStorage.getItem(PV_TRACKED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const id = Number(parsed?.id);
+    const at = Number(parsed?.at);
+    if (!Number.isFinite(id) || !Number.isFinite(at)) return null;
+    return { id, at };
+  } catch (e) {
+    return null;
+  }
 }
 
-function _visitGuardKey(uid) {
-  return `${uid == null ? "anon" : uid}:${_visitDay()}`;
+function _writeVisitGuard(uid) {
+  try {
+    localStorage.setItem(PV_TRACKED_KEY, JSON.stringify({ id: uid, at: Date.now() }));
+  } catch (e) { /* private mode */ }
+}
+
+function clearVisitGuard() {
+  try {
+    localStorage.removeItem(PV_TRACKED_KEY);
+    sessionStorage.removeItem("pv_tracked"); // legacy key
+  } catch (e) { /* private mode */ }
+}
+
+function _visitRecentlyTracked(uid) {
+  const prev = _readVisitGuard();
+  return Boolean(prev && prev.id === uid && Date.now() - prev.at < VISIT_COOLDOWN_MS);
 }
 
 let _visitInflight = null;
@@ -188,26 +215,20 @@ let _visitInflight = null;
 async function trackVisit() {
   if (AppState.adminLoggedIn) return;
   if (!AppState.studentToken) return;
+  // Wait for a real user id so we never record as "anon" then again after profile load.
   const uid = AppState.studentUser?.id;
-  const key = _visitGuardKey(uid);
-  let tracked = "";
-  try {
-    tracked = sessionStorage.getItem("pv_tracked") || "";
-  } catch (e) { /* private mode */ }
-  // Once per user per local calendar day. A tab left open overnight, or restored
-  // by the browser, still records the next day. Extra rows the same day collapse
-  // in analytics (one person per day).
-  if (tracked === key) return;
+  if (uid == null) return;
+  if (_visitRecentlyTracked(uid)) return;
   if (_visitInflight) return _visitInflight;
   _visitInflight = (async () => {
     try {
+      // Re-check after awaiting other callers — profile/bootstrap can race.
+      if (_visitRecentlyTracked(uid)) return;
       await apiRequest(`/api/page_views`, {
         method: "POST",
         body: { page: "home" },
       });
-      try {
-        sessionStorage.setItem("pv_tracked", key);
-      } catch (e) { /* private mode */ }
+      _writeVisitGuard(uid);
     } catch (e) {
       if (e?.status === 401) window.onStudentTokenRejected?.();
     } finally {
@@ -220,9 +241,7 @@ async function trackVisit() {
 function markVisitRecordedToday() {
   const uid = AppState.studentUser?.id;
   if (uid == null) return;
-  try {
-    sessionStorage.setItem("pv_tracked", _visitGuardKey(uid));
-  } catch (e) { /* private mode */ }
+  _writeVisitGuard(uid);
 }
 
 function trackLinkClick(linkId, linkKind = "link", programId = null) {
@@ -308,6 +327,7 @@ window.sbAuth = sbAuth;
 window.sbLogout = sbLogout;
 window.trackVisit = trackVisit;
 window.markVisitRecordedToday = markVisitRecordedToday;
+window.clearVisitGuard = clearVisitGuard;
 window.trackLinkClick = trackLinkClick;
 window.trackSearch = trackSearch;
 window.flushSearch = flushSearch;
@@ -328,6 +348,7 @@ export {
   sbAuth,
   sbLogout,
   trackVisit,
+  clearVisitGuard,
   trackLinkClick,
   trackSearch,
   flushSearch,

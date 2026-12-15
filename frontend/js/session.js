@@ -56,10 +56,10 @@ function _forgetStudentIdentity() {
   } catch (e) { }
 }
 
-/** Clear once-per-tab analytics guards so a new guest identity can record activity. */
+/** Clear once-per-identity analytics guards so a new guest can record activity. */
 function _clearSessionAnalyticsGuards() {
+  window.clearVisitGuard?.();
   try {
-    sessionStorage.removeItem("pv_tracked");
     sessionStorage.removeItem("browse_year");
     sessionStorage.removeItem("browse_list");
   } catch (e) { }
