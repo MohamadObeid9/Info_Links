@@ -55,7 +55,7 @@ HTTP request
 
 The Go server also:
 
-- Serves the built frontend from `frontend/dist` (or `frontend/` source in local dev when `dist/` is absent)
+- Serves the built frontend from `frontend/dist` (or `frontend/` source in local dev when `dist/` is absent). When `frontend-cahier/dist` is built, the student pages (`/`, `/tips`, `/checklists`, `/report-submit`, `/feedback`, `/about`) come from it instead, and `/admin` and `/admin-gate` stay on `frontend/`
 - Renders SSR SEO pages for `/course/{code}`, `/program/{slug}`, `/courses`, sitemap, and robots.txt
 - Exposes a JSON API under `/api/*` — see `GET /api` for a live endpoint directory
 - Shuts down gracefully on `SIGTERM`/`SIGINT` (waits for in-flight requests, then closes the DB pool)
@@ -89,7 +89,8 @@ info_links/
 │   ├── models/           # Shared domain types
 │   ├── device/           # User-Agent → phone/laptop classification
 │   └── errs/             # Sentinel errors
-├── frontend/             # Vanilla JS SPA (Vite for dev/build)
+├── frontend/             # Vanilla JS SPA (Vite for dev/build), admin panel included
+├── frontend-cahier/      # "Cahiers" redesign of the student pages (Vite)
 ├── db/
 │   ├── migrations/       # Versioned Postgres schema (golang-migrate + schema.sql snapshot)
 │   └── README.md         # How to apply migrations locally and in CI
@@ -223,6 +224,7 @@ docker run --rm -p 8080:8080 --env-file .env infolinks:local
 go test -race ./cmd/... ./internal/...
 golangci-lint run ./cmd/... ./internal/...
 cd frontend && npm ci && npm run lint && npm test && npm run build
+cd frontend-cahier && npm ci && npm test && npm run build
 docker build -t infolinks:local .
 ```
 
@@ -235,7 +237,7 @@ migrate -path db/migrations -database "$INTEGRATION_DATABASE_URL" up
 go test -tags=integration -race ./internal/integration/...
 ```
 
-CI runs on every push/PR: Go build, unit tests with coverage, Postgres migrations, integration tests, golangci-lint, govulncheck, frontend lint/test/build, and `docker build`. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+CI runs on every push/PR: Go build, unit tests with coverage, Postgres migrations, integration tests, golangci-lint, govulncheck, frontend lint/test/build, frontend-cahier test/build, and `docker build`. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 `main` is branch-protected — all CI jobs must pass before merge. Render deploys only after those checks pass.
 
@@ -254,7 +256,7 @@ Single Docker web service on [Render](https://render.com):
 | **Domains** | [infolinks.app](https://infolinks.app), www.infolinks.app |
 | **CDN** | Cloudflare in front of Render |
 
-The [Dockerfile](Dockerfile) is multi-stage: Node builds `frontend/dist`, Go compiles the server, final image runs on distroless as non-root. CI runs the same `docker build` before Render deploys — what is tested is what ships.
+The [Dockerfile](Dockerfile) is multi-stage: Node builds `frontend/dist` and `frontend-cahier/dist`, Go compiles the server, final image runs on distroless as non-root. CI runs the same `docker build` before Render deploys — what is tested is what ships.
 
 On deploy, Render sends `SIGTERM`. The server stops accepting new connections, drains in-flight requests (10s budget), stops the stale-guest cleanup ticker, then closes the database pool.
 
@@ -274,6 +276,7 @@ Set environment variables in the Render dashboard (see [`.env.example`](.env.exa
 | [`docs/user-guide.md`](docs/user-guide.md) | Student and admin walkthrough |
 | [`docs/roadmap.md`](docs/roadmap.md) | Milestones and planned work |
 | [`frontend/README.md`](frontend/README.md) | Frontend layout |
+| [`frontend-cahier/README.md`](frontend-cahier/README.md) | The "Cahiers" student frontend |
 | [DEV — origin story](https://dev.to/mohamadobeid9/i-built-a-free-course-resource-platform-for-my-university-heres-the-real-story-1645) | How Info Links started |
 | [DEV — Go rebuild](https://dev.to/mohamadobeid9/from-supabase-only-to-production-go-month-1-of-rebuilding-info-links-3a4p) | Backend migration write-up |
 

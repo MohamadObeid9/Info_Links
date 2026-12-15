@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Info Links — CNAM Liban course materials</title>
+    <meta
+      name="description"
+      content="Every course, every link: TD, cours, past exams and sessions for ISSAE-Cnam Liban computer science students, organised by program, year and semester."
+    />
+    <meta name="theme-color" content="#1532C6" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("il.theme");
+          var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          var l = localStorage.getItem("il.lang") || "en";
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="masthead"></header>
+    <div class="frame">
+      <main id="main" tabindex="-1"></main>
+      <aside class="sidebar" id="sidebar" aria-label="Community"></aside>
+    </div>
+    <footer class="foot" id="foot"></footer>
+    <div id="modal-root"></div>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

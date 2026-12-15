@@ -6,6 +6,13 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
+FROM node:24-alpine AS frontend-cahier
+WORKDIR /app/frontend-cahier
+COPY frontend-cahier/package*.json ./
+RUN npm ci
+COPY frontend-cahier/ ./
+RUN npm run build
+
 # --- go build ---
 FROM golang:1.26-alpine AS builder
 WORKDIR /app
@@ -20,6 +27,7 @@ FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /
 COPY --from=builder /server /server
 COPY --from=builder /app/frontend/dist /frontend/dist
+COPY --from=frontend-cahier /app/frontend-cahier/dist /frontend-cahier/dist
 EXPOSE 8080
 USER nonroot:nonroot
 ENTRYPOINT ["/server"]
