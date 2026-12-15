@@ -3,7 +3,7 @@
 Centralized course resource hub for CNAM Lebanon CS students — **50+ courses**, **300+ active users**, served by a **production Go API** .
 
 [![CI](https://github.com/MohamadObeid9/Info_Links/actions/workflows/ci.yml/badge.svg)](https://github.com/MohamadObeid9/Info_Links/actions/workflows/ci.yml)
-![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MohamadObeid9/Info_Links)
 
@@ -14,7 +14,8 @@ Centralized course resource hub for CNAM Lebanon CS students — **50+ courses**
 ```bash
 git clone https://github.com/MohamadObeid9/Info_Links.git && cd Info_Links
 cp .env.example .env   # fill DATABASE_URL, JWT_SECRET, Supabase keys
-go run ./cmd/server    # → http://localhost:8080
+make                   # list every project command
+make dev               # Postgres + migrate + seed + Air + Vite → http://localhost:5173
 ```
 
 ## Overview
@@ -30,7 +31,7 @@ Using the app? See the [user guide](docs/user-guide.md).
 | Layer | Technology |
 |-------|------------|
 | **Frontend** | HTML5, CSS3, Vanilla JavaScript, Vite |
-| **Backend** | Go 1.26 (`net/http`, no web framework) |
+| **Backend** | Go 1.27 (`net/http`, no web framework) |
 | **Database** | PostgreSQL via Supabase |
 | **Auth** | Supabase Auth at login → app-issued JWT for admin routes |
 | **Observability** | `slog`, Prometheus `/metrics`, Grafana, `/healthz`, `/readyz` |
@@ -111,7 +112,7 @@ info_links/
 ### Prerequisites
 
 - **Git**
-- **Go 1.26+** ([go.mod](go.mod))
+- **Go 1.27+** ([go.mod](go.mod))
 - **Node.js 20+** (frontend build and Vite dev server)
 - **Supabase project** with a Postgres connection string
 - **Docker & Docker Compose v2.22+** (optional, for containerized dev)
@@ -138,14 +139,14 @@ Copy [`.env.example`](.env.example) to `.env` and fill in:
 **Fastest path** — no frontend build needed (serves `frontend/` source):
 
 ```bash
-go run ./cmd/server
+make run    # or: make dev (Air)
 ```
 
 **Production-like assets** — includes PWA manifest and service worker:
 
 ```bash
-cd frontend && npm ci && npm run build && cd ..
-go run ./cmd/server
+make frontend-install frontend-build
+make run
 ```
 
 Open [http://localhost:8080](http://localhost:8080).
@@ -158,60 +159,54 @@ Pick the workflow that matches what you're changing.
 
 | Goal | Command |
 |------|---------|
-| Fastest dev loop | `air` + `npm run dev` (see below) |
-| API work, single port | `go run ./cmd/server` |
-| Full stack in Docker, auto-rebuild | `make watch` or `docker compose up --watch` |
-| First run / Dockerfile changed | `make rebuild` or `docker compose up --build` |
-| Verify container builds once | `make build` or `docker compose build` |
-| Match CI image build | `docker build -t infolinks:local .` |
-| Restart existing containers | `make up` or `docker compose up` |
+| List all Make targets | `make` / `make help` |
+| Full local stack (DB + API + Vite) | `make dev` |
+| API only (no Vite) | `make run` |
+| Full stack in Docker, auto-rebuild | `make docker-watch` |
+| First run / Dockerfile changed | `make docker-rebuild` |
+| Verify Compose images | `make docker-build` |
+| Match CI image build | `make docker-image` |
+| Restart existing containers | `make docker-up` |
+| Local CI before push | `make ci` (Postgres on `:5432`) |
 
 ### Native (recommended for daily coding)
 
-**Terminal 1** — Go API on port 8080:
+One terminal covers the full stack (Postgres, migrate, seed, Air, Vite):
 
 ```bash
-go run ./cmd/server
-# or, for Go hot reload:
-air
+make dev
+# → http://localhost:5173  (frontend HMR; proxies /api + SEO to :8080)
+# → http://localhost:8080  (Go API / Air)
+# Ctrl+C stops Air + Vite; Postgres stays up — make docker-down to stop it
 ```
 
-**Terminal 2** — Vite dev server on port 5173 (proxies `/api` and SEO routes to 8080):
-
-```bash
-cd frontend && npm ci && npm run dev
-# → http://localhost:5173
-```
-
-Use **5173** while editing HTML/CSS/JS. Fastest feedback loop.
+API-only (no Vite): `make run`. Frontend-only against an already-running API: `make frontend-dev`.
 
 ### Docker (local app + local Postgres)
 
 Requires Docker Compose v2.22+ (for `watch`). Starts Postgres, applies `db/migrations`, seeds `db/test-data.json` if the DB is empty, then the app.
 
 ```bash
-make up
-# or: COMPOSE_DISABLE_ENV_FILE=1 docker compose up
+make docker-up
 # → http://localhost:8080
 ```
 
-Seeding uses `-if-empty` so later `up` does not wipe local edits. Wipe and re-seed with `docker compose down -v` then `up` again.
+Seeding uses `-if-empty` so later `docker-up` does not wipe local edits. Wipe and re-seed with `make docker-reset`.
 
-`COMPOSE_DISABLE_ENV_FILE=1` stops Compose from treating `$` in `.env` (for example a Supabase password) as a variable. The app still loads `.env` with `format: raw`. Or run `make up`.
+`COMPOSE_DISABLE_ENV_FILE=1` (set by the Makefile) stops Compose from treating `$` in `.env` (for example a Supabase password) as a variable. The app still loads `.env` with `format: raw`.
 
-`APP_ENV=development` uses `LOCAL_DATABASE_URL` pointing at the `db` service. `.env` still supplies JWT and Supabase Auth keys. Postgres is published on host `5432` as well (`postgres://postgres:postgres@localhost:5432/infolinks?sslmode=disable`) for `air` / `go run` against the same local database.
+`APP_ENV=development` uses `LOCAL_DATABASE_URL` pointing at the `db` service. `.env` still supplies JWT and Supabase Auth keys. Postgres is published on host `5432` as well (`postgres://postgres:postgres@localhost:5432/infolinks?sslmode=disable`) for `make dev` / `make run` against the same local database — or start only the DB with `make docker-db`.
 
 **Watch (rebuild app on file changes):**
 
 ```bash
-make watch
-# or: COMPOSE_DISABLE_ENV_FILE=1 docker compose up --watch
+make docker-watch
 ```
 
 **Build image only (same as CI):**
 
 ```bash
-docker build -t infolinks:local .
+make docker-image
 docker run --rm -p 8080:8080 --env-file .env infolinks:local
 ```
 
@@ -220,22 +215,23 @@ docker run --rm -p 8080:8080 --env-file .env infolinks:local
 ## Testing & CI
 
 ```bash
-go test -race ./cmd/... ./internal/...
-golangci-lint run ./cmd/... ./internal/...
-cd frontend && npm ci && npm run lint && npm test && npm run build
-docker build -t infolinks:local .
+make test              # unit tests
+make test-race         # unit tests with -race
+make lint
+make frontend-lint frontend-test frontend-build
+make docker-image
+make ci                # full GitHub Actions parity (needs Postgres on :5432)
 ```
 
 **Integration tests** (real Postgres — repo + HTTP flows):
 
 ```bash
-# Start Postgres and apply migrations (see db/README.md)
-export INTEGRATION_DATABASE_URL="postgres://postgres:postgres@localhost:5432/infolinks?sslmode=disable"
-migrate -path db/migrations -database "$INTEGRATION_DATABASE_URL" up
-go test -tags=integration -race ./internal/integration/...
+make docker-db         # if you need local Postgres
+make migrate-up
+make test-integration
 ```
 
-CI runs on every push/PR: Go build, unit tests with coverage, Postgres migrations, integration tests, golangci-lint, govulncheck, frontend lint/test/build, and `docker build`. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+CI runs on every push/PR: Go build, unit tests with coverage, Postgres migrations, integration tests, golangci-lint, govulncheck, frontend lint/test/build, and `docker build`. Mirror that locally with `make ci`. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 `main` is branch-protected — all CI jobs must pass before merge. Render deploys only after those checks pass.
 

@@ -185,19 +185,19 @@ func TestServiceRepository_InsertClick(t *testing.T) {
 func TestServiceRepository_Update(t *testing.T) {
 	repo, mock := newTestServiceRepo(t)
 	svc := models.Service{
-		Title:       "Updated",
-		OwnerName:   "Ali",
-		Category:    "tutoring",
-		Emoji:       "📚",
-		Description: "Updated desc",
-		LogoURL:     "https://example.com/a.png",
-		Phone:       "71123456",
-		URL:         "https://t.me/ali",
-		Links:       []models.ServiceLink{{Label: "Tel", URL: "tel:123"}},
-		Status:      "active",
-		Trial:       false,
-		StartedAt:   "2026-08-27T00:00:00Z",
-		ExpiresAt:   "2026-09-27T00:00:00Z",
+		Title:        "Updated",
+		OwnerName:    "Ali",
+		Category:     "tutoring",
+		Emoji:        "📚",
+		Description:  "Updated desc",
+		LogoURL:      "https://example.com/a.png",
+		Phone:        "71123456",
+		URL:          "https://t.me/ali",
+		Links:        []models.ServiceLink{{Label: "Tel", URL: "tel:123"}},
+		Status:       "active",
+		Trial:        false,
+		StartedAt:    "2026-08-27T00:00:00Z",
+		ExpiresAt:    "2026-09-27T00:00:00Z",
 		DisplayOrder: 1,
 	}
 	mock.ExpectExec(updateServiceQuery).
