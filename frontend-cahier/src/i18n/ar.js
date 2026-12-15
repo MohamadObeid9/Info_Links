@@ -250,6 +250,7 @@ export default {
   "foot.report": "بلّغ عن رابط معطّل",
   "foot.add": "أضف رابطًا",
   "foot.feedback": "رأيك",
+  "foot.design": "تصميم",
 
   "action.close": "إغلاق",
   "action.cancel": "إلغاء",

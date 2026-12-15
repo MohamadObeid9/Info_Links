@@ -235,6 +235,7 @@ export default {
   "foot.report": "Signaler un lien cassé",
   "foot.add": "Ajouter un lien",
   "foot.feedback": "Votre avis",
+  "foot.design": "Conçu par",
 
   "action.close": "Fermer",
   "action.cancel": "Annuler",
