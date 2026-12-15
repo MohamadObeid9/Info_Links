@@ -81,6 +81,23 @@ jobs:
       - name: Build
         run: npm run build
 
+  frontend-cahier:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-cahier
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install
+        run: npm ci
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+
   docker-build:
     name: docker-build
     runs-on: ubuntu-latest

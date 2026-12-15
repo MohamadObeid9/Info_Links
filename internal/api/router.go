@@ -22,7 +22,7 @@ func NewRouter(cfg config.Config, logger *slog.Logger, h *Handler, seoH *seo.Han
 	registerPublicRoutes(mux, h, cfg)
 	registerAdminRoutes(mux, h, cfg.JWTSecret)
 	registerSEORoutes(mux, seoH)
-	mux.Handle("/", newStaticFileHandler(resolveStaticDir()))
+	mux.Handle("/", newStaticFileHandler(resolveStaticDir(), resolveCahierDir()))
 
 	origins := allowedOrigins(cfg.CorsAllowedOrigins)
 	securedHandler := withSecurityHeaders(mux, contentSecurityPolicy(origins))
@@ -164,6 +164,14 @@ func resolveStaticDir() string {
 	return staticDir
 }
 
+func resolveCahierDir() string {
+	dir := "frontend-cahier/dist"
+	if _, err := os.Stat(filepath.Join(dir, "index.html")); err != nil {
+		return ""
+	}
+	return dir
+}
+
 const (
 	cacheControlHTML   = "public, max-age=0, must-revalidate"
 	cacheControlHashed = "public, max-age=31536000, immutable"
@@ -183,9 +191,18 @@ func staticCacheControl(urlPath string, servingHTML bool) string {
 	return cacheControlStatic
 }
 
-func newStaticFileHandler(staticDir string) http.Handler {
-	fs := http.FileServer(http.Dir(staticDir))
-	indexPath := filepath.Join(staticDir, "index.html")
+func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
+	dirs := []string{staticDir}
+	adminIndex := filepath.Join(staticDir, "index.html")
+	studentIndex := adminIndex
+	if len(studentDir) > 0 && studentDir[0] != "" {
+		dirs = append([]string{studentDir[0]}, dirs...)
+		studentIndex = filepath.Join(studentDir[0], "index.html")
+	}
+	servers := make([]http.Handler, len(dirs))
+	for i, dir := range dirs {
+		servers[i] = http.FileServer(http.Dir(dir))
+	}
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if isSEOPath(r.URL.Path) {
@@ -193,47 +210,52 @@ func newStaticFileHandler(staticDir string) http.Handler {
 			return
 		}
 
-		relPath := strings.TrimPrefix(filepath.Clean(r.URL.Path), "/")
-		path := filepath.Join(staticDir, relPath)
-
-		info, err := os.Stat(path)
-		if err != nil {
-			if os.IsNotExist(err) {
-				if isSPAPath(r.URL.Path) {
-					w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
-					http.ServeFile(w, r, indexPath)
+		if r.URL.Path != "/" {
+			relPath := strings.TrimPrefix(filepath.Clean(r.URL.Path), "/")
+			for i, dir := range dirs {
+				path := filepath.Join(dir, relPath)
+				info, err := os.Stat(path)
+				if err != nil {
+					if os.IsNotExist(err) {
+						continue
+					}
+					http.Error(w, "internal server error", http.StatusInternalServerError)
 					return
 				}
-				http.NotFound(w, r)
+				if info.IsDir() {
+					continue
+				}
+				servingHTML := strings.EqualFold(filepath.Base(path), "index.html")
+				w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, servingHTML))
+				servers[i].ServeHTTP(w, r)
 				return
 			}
-			http.Error(w, "internal server error", http.StatusInternalServerError)
-			return
 		}
 
-		if info.IsDir() && r.URL.Path != "/" {
-			if isSPAPath(r.URL.Path) {
-				w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
-				http.ServeFile(w, r, indexPath)
-				return
+		if isSPAPath(r.URL.Path) {
+			index := studentIndex
+			if isAdminSPAPath(r.URL.Path) {
+				index = adminIndex
 			}
-			http.NotFound(w, r)
+			w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
+			http.ServeFile(w, r, index)
 			return
 		}
-
-		servingHTML := r.URL.Path == "/" || strings.EqualFold(filepath.Base(path), "index.html")
-		w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, servingHTML))
-		fs.ServeHTTP(w, r)
+		http.NotFound(w, r)
 	})
 }
 
 func isSPAPath(path string) bool {
 	switch path {
-	case "/", "/report-submit", "/feedback", "/about", "/admin-gate", "/admin":
+	case "/", "/report-submit", "/feedback", "/about", "/tips", "/checklists", "/admin-gate", "/admin":
 		return true
 	default:
 		return false
 	}
+}
+
+func isAdminSPAPath(path string) bool {
+	return path == "/admin" || path == "/admin-gate"
 }
 
 func isSEOPath(path string) bool {
