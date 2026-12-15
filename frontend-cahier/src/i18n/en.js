@@ -234,6 +234,7 @@ export default {
   "foot.report": "Report a broken link",
   "foot.add": "Add a link",
   "foot.feedback": "Feedback",
+  "foot.design": "Designed by",
 
   "action.close": "Close",
   "action.cancel": "Cancel",

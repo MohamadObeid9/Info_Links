@@ -4,6 +4,7 @@ import { state, isRegistered } from "../core/state.js";
 import { href } from "../core/router.js";
 
 export const GITHUB = "https://github.com/MohamadObeid9/Info_Links";
+export const DESIGNER = "https://rachadghanem.com";
 
 export function renderMastheadOnce() {
   mount(
@@ -96,6 +97,7 @@ export function renderFooter({ canInstall }) {
         <a href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>
         ${canInstall ? html`<button type="button" class="link-btn" data-action="install">${t("tips.install.cta")}</button>` : ""}
       </nav>
+      <p class="foot-credit">${t("foot.design")} <a href="${DESIGNER}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Rachad Ghanem</bdi></a></p>
     </div>`,
   );
 }

@@ -386,6 +386,16 @@
   color: var(--text);
 }
 
+.foot-credit {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.foot-credit a {
+  color: var(--text);
+  font-weight: 700;
+}
+
 @media (max-width: 760px) {
   .mast-row {
     grid-template-columns: auto 1fr;
