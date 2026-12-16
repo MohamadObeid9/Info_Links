@@ -6,6 +6,7 @@ import { renderAdminContent } from "./admin.js";
 import { loadReportsBadges } from "./data.js";
 import { updateStarDisplay } from "./feedback.js";
 import { initHierarchyPicker, selectedCourse } from "./hierarchy-picker.js";
+import { loadChecklists } from "./checklists.js";
 import {
   encodeContributionNote,
   _readContentTypeCheckboxes,
@@ -14,7 +15,7 @@ import {
 // ===================== VIEWS =====================
 
 // ── Clean URLs (History API) ────────────────────────────────────────────────
-const VALID_VIEWS = ["home", "report-submit", "feedback", "about", "admin-gate", "admin"];
+const VALID_VIEWS = ["home", "report-submit", "feedback", "about", "checklists", "admin-gate", "admin"];
 
 function _getPathView() {
   const path = window.location.pathname.replace("/", "");
@@ -75,6 +76,9 @@ function showView(v) {
   }
   if (v === "report-submit") {
     refreshReportContributePickers();
+  }
+  if (v === "checklists") {
+    loadChecklists();
   }
 }
 

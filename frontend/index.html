@@ -63,6 +63,7 @@
             </button>
             <div class="nav-links" id="navLinks">
                 <button class="nav-btn active" data-view="home">Home</button>
+                <button class="nav-btn" data-view="checklists">Checklists</button>
                 <button class="nav-btn" data-view="about">About</button>
                 <button class="nav-btn" data-view="report-submit">Report / Contribute</button>
                 <button class="nav-btn" data-view="feedback">Feedback</button>
@@ -223,6 +224,19 @@
         </div>
 
         <!-- ABOUT -->
+        <div class="view" id="view-checklists">
+            <div class="checklists-intro">
+                <div>
+                    <h2 class="view-title">Read before you do</h2>
+                    <p class="view-subtitle">
+                        What to prepare before each step, so you don't make the trip twice. Tick things off as you go: your ticks stay on this device.
+                    </p>
+                </div>
+                <button class="btn btn-primary" data-action="openSuggestChecklist">+ Suggest a checklist</button>
+            </div>
+            <div id="checklistsOutput" class="checklists-grid"></div>
+        </div>
+
         <div class="view" id="view-about">
             <div class="about-content">
                 <h2 class="view-title">About Info Links</h2>
@@ -382,6 +396,7 @@
                     <option value="students">Students</option>
                     <option value="analytics">Analytics</option>
                     <option value="services">Community Services</option>
+                    <option value="checklists">Checklists</option>
                 </select>
                 <button type="button" class="btn btn-primary" id="adminMobileAdd" hidden>+ Add</button>
                 <div class="admin-mobile-alerts" id="adminMobileAlerts" hidden></div>
@@ -395,6 +410,7 @@
                 <button class="admin-tab" data-admin-tab="students">Students</button>
                 <button class="admin-tab" data-admin-tab="analytics">Analytics</button>
                 <button class="admin-tab" data-admin-tab="services">Community Services</button>
+                <button class="admin-tab" data-admin-tab="checklists">Checklists <span class="badge" id="checklistBadge"></span></button>
             </div>
             <div id="adminContent"></div>
         </div>

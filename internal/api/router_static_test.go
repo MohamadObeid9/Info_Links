@@ -52,6 +52,7 @@ func TestStaticHandler_spaPathsReturn200(t *testing.T) {
 		"/feedback",
 		"/about",
 		"/report-submit",
+		"/checklists",
 		"/admin-gate",
 		"/admin",
 	} {

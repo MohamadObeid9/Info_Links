@@ -8,6 +8,7 @@ import { showToast } from "./export.js";
 import { renderAdminFeedback } from "./feedback.js";
 import { _linkTypeOptions, _contentTypeCheckboxes, _readContentTypeCheckboxes, parseContributionNote, _getNextDisplayOrder, confirmAction } from "./modals.js";
 import { loadStudentDirectory, rememberStudents, senderDetail, studentHandleOf, fmtDateTime } from "./students.js";
+import { renderAdminChecklists, resetAdminChecklistPage } from "./checklists.js";
 
 // ===================== ADMIN AUTH =====================
 async function checkLogin() {
@@ -112,6 +113,7 @@ function adminTab(t) {
   if (t === "feedback" && typeof window.resetAdminFeedbackPage === "function") {
     window.resetAdminFeedbackPage();
   }
+  if (t === "checklists") resetAdminChecklistPage();
   document.querySelectorAll(".admin-tab").forEach((b) => {
     b.classList.toggle("active", b.dataset.adminTab === t);
   });
@@ -173,6 +175,7 @@ function renderAdminContent() {
   else if (AppState.currentAdminTab === "contributions") renderAdminContributions();
   else if (AppState.currentAdminTab === "students") renderAdminStudents();
   else if (AppState.currentAdminTab === "services") renderAdminServices();
+  else if (AppState.currentAdminTab === "checklists") renderAdminChecklists();
   else renderAdminAnalytics();
 }
 

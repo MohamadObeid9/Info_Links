@@ -49,6 +49,9 @@ func Wire(db *sql.DB) (api.Dependencies, *service.UserService) {
 	serviceRepo := repository.NewPostgresServiceRepository(db)
 	serviceService := service.NewServiceService(serviceRepo)
 
+	checklistRepo := repository.NewPostgresChecklistRepository(db)
+	checklistService := service.NewChecklistService(checklistRepo)
+
 	return api.Dependencies{
 		UserService:         userService,
 		AnalyticsService:    analyticsService,
@@ -63,5 +66,6 @@ func Wire(db *sql.DB) (api.Dependencies, *service.UserService) {
 		ExtraSectionService: extraSectionService,
 		ExtraLinkService:    extraLinkService,
 		ServiceService:      serviceService,
+		ChecklistService:    checklistService,
 	}, userService
 }

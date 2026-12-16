@@ -1,6 +1,7 @@
 import { AppState } from "./state.js";
 import { _loadCache, _saveCache } from "./cache.js";
 import { apiRequest, formatApiError, sb } from "./supabase.js";
+import { loadChecklistBadge } from "./checklists.js";
 import { showSkeleton } from "./skeleton.js";
 import { esc, isMobileView } from "./ui.js";
 import {
@@ -179,6 +180,7 @@ async function loadAll() {
 }
 
 async function loadReportsBadges() {
+  loadChecklistBadge();
   try {
     const [reports, contribs, feedback] = await Promise.all([
       sb("reports", "GET", null, null, "id,status"),

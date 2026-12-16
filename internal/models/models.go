@@ -398,6 +398,33 @@ type ServiceClick struct {
 	DeviceType  string `json:"device_type,omitempty"`
 }
 
+type ChecklistItem struct {
+	Text     string          `json:"text"`
+	URL      string          `json:"url,omitempty"`
+	Note     string          `json:"note,omitempty"`
+	Children []ChecklistItem `json:"children,omitempty"`
+}
+
+type Checklist struct {
+	ID           int             `json:"id"`
+	Title        string          `json:"title"`
+	Description  string          `json:"description"`
+	Items        []ChecklistItem `json:"items"`
+	Status       string          `json:"status,omitempty"`
+	DisplayOrder int             `json:"display_order"`
+	UserID       int             `json:"user_id,omitempty"`
+	CreatedAt    string          `json:"created_at,omitempty"`
+	UpdatedAt    string          `json:"updated_at,omitempty"`
+}
+
+type ChecklistPatch struct {
+	Title        *string          `json:"title,omitempty"`
+	Description  *string          `json:"description,omitempty"`
+	Items        *[]ChecklistItem `json:"items,omitempty"`
+	Status       *string          `json:"status,omitempty"`
+	DisplayOrder *int             `json:"display_order,omitempty"`
+}
+
 // ContentResponse is the big JSON object we send to the frontend.
 type ContentResponse struct {
 	Links         []Link         `json:"links"`

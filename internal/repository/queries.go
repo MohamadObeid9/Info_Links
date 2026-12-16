@@ -1065,3 +1065,36 @@ const (
 
 	countServiceClicksQuery = `SELECT COUNT(*) FROM service_clicks WHERE service_id = $1`
 )
+
+const (
+	checklistColumns = `c.id, c.title, c.description, c.items, c.status, c.display_order, COALESCE(c.user_id, 0), c.created_at, c.updated_at`
+
+	listApprovedChecklistsQuery = `SELECT ` + checklistColumns + ` FROM checklists c WHERE c.status = 'approved' ORDER BY c.display_order ASC, c.id ASC`
+
+	listChecklistsBaseQuery        = `SELECT ` + checklistColumns + ` FROM checklists c`
+	listChecklistsSearchWhere      = `(c.title ILIKE $1 OR c.description ILIKE $1 OR EXISTS (SELECT 1 FROM jsonb_path_query(c.items, 'strict $.** ? (@.type() == "string")') AS v(val) WHERE v.val #>> '{}' ILIKE $1))`
+	listChecklistsOrder            = ` ORDER BY c.created_at DESC, c.id DESC`
+	listChecklistsNoFilterQuery    = listChecklistsBaseQuery + listChecklistsOrder + ` LIMIT $1 OFFSET $2`
+	listChecklistsWithStatusQuery  = listChecklistsBaseQuery + ` WHERE c.status = $1` + listChecklistsOrder + ` LIMIT $2 OFFSET $3`
+	listChecklistsWithQQuery       = listChecklistsBaseQuery + ` WHERE ` + listChecklistsSearchWhere + listChecklistsOrder + ` LIMIT $2 OFFSET $3`
+	listChecklistsWithQStatusQuery = listChecklistsBaseQuery + ` WHERE ` + listChecklistsSearchWhere + ` AND c.status = $2` + listChecklistsOrder + ` LIMIT $3 OFFSET $4`
+
+	getChecklistByIDQuery = `SELECT ` + checklistColumns + ` FROM checklists c WHERE c.id = $1`
+
+	insertChecklistQuery = `
+		INSERT INTO checklists (title, description, items, status, display_order, user_id)
+		VALUES ($1, $2, $3, $4, $5, $6)
+		RETURNING id`
+
+	updateChecklistQuery = `
+		UPDATE checklists SET
+			title = $1,
+			description = $2,
+			items = $3,
+			status = $4,
+			display_order = $5,
+			updated_at = now()
+		WHERE id = $6`
+
+	deleteChecklistQuery = `DELETE FROM checklists WHERE id = $1`
+)

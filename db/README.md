@@ -86,6 +86,7 @@ Application-owned tables:
 | `browse_events` | Browse-depth funnel events |
 | `users` | Student identities (name + number, no password) and their current favorites |
 | `favorite_events` | Append-only history of favorite add/remove actions |
+| `checklists` | "Read before you do" checklists (approved, or suggested by students and waiting for review) |
 
 **Admin** users are managed by **Supabase Auth** (ADR 002), not in this schema. The `users` table holds **students only** — a separate, password-less identity system (ADR 008).
 
@@ -123,6 +124,17 @@ Added in `000011_services`.
 `services` holds student-facing community listings (tutoring, campus helpers, small businesses): title, owner, category, emoji/logo, phone/URL, JSONB `links`, status (`trial` / `active` / `frozen`), trial flag, and `started_at` / `expires_at`. Listing reads freeze expired rows before returning them.
 
 `service_clicks` records authenticated opens (`service_id`, `user_id`, optional page/link context, `device_type`), with cascade deletes from both `services` and `users`.
+
+### Checklists
+
+Added in `000016_checklists`; `000017_seed_checklists` inserts the first three (DELF, Licence, Master).
+
+`checklists` holds the "Read before you do" lists: `title`, `description`, an `items` JSONB array, `status`, `display_order`, an optional `user_id`, and `created_at` / `updated_at`.
+
+- `items` is an array of `{text, url?, note?, children?}`; children are one level deep and use the same shape. `checklists_items_is_array_check` rejects anything that is not an array; lengths and nesting are checked in the service layer.
+- `status` is `pending`, `approved`, or `rejected` (`checklists_status_check`). The public list reads only `approved` rows, through `checklists_status_display_order_idx`.
+- `user_id` is the student who suggested the checklist and is null for ones an admin wrote. The FK uses `ON DELETE SET NULL`, so deleting a student keeps the checklists they suggested.
+- Row-level security is on with no policies, like `services`; the Go API owns the table and reads and writes it.
 
 `000010_stale_guest_cleanup_index` adds an index that backs the hourly job in `cmd/server` which deletes unclaimed guests idle longer than the stale TTL.
 

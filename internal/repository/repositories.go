@@ -118,6 +118,15 @@ type FeedbackRepository interface {
 	List(ctx context.Context, limit int, offset int, q string, status string) ([]models.Feedback, error)
 }
 
+type ChecklistRepository interface {
+	ListApproved(ctx context.Context) ([]models.Checklist, error)
+	List(ctx context.Context, limit int, offset int, q string, status string) ([]models.Checklist, error)
+	Get(ctx context.Context, id int) (models.Checklist, error)
+	Create(ctx context.Context, c models.Checklist) (int, error)
+	Update(ctx context.Context, c models.Checklist, id int) error
+	Delete(ctx context.Context, id int) error
+}
+
 type ServiceRepository interface {
 	List(ctx context.Context, limit int, offset int, q string) ([]models.Service, error)
 	Get(ctx context.Context, id int) (models.Service, error)
