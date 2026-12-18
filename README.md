@@ -56,7 +56,7 @@ HTTP request
 
 The Go server also:
 
-- Serves the built frontend from `frontend/dist` (or `frontend/` source in local dev when `dist/` is absent). When `frontend-cahier/dist` is built, the student pages (`/`, `/tips`, `/checklists`, `/report-submit`, `/feedback`, `/about`) come from it instead, and `/admin` and `/admin-gate` stay on `frontend/`
+- Serves the built frontend from `frontend/dist` (or `frontend/` source in local dev when `dist/` is absent). When `frontend-cahier/dist` is built, the student and staff pages (`/`, `/tips`, `/checklists`, `/report-submit`, `/feedback`, `/about`, `/admin-gate`, `/admin`) come from it instead
 - Renders SSR SEO pages for `/course/{code}`, `/program/{slug}`, `/courses`, sitemap, and robots.txt
 - Exposes a JSON API under `/api/*` — see `GET /api` for a live endpoint directory
 - Shuts down gracefully on `SIGTERM`/`SIGINT` (waits for in-flight requests, then closes the DB pool)

@@ -33,9 +33,13 @@ help: ## Show this help
 dev-setup: ## Ensure .env, frontend deps, local Postgres, migrations, and seed data
 	@test -f .env || (echo "missing .env — copy .env.example and fill JWT/Supabase keys"; exit 1)
 	@test -f "$(SEED_FILE)" || (echo "missing $(SEED_FILE) — export Admin → backup JSON there"; exit 1)
-	@if [ ! -d frontend/node_modules ]; then \
+	@if [ ! -x frontend/node_modules/.bin/vite ]; then \
 		echo "==> installing frontend deps"; \
 		cd frontend && npm ci; \
+	fi
+	@if [ ! -x frontend-cahier/node_modules/.bin/vite ]; then \
+		echo "==> installing frontend-cahier deps"; \
+		cd frontend-cahier && npm ci; \
 	fi
 	@echo "==> starting local Postgres"
 	docker compose up -d --wait db
@@ -45,8 +49,17 @@ dev-setup: ## Ensure .env, frontend deps, local Postgres, migrations, and seed d
 	go run ./cmd/seed -file "$(SEED_FILE)" -dsn "$(LOCAL_DSN)" -if-empty
 
 .PHONY: dev
-dev: dev-setup ## One-shot: DB + migrate + seed + Air (:8080) + Vite (:5173)
-	@echo "==> API (Air) on :8080 + Vite HMR on :5173 — open http://localhost:5173"
+dev: dev-setup ## One-shot: DB + migrate + seed + Air (:8080) + Cahiers Vite (:5173)
+	@echo "==> API (Air) on :8080 + frontend-cahier HMR on :5173 — open http://localhost:5173"
+	@echo "==> Ctrl+C stops Air and Vite; Postgres keeps running (make docker-down to stop it)"
+	@trap 'kill 0' INT TERM EXIT; \
+		air & \
+		(cd frontend-cahier && npm run dev) & \
+		wait
+
+.PHONY: dev-old
+dev-old: dev-setup ## Same as make dev, but with the original frontend/ Vite
+	@echo "==> API (Air) on :8080 + frontend HMR on :5173 — open http://localhost:5173"
 	@echo "==> Ctrl+C stops Air and Vite; Postgres keeps running (make docker-down to stop it)"
 	@trap 'kill 0' INT TERM EXIT; \
 		air & \
@@ -58,8 +71,8 @@ run: dev-setup ## One-shot local stack, then go run only (no hot reload)
 	go run ./cmd/server
 
 .PHONY: frontend-dev
-frontend-dev: ## Start Vite alone on :5173 (proxies API/SEO to :8080)
-	cd frontend && npm run dev
+frontend-dev: ## Start Cahiers Vite alone on :5173 (proxies API/SEO to :8080)
+	cd frontend-cahier && npm run dev
 
 ##@ Build
 

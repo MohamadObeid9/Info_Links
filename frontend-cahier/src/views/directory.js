@@ -151,7 +151,8 @@ function shelf({ titleTag = "h1" } = {}) {
     <ul class="slims">
       ${SECTIONS.filter(([tab]) => state.available[tab] !== false).map(
         ([tab, icon]) => html`<li><a class="slim" style="--cover: var(${SECTION_COVERS[tab]})" data-nav href="${href({ tab })}">
-          <span class="slim-icon" aria-hidden="true">${icon}</span><span class="slim-name">${t(`tab.${tab}`)}</span></a></li>`,
+          ${etiquette(t(`tab.${tab}`), html`<span class="slim-icon" aria-hidden="true">${icon}</span>`)}
+        </a></li>`,
       )}
     </ul>
   </section>`;
@@ -208,18 +209,16 @@ export function directoryView() {
   const { catalog, tab, query, mobile } = state;
   const program = catalog.programBySlug.get(tab) || null;
 
+  if (!program && !query) return pickProgram();
+
   if (mobile && !query) {
-    if (!program) return pickProgram();
     return state.semesterId ? semesterList(program) : pickSemester(program);
   }
 
   const body = tree(program ? [program] : catalog.programs, query);
-  const intro =
-    !program && !query
-      ? html`${shelf()}<h2 class="everything">${t("home.everything")}</h2>`
-      : program
-        ? coverBand(programCover(program), program.name, programMeta(program))
-        : html`<h1 class="sr-only">${t("search.results", { query })}</h1>`;
+  const intro = program
+    ? coverBand(programCover(program), program.name, programMeta(program))
+    : html`<h1 class="sr-only">${t("search.results", { query })}</h1>`;
 
   return html`${intro}
     ${program && !query ? filters(program) : ""}

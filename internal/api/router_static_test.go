@@ -30,8 +30,8 @@ func TestStaticHandler_probePathsReturn404(t *testing.T) {
 		"/inputs.php",
 		"/wp-admin/includes/index.php",
 		"/wp-theme.php",
-		"/random-garbage",
 		"/assets/missing-file.js",
+		"/assets/missing-dir/file.js",
 	} {
 		t.Run(path, func(t *testing.T) {
 			req := httptest.NewRequest(http.MethodGet, path, nil)
@@ -54,6 +54,11 @@ func TestStaticHandler_spaPathsReturn200(t *testing.T) {
 		"/report-submit",
 		"/tips",
 		"/checklists",
+		"/extra",
+		"/community",
+		"/companies",
+		"/favorites",
+		"/licence-info",
 		"/admin-gate",
 		"/admin",
 	} {
@@ -150,11 +155,11 @@ func writeStaticFiles(t *testing.T, files map[string]string) {
 	}
 }
 
-func TestStaticHandler_cahierServesStudentPagesAndKeepsAdmin(t *testing.T) {
+func TestStaticHandler_cahierServesStudentAndAdminPages(t *testing.T) {
 	frontendDir := t.TempDir()
 	cahierDir := t.TempDir()
 	writeStaticFiles(t, map[string]string{
-		filepath.Join(frontendDir, "index.html"):                  "<html>admin app</html>",
+		filepath.Join(frontendDir, "index.html"):                  "<html>legacy app</html>",
 		filepath.Join(frontendDir, "assets", "admin-AbCdEf12.js"): "admin js",
 		filepath.Join(frontendDir, "assets", "favicon-32x32.png"): "png",
 		filepath.Join(cahierDir, "index.html"):                    "<html>cahier app</html>",
@@ -174,8 +179,9 @@ func TestStaticHandler_cahierServesStudentPagesAndKeepsAdmin(t *testing.T) {
 		{path: "/checklists", code: http.StatusOK, body: "cahier app"},
 		{path: "/report-submit", code: http.StatusOK, body: "cahier app"},
 		{path: "/feedback", code: http.StatusOK, body: "cahier app"},
-		{path: "/admin", code: http.StatusOK, body: "admin app"},
-		{path: "/admin-gate", code: http.StatusOK, body: "admin app"},
+		{path: "/about", code: http.StatusOK, body: "cahier app"},
+		{path: "/admin", code: http.StatusOK, body: "cahier app"},
+		{path: "/admin-gate", code: http.StatusOK, body: "cahier app"},
 		{path: "/assets/index-GhIjKl34.js", code: http.StatusOK, body: "cahier js"},
 		{path: "/assets/admin-AbCdEf12.js", code: http.StatusOK, body: "admin js"},
 		{path: "/assets/favicon-32x32.png", code: http.StatusOK, body: "png"},

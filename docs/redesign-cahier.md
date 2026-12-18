@@ -10,8 +10,7 @@ The redesign of the public student pages, the winning entry of the frontend rede
 
 ## What changes on the site
 
-- The student pages (`/`, `/tips`, `/checklists`, `/report-submit`, `/feedback`, `/about`) are served from `frontend-cahier/dist`.
-- `/admin` and `/admin-gate` keep the current admin panel from `frontend/`, untouched.
+- The student and staff pages (`/`, `/tips`, `/checklists`, `/report-submit`, `/feedback`, `/about`, `/admin-gate`, `/admin`) are served from `frontend-cahier/dist`.
 - The SEO pages (`/course/...`, `/program/...`, `/courses`, the sitemap) are unchanged.
 - The Docker image and CI build and test both frontends. Without `frontend-cahier/dist`, the server serves `frontend/` everywhere, as before.
 

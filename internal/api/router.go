@@ -193,11 +193,10 @@ func staticCacheControl(urlPath string, servingHTML bool) string {
 
 func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
 	dirs := []string{staticDir}
-	adminIndex := filepath.Join(staticDir, "index.html")
-	studentIndex := adminIndex
+	indexHTML := filepath.Join(staticDir, "index.html")
 	if len(studentDir) > 0 && studentDir[0] != "" {
 		dirs = append([]string{studentDir[0]}, dirs...)
-		studentIndex = filepath.Join(studentDir[0], "index.html")
+		indexHTML = filepath.Join(studentDir[0], "index.html")
 	}
 	servers := make([]http.Handler, len(dirs))
 	for i, dir := range dirs {
@@ -233,12 +232,8 @@ func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
 		}
 
 		if isSPAPath(r.URL.Path) {
-			index := studentIndex
-			if isAdminSPAPath(r.URL.Path) {
-				index = adminIndex
-			}
 			w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
-			http.ServeFile(w, r, index)
+			http.ServeFile(w, r, indexHTML)
 			return
 		}
 		http.NotFound(w, r)
@@ -247,15 +242,35 @@ func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
 
 func isSPAPath(path string) bool {
 	switch path {
-	case "/", "/report-submit", "/feedback", "/about", "/tips", "/checklists", "/admin-gate", "/admin":
+	case "/",
+		"/report-submit",
+		"/feedback",
+		"/about",
+		"/tips",
+		"/checklists",
+		"/extra",
+		"/community",
+		"/companies",
+		"/favorites",
+		"/admin-gate",
+		"/admin":
 		return true
 	default:
-		return false
+		// Program tabs: /licence-info, /master-aisl, …
+		if path == "" || path == "/" || strings.Count(path, "/") != 1 {
+			return false
+		}
+		seg := strings.TrimPrefix(path, "/")
+		if seg == "" || strings.Contains(seg, ".") {
+			return false
+		}
+		switch seg {
+		case "api", "assets", "icons", "course", "courses", "program", "sitemap.xml", "robots.txt", "sw.js":
+			return false
+		default:
+			return true
+		}
 	}
-}
-
-func isAdminSPAPath(path string) bool {
-	return path == "/admin" || path == "/admin-gate"
 }
 
 func isSEOPath(path string) bool {

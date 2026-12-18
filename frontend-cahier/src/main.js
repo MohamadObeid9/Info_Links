@@ -27,6 +27,10 @@ import { suggestCompany, suggestChecklist } from "./ui/suggest.js";
 import { directoryView } from "./views/directory.js";
 import { extraView, communityView, companiesView, favoritesView, tipsView, sidebar, setCompanyFilter } from "./views/sections.js";
 import { checklistsView, toggleTick, toggleOpen, readTicks, checklistUrl } from "./views/checklists.js";
+import { aboutView } from "./views/about.js";
+import {
+  adminGateView, adminView, adminGate, adminLogin, adminLogout, setAdminTab, loadAdminTab, adminToken,
+} from "./views/admin.js";
 import { serviceLinks } from "./views/parts.js";
 import {
   reportView, feedbackView, report, feedback, prefillReport, reportProblem, reportPayload, resetReport, send,
@@ -87,9 +91,12 @@ function paint() {
   else if (state.loading) view = skeleton();
   else if (state.view === "report") view = reportView();
   else if (state.view === "feedback") view = feedbackView();
+  else if (state.view === "about") view = aboutView();
+  else if (state.view === "admin-gate") view = adminGateView();
+  else if (state.view === "admin") view = adminView(state.catalog);
   else view = homeView();
   mount(main, view);
-  mount(document.getElementById("sidebar"), state.loading ? "" : sidebar());
+  mount(document.getElementById("sidebar"), state.loading || state.view === "admin" || state.view === "admin-gate" ? "" : sidebar());
   renderFooter({ canInstall: !!installPrompt });
   document.title = titleFor();
 }
@@ -98,6 +105,9 @@ function titleFor() {
   const base = "Info Links";
   if (state.view === "report") return `${t("report.title")} · ${base}`;
   if (state.view === "feedback") return `${t("feedback.title")} · ${base}`;
+  if (state.view === "about") return `${t("about.title")} · ${base}`;
+  if (state.view === "admin-gate") return `${t("admin.gate.title")} · ${base}`;
+  if (state.view === "admin") return `${t("admin.title")} · ${base}`;
   const program = state.catalog?.programBySlug.get(state.tab);
   if (program) return `${program.name} · ${base}`;
   if (state.tab !== "all" && state.available[state.tab] !== false) return `${t(`tab.${state.tab}`)} · ${base}`;
@@ -107,11 +117,6 @@ function titleFor() {
 subscribe(render);
 
 function onRoute(route, { initial, pop } = {}) {
-  if (route.view === "admin") {
-    if (initial) location.replace("/");
-    else location.reload();
-    return;
-  }
   const params = new URL(location.href).searchParams;
   if (route.view === "report") prefillReport(params);
   const query = params.get("q") || "";
@@ -124,6 +129,9 @@ function onRoute(route, { initial, pop } = {}) {
   }
   set({ ...route, query });
   trackView(route.view === "home" ? route.tab : route.view);
+  if (route.view === "admin" && adminToken()) {
+    loadAdminTab().then(() => set({}));
+  }
   if (initial || pop) return;
   if (location.hash) {
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView()));
@@ -231,6 +239,14 @@ const actions = {
     set({});
   },
   reload: () => loadAll(),
+  "admin-tab": (el) => {
+    setAdminTab(el.dataset.tab);
+    loadAdminTab().then(() => set({}));
+  },
+  "admin-logout": () => {
+    adminLogout();
+    set({});
+  },
 };
 
 document.addEventListener("click", (e) => {
@@ -258,6 +274,7 @@ document.addEventListener("input", (e) => {
   const d = e.target.dataset?.draft;
   if (d === "report" && e.target.type !== "checkbox" && e.target.type !== "radio" && e.target.tagName !== "SELECT") report[e.target.name] = e.target.value;
   if (d === "feedback" && e.target.name === "message") feedback.message = e.target.value;
+  if (d === "admin-gate") adminGate[e.target.name] = e.target.value;
 });
 
 document.addEventListener("change", (e) => {
@@ -352,6 +369,15 @@ document.addEventListener("submit", async (e) => {
       }
       set({});
     });
+  }
+  if (kind === "admin-gate") {
+    set({});
+    await adminLogin();
+    set({});
+    if (adminGate.error && error) {
+      error.textContent = adminGate.error;
+      error.hidden = false;
+    }
   }
 });
 

@@ -111,17 +111,28 @@ describe("search", () => {
 describe("router", () => {
   it("round-trips tab, year and semester", () => {
     const url = href({ tab: "licence", yearId: 3, semesterId: 7 });
-    expect(url).toBe("/?tab=licence&year=3&sem=7");
+    expect(url).toBe("/licence?year=3&sem=7");
     expect(parse(url)).toEqual({ view: "home", tab: "licence", yearId: 3, semesterId: 7 });
   });
 
   it("maps the brief's routes", () => {
     expect(parse("/tips").tab).toBe("tips");
+    expect(parse("/extra").tab).toBe("extra");
+    expect(parse("/favorites").tab).toBe("favorites");
     expect(parse("/report-submit?mode=add").view).toBe("report");
     expect(parse("/feedback/").view).toBe("feedback");
-    expect(parse("/admin-gate").view).toBe("admin");
+    expect(parse("/admin-gate").view).toBe("admin-gate");
+    expect(parse("/admin").view).toBe("admin");
+    expect(parse("/about").view).toBe("about");
     expect(href({ view: "feedback" })).toBe("/feedback");
+    expect(href({ view: "about" })).toBe("/about");
     expect(href({ tab: "checklists" })).toBe("/checklists");
+    expect(href({ tab: "community" })).toBe("/community");
+    expect(href({ tab: "all" })).toBe("/");
+  });
+
+  it("still reads legacy ?tab= bookmarks", () => {
+    expect(parse("/?tab=extra").tab).toBe("extra");
   });
 
   it("ignores junk ids", () => {

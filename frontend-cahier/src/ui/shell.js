@@ -6,6 +6,21 @@ import { href } from "../core/router.js";
 export const GITHUB = "https://github.com/MohamadObeid9/Info_Links";
 export const DESIGNER = "https://rachadghanem.com";
 
+const ADMIN_TOKEN_KEY = "infolinks_token";
+
+function hasAdminSession() {
+  const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    if (payload.exp * 1000 > Date.now()) return true;
+  } catch {
+    /* ignore bad tokens */
+  }
+  localStorage.removeItem(ADMIN_TOKEN_KEY);
+  return false;
+}
+
 export function renderMastheadOnce() {
   mount(
     document.getElementById("masthead"),
@@ -85,6 +100,7 @@ export function renderMasthead() {
 }
 
 export function renderFooter({ canInstall }) {
+  const admin = hasAdminSession();
   mount(
     document.getElementById("foot"),
     html`<div class="foot-inner">
@@ -94,8 +110,12 @@ export function renderFooter({ canInstall }) {
         <a data-nav href="/report-submit?mode=add">${t("foot.add")}</a>
         <a data-nav href="/feedback">${t("foot.feedback")}</a>
         <a data-nav href="/tips">${t("tab.tips")}</a>
+        <a data-nav href="/about">${t("foot.about")}</a>
         <a href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>
         ${canInstall ? html`<button type="button" class="link-btn" data-action="install">${t("tips.install.cta")}</button>` : ""}
+        ${admin
+          ? html`<a class="foot-staff" data-nav href="/admin">${t("foot.dashboard")}</a>`
+          : html`<a class="foot-staff" data-nav href="/admin-gate">${t("foot.staff")}</a>`}
       </nav>
       <p class="foot-credit">${t("foot.design")} <a href="${DESIGNER}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Rachad Ghanem</bdi></a></p>
     </div>`,

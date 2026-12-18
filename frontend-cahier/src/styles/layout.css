@@ -386,6 +386,11 @@
   color: var(--text);
 }
 
+.foot-links .foot-staff {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 .foot-credit {
   font-size: var(--fs-xs);
   color: var(--muted);

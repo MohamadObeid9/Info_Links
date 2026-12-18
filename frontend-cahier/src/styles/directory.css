@@ -17,14 +17,20 @@
   max-width: 52ch;
 }
 
-.notebooks {
+.notebooks,
+.slims {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 15rem));
+  grid-template-columns: repeat(3, minmax(0, 15rem));
   gap: 1.75rem 1.5rem;
 }
 
-.notebook {
+.slims {
+  margin-top: 1.75rem;
+}
+
+.notebook,
+.slim {
   position: relative;
   display: grid;
   place-items: center;
@@ -40,7 +46,8 @@
     box-shadow 0.12s ease-out;
 }
 
-.notebook::before {
+.notebook::before,
+.slim::before {
   content: "";
   position: absolute;
   inset-block: 0;
@@ -50,22 +57,33 @@
   border-inline-end: 2px solid rgb(0 0 0 / 0.35);
 }
 
-.notebook:hover {
+.notebook:hover,
+.slim:hover {
   transform: translate(-3px, -4px) rotate(-1.2deg);
   box-shadow: 11px 12px 0 var(--line);
 }
 
-.notebook:active {
+.notebook:active,
+.slim:active {
   transform: translate(4px, 4px);
   box-shadow: 2px 2px 0 var(--line);
 }
 
 .etiquette {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 0.85rem 1.1rem 0.9rem;
   min-width: 78%;
   max-width: 100%;
   text-align: center;
   gap: 0.35rem;
+}
+
+.slim .etiquette {
+  flex-direction: column-reverse;
+  gap: 0.45rem;
 }
 
 .etiquette-name {
@@ -87,67 +105,11 @@
   line-height: 1;
 }
 
-.slims {
-  list-style: none;
-  margin-top: 2rem;
-  max-width: 48rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
-}
-
-.slim {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3.6rem;
-  padding-block: 0.5rem;
-  padding-inline: 1.4rem 0.75rem;
-  background: var(--cover);
-  border: 3px solid var(--line);
-  box-shadow: 5px 5px 0 var(--line);
-  text-decoration: none;
-  transition: transform 0.12s ease-out;
-}
-
-.slim::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 0.55rem;
-  background: rgb(0 0 0 / 0.28);
-}
-
-.slim:hover {
-  transform: translate(-2px, -2px);
-}
-
 .slim-icon {
-  font-size: 1.2rem;
-}
-
-.slim-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  background: #fff;
-  color: #0e1116;
-  border: 2px solid #0e1116;
-  border-radius: 5px;
-  padding: 0.1rem 0.55rem;
-  font-weight: 800;
-  font-size: var(--fs-s);
-}
-
-.everything {
-  font-size: var(--fs-3xl);
-  font-variation-settings: "wdth" 85;
+  display: block;
+  font-size: 1.85rem;
   line-height: 1;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 4px double var(--outline);
-  max-width: max-content;
+  font-style: normal;
 }
 
 .cover-band {
@@ -217,13 +179,16 @@
 }
 
 .pill {
+  appearance: none;
   padding: 0.35rem 0.9rem;
   border: 2px solid var(--outline);
   background: var(--paper);
+  font: inherit;
   font-size: var(--fs-s);
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
+  cursor: pointer;
 }
 
 .pill:hover {
@@ -696,12 +661,14 @@
     margin-bottom: 1.5rem;
   }
 
-  .notebooks {
+  .notebooks,
+  .slims {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
 
-  .notebook {
+  .notebook,
+  .slim {
     aspect-ratio: 3 / 4;
     padding-inline-start: 1.25rem;
     box-shadow: 5px 5px 0 var(--line);
@@ -719,9 +686,8 @@
     font-size: var(--fs-m);
   }
 
-  .slims {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+  .slim-icon {
+    font-size: 1.5rem;
   }
 
   .cover-inner {

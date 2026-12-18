@@ -96,6 +96,8 @@ export const SECTION_COVERS = {
   favorites: "--cover-pink",
   report: "--cover-graphite",
   feedback: "--cover-teal",
+  about: "--cover-blue",
+  admin: "--cover-graphite",
 };
 
 export function programCover(program) {

@@ -768,6 +768,85 @@
   }
 }
 
+.admin-login {
+  max-width: 28rem;
+}
+
+.admin-login-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  max-width: 15rem;
+  margin-block: 1.25rem 1rem;
+  padding-block: 1.25rem;
+  padding-inline: 1.75rem 1rem;
+  background: var(--cover);
+  border: 3px solid var(--line);
+  box-shadow: 8px 8px 0 var(--line);
+}
+
+.admin-login-cover::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.85rem;
+  background: rgb(0 0 0 / 0.28);
+  border-inline-end: 2px solid rgb(0 0 0 / 0.35);
+}
+
+.admin-year-block {
+  margin-top: 1.25rem;
+}
+
+.admin-sem-block {
+  margin-top: 0.85rem;
+}
+
+.admin-stats {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.admin-stat-value {
+  display: block;
+  font-family: var(--hand);
+  font-size: var(--fs-4xl);
+  font-weight: 700;
+  color: var(--margin);
+  line-height: 1;
+}
+
+.admin-stat-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.admin-status {
+  font-family: var(--hand);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  color: var(--pen);
+}
+
+.semester-body > p {
+  max-width: 54ch;
+  font-weight: 500;
+}
+
+.about-note {
+  margin-top: 0.55rem;
+  font-family: var(--hand);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--margin);
+  line-height: 1.2;
+  max-width: 40ch;
+}
+
 @media (max-width: 760px) {
   .picker-grid,
   .field-row {
