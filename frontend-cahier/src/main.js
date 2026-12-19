@@ -29,7 +29,18 @@ import { extraView, communityView, companiesView, favoritesView, tipsView, sideb
 import { checklistsView, toggleTick, toggleOpen, readTicks, checklistUrl } from "./views/checklists.js";
 import { aboutView } from "./views/about.js";
 import {
-  adminGateView, adminView, adminGate, adminLogin, adminLogout, setAdminTab, loadAdminTab, adminToken,
+  adminGateView,
+  adminView,
+  adminGate,
+  adminLogin,
+  adminLogout,
+  setAdminTab,
+  loadAdminTab,
+  adminToken,
+  adminDash,
+  bindAdminUi,
+  runAdminAction,
+  submitAdminForm,
 } from "./views/admin.js";
 import { serviceLinks } from "./views/parts.js";
 import {
@@ -39,6 +50,7 @@ import {
 setLanguage(state.lang);
 
 let installPrompt = null;
+let adminSearchTimer = 0;
 const main = document.getElementById("main");
 
 function skeleton() {
@@ -93,7 +105,7 @@ function paint() {
   else if (state.view === "feedback") view = feedbackView();
   else if (state.view === "about") view = aboutView();
   else if (state.view === "admin-gate") view = adminGateView();
-  else if (state.view === "admin") view = adminView(state.catalog);
+  else if (state.view === "admin") view = adminView();
   else view = homeView();
   mount(main, view);
   mount(document.getElementById("sidebar"), state.loading || state.view === "admin" || state.view === "admin-gate" ? "" : sidebar());
@@ -140,6 +152,22 @@ function onRoute(route, { initial, pop } = {}) {
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   if (changed && document.activeElement?.id !== "q") requestAnimationFrame(() => main.focus({ preventScroll: true }));
 }
+
+async function softReloadCatalog() {
+  const content = await loadContent();
+  const catalog = buildCatalog(content);
+  const services = await loadCollection("services", content.services);
+  set({
+    catalog,
+    services: (services || []).filter((s) => s.status !== "frozen").sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0)),
+  });
+}
+
+bindAdminUi({
+  softReload: softReloadCatalog,
+  paint: () => set({}),
+  catalog: () => state.catalog,
+});
 
 async function loadAll() {
   set({ loading: true, loadError: "" });
@@ -251,9 +279,11 @@ const actions = {
 
 document.addEventListener("click", (e) => {
   const el = e.target.closest?.("[data-action]");
-  if (!el || el.tagName === "INPUT") return;
-  const fn = actions[el.dataset.action];
+  if (!el || el.tagName === "INPUT" || el.tagName === "SELECT") return;
+  const name = el.dataset.action;
+  const fn = actions[name];
   if (fn) fn(el, e);
+  else if (name?.startsWith("admin-")) runAdminAction(el);
   if (el.closest(".account .menu")) el.closest("details").open = false;
 });
 
@@ -275,6 +305,11 @@ document.addEventListener("input", (e) => {
   if (d === "report" && e.target.type !== "checkbox" && e.target.type !== "radio" && e.target.tagName !== "SELECT") report[e.target.name] = e.target.value;
   if (d === "feedback" && e.target.name === "message") feedback.message = e.target.value;
   if (d === "admin-gate") adminGate[e.target.name] = e.target.value;
+  if (d === "admin-search") {
+    adminDash.search = e.target.value;
+    clearTimeout(adminSearchTimer);
+    adminSearchTimer = setTimeout(() => set({}), 120);
+  }
 });
 
 document.addEventListener("change", (e) => {
@@ -302,6 +337,7 @@ document.addEventListener("change", (e) => {
     else return;
     set({});
   }
+  if (el.dataset?.action === "admin-course-cascade") runAdminAction(el);
 });
 
 document.addEventListener("mouseover", (e) => {
@@ -378,6 +414,10 @@ document.addEventListener("submit", async (e) => {
       error.textContent = adminGate.error;
       error.hidden = false;
     }
+    return;
+  }
+  if (kind?.startsWith("admin-")) {
+    await submitAdminForm(form);
   }
 });
 

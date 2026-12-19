@@ -68,7 +68,7 @@ export function renderMasthead() {
       </button>
       ${isRegistered()
         ? html`<details class="account">
-            <summary class="btn btn-small"><span class="avatar" aria-hidden="true">${(state.user.first_name || "?")[0]}</span><span class="account-name">${state.user.handle}</span></summary>
+            <summary class="btn btn-small"><span class="avatar" aria-hidden="true">${(state.user.first_name || "?")[0]}</span><span class="account-name">${state.user.handle || state.user.first_name}</span></summary>
             <div class="menu">
               <a data-nav href="${href({ tab: "favorites" })}">⭐ ${t("tab.favorites")}</a>
               <button type="button" data-action="sign-out">${t("nav.signOut")}</button>

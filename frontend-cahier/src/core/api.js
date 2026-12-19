@@ -1,10 +1,41 @@
-import { load } from "./state.js";
+import { load, save } from "./state.js";
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code = "") {
     super(message);
     this.status = status;
+    this.code = code;
   }
+}
+
+/** Same key the old student app uses, so a sign-in is a real backend session. */
+export const STUDENT_TOKEN_KEY = "infolinks_student_token";
+
+function tokenUsable(token) {
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return !payload.exp || payload.exp * 1000 > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+export function studentToken() {
+  let token = load(STUDENT_TOKEN_KEY, "");
+  if (!token) {
+    const legacy = load("il.token", "");
+    if (legacy) {
+      save(STUDENT_TOKEN_KEY, legacy);
+      save("il.token", null);
+      token = legacy;
+    }
+  }
+  if (!tokenUsable(token)) {
+    if (token) save(STUDENT_TOKEN_KEY, null);
+    return "";
+  }
+  return token;
 }
 
 async function getJSON(url) {
@@ -30,7 +61,7 @@ export async function loadCollection(name, embedded) {
 
 export async function request(path, { method = "GET", body } = {}) {
   const headers = { Accept: "application/json" };
-  const token = load("il.token", "");
+  const token = studentToken();
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
   let res;
@@ -46,6 +77,6 @@ export async function request(path, { method = "GET", body } = {}) {
   } catch {
     data = null;
   }
-  if (!res.ok) throw new ApiError(res.status, data?.error || data?.message || `HTTP ${res.status}`);
+  if (!res.ok) throw new ApiError(res.status, data?.error || data?.message || `HTTP ${res.status}`, data?.code || "");
   return data;
 }
