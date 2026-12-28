@@ -1,4 +1,5 @@
 import { AppState } from "./state.js";
+import { pathView, viewPath } from "./view-paths.js";
 import { apiRequest } from "./supabase.js";
 import { setBtnLoading } from "./ui.js";
 import { showToast } from "./export.js";
@@ -14,11 +15,8 @@ import {
 // ===================== VIEWS =====================
 
 // ── Clean URLs (History API) ────────────────────────────────────────────────
-const VALID_VIEWS = ["home", "report-submit", "feedback", "about", "admin-gate", "admin"];
-
 function _getPathView() {
-  const path = window.location.pathname.replace("/", "");
-  return VALID_VIEWS.includes(path) ? path : "home";
+  return pathView();
 }
 
 function _expireTokenIfNeeded() {
@@ -63,7 +61,7 @@ function showView(v) {
   if (viewEl) viewEl.classList.add("active");
 
   // 3. Update URL (Clean)
-  const newPath = "/" + (v === "home" ? "" : v);
+  const newPath = viewPath(v);
   if (window.location.pathname !== newPath) {
     window.history.pushState({ view: v }, "", newPath);
   }

@@ -1,10 +1,9 @@
 import { html } from "../core/html.js";
 import { t } from "../core/i18n.js";
 import { state } from "../core/state.js";
-import { GITHUB } from "../ui/shell.js";
+import { GITHUB, TELEGRAM } from "../ui/shell.js";
 import { backLink, coverBand, SECTION_COVERS } from "./parts.js";
 
-const TELEGRAM = "https://t.me/Info_Links9";
 const GUIDE = "https://t.me/Info_Links_Contributing_Guide";
 
 const SECTIONS = [
@@ -19,7 +18,7 @@ const SECTIONS = [
       <a class="btn btn-primary" href="${GITHUB}" target="_blank" rel="noopener noreferrer">${t("about.help.github")} ↗</a>
       <a class="btn" href="${TELEGRAM}" target="_blank" rel="noopener noreferrer">${t("about.help.telegram")} ↗</a>
       <a class="btn" href="${GUIDE}" target="_blank" rel="noopener noreferrer">${t("about.help.guide")} ↗</a>
-      <a class="btn" data-nav href="/report-submit?mode=add">${t("foot.add")}</a>
+      <a class="btn" data-nav href="/report-submit?mode=add">${t("tips.add.cta")}</a>
     </p>`,
   ],
 ];

@@ -20,7 +20,7 @@ export function extraView() {
     .filter((s) => s.shown.length);
   return html`${head("tab.extra", "extra.sub")}
     ${sections.length
-      ? html`<div class="sheet">${sections.map(
+      ? html`<div class="sheet is-split">${sections.map(
           (s) => html`<section class="semester is-extra" aria-labelledby="ex-${s.id}">
             <div class="margin" aria-hidden="true"><span class="numeral is-icon">${s.icon}</span></div>
             <div class="semester-body">
@@ -119,11 +119,13 @@ export function tipsView({ canInstall }) {
     ["links", "🔗", ""],
     ["add", "➕", html`<p class="actions"><a class="btn btn-primary" data-nav href="/report-submit?mode=add">${t("tips.add.cta")}</a>
       <a class="btn" href="${TELEGRAM_GUIDE}" target="_blank" rel="noopener noreferrer">${t("tips.add.guide")} ↗</a></p>`],
+    ["report", "🛠️", html`<p class="actions"><a class="btn btn-primary" data-nav href="/report-submit">${t("tips.report.cta")}</a></p>`],
+    ["feedback", "💬", html`<p class="actions"><a class="btn btn-primary" data-nav href="/feedback">${t("tips.feedback.cta")}</a></p>`],
     ["promote", "🤝", html`<p class="actions"><a class="btn" href="${TELEGRAM_GUIDE}" target="_blank" rel="noopener noreferrer">${t("tips.promote.cta")} ↗</a></p>`],
     ["install", "📲", canInstall ? html`<p class="actions"><button type="button" class="btn btn-primary" data-action="install">${t("tips.install.cta")}</button></p>` : ""],
   ].filter(([id]) => matches(state.query, t(`tips.${id}.title`), t(`tips.${id}.body`)));
   return html`${head("tab.tips", "tips.sub")}
     ${tips.length
-      ? html`<div class="sheet">${tips.map(([id, icon, extra]) => tip(id, icon, `tips.${id}.title`, html`<p>${highlight(t(`tips.${id}.body`), state.query)}</p>${extra}`))}</div>`
+      ? html`<div class="sheet is-split">${tips.map(([id, icon, extra]) => tip(id, icon, `tips.${id}.title`, html`<p>${highlight(t(`tips.${id}.body`), state.query)}</p>${extra}`))}</div>`
       : nothing(state.query)}`;
 }

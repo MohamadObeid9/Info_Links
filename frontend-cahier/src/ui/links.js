@@ -38,6 +38,11 @@ export function openLink(link, programId) {
   requireStudent("link", () => confirmLink(link, programId));
 }
 
+/** Same leaving prompt as openLink, open to guests. */
+export function openPublicLink(url) {
+  confirmLink({ url, kind: "public" });
+}
+
 function confirmLink(link, programId) {
   const url = safeUrl(link.url);
   if (!url) {

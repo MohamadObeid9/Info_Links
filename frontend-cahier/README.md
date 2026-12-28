@@ -9,6 +9,7 @@ It replaces the student pages and the staff login/dashboard. `frontend/` remains
 When `frontend-cahier/dist` is built, the Go server (`internal/api/router.go`):
 
 - serves `frontend-cahier/dist/index.html` for `/`, `/tips`, `/checklists`, `/report-submit`, `/feedback`, `/about`, `/admin-gate` and `/admin`;
+- serves the previous UI from `frontend/dist/index.html` at `/old` and its views (`/old/about`, …);
 - looks for static files in `frontend-cahier/dist` first, then in `frontend/dist`.
 
 Without `frontend-cahier/dist`, everything is served from `frontend/` exactly as before. The Docker image builds both.
@@ -32,7 +33,7 @@ npm run build      # dist/, then the Go server on :8080 serves it
 It uses the existing endpoints:
 
 - `GET /api/content`, `GET /api/services`
-- `POST /api/users/guest`, `POST /api/users/register`, `POST /api/users/login`, `GET /api/users/me`
+- `POST /api/users/guest`, `POST /api/users/register`, `POST /api/users/login`, `GET /api/users/me`, `PATCH /api/users/me/preferences`
 - `POST` and `DELETE /api/users/me/favorites/{id}`
 - `POST /api/reports`, `POST /api/contributions` (in the admin panel's `[Type:…] [Content:…]` note format), `POST /api/feedback`
 - `POST /api/page_views`, `/api/link_clicks`, `/api/service_clicks`, `/api/search_events`

@@ -5,7 +5,7 @@ import "fmt"
 // User represents a user or a guest.
 // PreferedLang and PreferedTheme keep the DB spelling (single r) on purpose so
 // the column, the struct field and the JSON key never drift apart. They are
-// read-only for now: the API exposes them but has no endpoint to change them.
+// changed through PATCH /api/users/me/preferences.
 type User struct {
 	ID                int    `json:"id"`
 	FirstName         string `json:"first_name"`

@@ -116,7 +116,8 @@
   animation: il-tab 0.22s var(--ease-out);
 }
 
-[data-enter] .sheet::before {
+[data-enter] .sheet::before,
+[data-enter] .sheet.is-split .semester > .margin::after {
   transform-origin: top;
   animation: il-draw 0.7s var(--ease-out) backwards;
 }

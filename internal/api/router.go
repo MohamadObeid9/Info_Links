@@ -62,6 +62,7 @@ func registerPublicRoutes(mux *http.ServeMux, h *Handler, cfg config.Config) {
 	mux.HandleFunc("POST /api/users/login", h.handleLoginUser)
 	mux.HandleFunc("POST /api/users/register", h.handleRegisterUser)
 	mux.HandleFunc("GET /api/users/me", middleware.RequireUser(jwtSecret, h.handleGetMe))
+	mux.HandleFunc("PATCH /api/users/me/preferences", middleware.RequireUser(jwtSecret, h.handlePatchPreferences))
 	mux.HandleFunc("POST /api/users/me/favorites/{course_id}", middleware.RequireRegisteredUser(jwtSecret, h.handleAddFavorite))
 	mux.HandleFunc("DELETE /api/users/me/favorites/{course_id}", middleware.RequireRegisteredUser(jwtSecret, h.handleRemoveFavorite))
 
@@ -209,6 +210,12 @@ func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
 			return
 		}
 
+		if isLegacyPath(r.URL.Path) {
+			w.Header().Set("Cache-Control", cacheControlHTML)
+			http.ServeFile(w, r, filepath.Join(staticDir, "index.html"))
+			return
+		}
+
 		if r.URL.Path != "/" {
 			relPath := strings.TrimPrefix(filepath.Clean(r.URL.Path), "/")
 			for i, dir := range dirs {
@@ -238,6 +245,22 @@ func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
 		}
 		http.NotFound(w, r)
 	})
+}
+
+// isLegacyPath matches /old and the previous UI's views under it.
+func isLegacyPath(path string) bool {
+	switch path {
+	case "/old",
+		"/old/",
+		"/old/report-submit",
+		"/old/feedback",
+		"/old/about",
+		"/old/admin-gate",
+		"/old/admin":
+		return true
+	default:
+		return false
+	}
 }
 
 func isSPAPath(path string) bool {

@@ -11,8 +11,9 @@ import "./styles/components.css";
 import "./styles/motion.css";
 
 import { html, mount } from "./core/html.js";
-import { state, set, subscribe, save, isRegistered } from "./core/state.js";
-import { setLanguage, t } from "./core/i18n.js";
+import { state, set, subscribe, isRegistered } from "./core/state.js";
+import { t } from "./core/i18n.js";
+import { startPreferences, chooseLanguage, chooseTheme } from "./core/preferences.js";
 import { loadContent, loadCollection } from "./core/api.js";
 import { buildCatalog } from "./core/data.js";
 import { startRouter, navigate, href, parse } from "./core/router.js";
@@ -21,7 +22,7 @@ import { trackView, trackSearch, startAnalytics } from "./core/analytics.js";
 import { keepFocus } from "./ui/focus.js";
 import { renderMastheadOnce, renderMasthead, renderFooter } from "./ui/shell.js";
 import { openAuth, requireStudent } from "./ui/auth.js";
-import { openLink } from "./ui/links.js";
+import { openLink, openPublicLink } from "./ui/links.js";
 import { toast } from "./ui/toast.js";
 import { suggestCompany, suggestChecklist } from "./ui/suggest.js";
 import { directoryView } from "./views/directory.js";
@@ -47,7 +48,7 @@ import {
   reportView, feedbackView, report, feedback, prefillReport, reportProblem, reportPayload, resetReport, send,
 } from "./views/forms.js";
 
-setLanguage(state.lang);
+startPreferences();
 
 let installPrompt = null;
 let adminSearchTimer = 0;
@@ -109,7 +110,7 @@ function paint() {
   else view = homeView();
   mount(main, view);
   mount(document.getElementById("sidebar"), state.loading || state.view === "admin" || state.view === "admin-gate" ? "" : sidebar());
-  renderFooter({ canInstall: !!installPrompt });
+  renderFooter();
   document.title = titleFor();
 }
 
@@ -197,17 +198,14 @@ async function loadAll() {
 }
 
 const actions = {
-  "set-lang": (el) => {
-    const lang = setLanguage(el.dataset.lang);
-    save("il.lang", lang);
-    set({ lang });
-  },
-  "toggle-theme": () => {
-    const theme = state.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    save("il.theme", theme);
-    syncThemeColor();
-    set({ theme });
+  "set-lang": (el) => chooseLanguage(el.dataset.lang),
+  "set-theme": (el) => {
+    const menu = el.closest("details");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus({ preventScroll: true });
+    }
+    chooseTheme(el.dataset.value);
   },
   "sign-in": (el) => openAuth({ reason: el.dataset.reason || "", mode: "login" }),
   "sign-out": async () => {
@@ -218,6 +216,10 @@ const actions = {
     e.preventDefault();
     const link = state.catalog.linkIndex.get(`${el.dataset.kind}:${el.dataset.id}`);
     if (link) openLink(link, el.dataset.program);
+  },
+  "open-public-link": (el, e) => {
+    e.preventDefault();
+    openPublicLink(el.href);
   },
   "open-service": (el, e) => {
     e.preventDefault();
@@ -278,6 +280,8 @@ const actions = {
 };
 
 document.addEventListener("click", (e) => {
+  const themeMenu = document.querySelector(".theme-menu[open]");
+  if (themeMenu && !themeMenu.contains(e.target)) themeMenu.open = false;
   const el = e.target.closest?.("[data-action]");
   if (!el || el.tagName === "INPUT" || el.tagName === "SELECT") return;
   const name = el.dataset.action;
@@ -422,6 +426,12 @@ document.addEventListener("submit", async (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  const themeMenu = e.key === "Escape" && document.querySelector(".theme-menu[open]");
+  if (themeMenu) {
+    themeMenu.open = false;
+    themeMenu.querySelector("summary")?.focus();
+    return;
+  }
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
     e.preventDefault();
@@ -436,19 +446,6 @@ document.addEventListener("keydown", (e) => {
 const phone = matchMedia("(max-width: 760px)");
 phone.addEventListener("change", () => set({ mobile: phone.matches }));
 set({ mobile: phone.matches });
-
-function syncThemeColor() {
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = state.theme === "dark" || document.documentElement.dataset.theme === "dark" ? "#0b1f8c" : "#1532c6";
-}
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-  if (localStorage.getItem("il.theme")) return;
-  const theme = e.matches ? "dark" : "light";
-  document.documentElement.dataset.theme = theme;
-  syncThemeColor();
-  set({ theme });
-});
-syncThemeColor();
 
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();

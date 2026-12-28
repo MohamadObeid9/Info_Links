@@ -15,6 +15,7 @@ export const state = {
 
   lang: read("il.lang", "en"),
   theme: document.documentElement.dataset.theme || "light",
+  themePref: ["light", "dark"].includes(read("il.theme", "")) ? read("il.theme", "") : "system",
 
   loading: true,
   loadError: "",

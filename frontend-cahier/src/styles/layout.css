@@ -233,6 +233,47 @@
   color: #0e1116;
 }
 
+.theme-menu {
+  position: relative;
+}
+
+.theme-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.theme-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.theme-menu[open] summary {
+  border-color: currentColor;
+}
+
+.theme-menu .menu {
+  min-width: 10rem;
+  z-index: 1;
+}
+
+.theme-menu .menu :focus-visible {
+  outline-color: var(--text);
+  outline-offset: -3px;
+}
+
+.menu .theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-option[aria-pressed="true"] {
+  font-weight: 800;
+}
+
+.theme-check {
+  margin-inline-start: auto;
+}
+
 .tabs {
   max-width: 84rem;
   margin: 0 auto;

@@ -2,9 +2,11 @@ import { html, mount } from "../core/html.js";
 import { t, LANGUAGES, currentLanguage } from "../core/i18n.js";
 import { state, isRegistered } from "../core/state.js";
 import { href } from "../core/router.js";
+import { THEMES } from "../core/preferences.js";
 
 export const GITHUB = "https://github.com/MohamadObeid9/Info_Links";
 export const DESIGNER = "https://rachadghanem.com";
+export const TELEGRAM = "https://t.me/Info_Links9";
 
 const ADMIN_TOKEN_KEY = "infolinks_token";
 
@@ -56,6 +58,9 @@ export function renderMasthead() {
   if (input.value !== state.query && document.activeElement !== input) input.value = state.query;
 
   const lang = currentLanguage();
+  const theme = THEMES.find((th) => th.code === state.themePref) || THEMES[0];
+  const themeLabel = t("nav.themeCurrent", { theme: t(`theme.${theme.code}`) });
+  const themeOpen = !!document.querySelector(".theme-menu[open]");
   mount(
     document.getElementById("controls"),
     html`<div class="lang" role="group" aria-label="${t("nav.language")}">
@@ -63,9 +68,18 @@ export function renderMasthead() {
           (l) => html`<button type="button" class="lang-btn" data-action="set-lang" data-lang="${l.code}" aria-pressed="${l.code === lang}" lang="${l.code}" title="${l.name}">${l.short}</button>`,
         )}
       </div>
-      <button type="button" class="icon-btn" data-action="toggle-theme" aria-label="${t(state.theme === "dark" ? "nav.light" : "nav.dark")}" title="${t(state.theme === "dark" ? "nav.light" : "nav.dark")}">
-        <span aria-hidden="true">${state.theme === "dark" ? "☀️" : "🌙"}</span>
-      </button>
+      <details class="theme-menu" ${themeOpen ? "open" : ""}>
+        <summary class="icon-btn" id="theme-toggle" aria-label="${themeLabel}" title="${themeLabel}">
+          <span aria-hidden="true">${theme.icon}</span>
+        </summary>
+        <div class="menu" role="group" aria-label="${t("nav.theme")}">
+          ${THEMES.map(
+            (th) => html`<button type="button" class="theme-option" data-action="set-theme" data-value="${th.code}" aria-pressed="${th.code === theme.code}">
+              <span aria-hidden="true">${th.icon}</span><span>${t(`theme.${th.code}`)}</span>${th.code === theme.code ? html`<span class="theme-check" aria-hidden="true">✓</span>` : ""}
+            </button>`,
+          )}
+        </div>
+      </details>
       ${isRegistered()
         ? html`<details class="account">
             <summary class="btn btn-small"><span class="avatar" aria-hidden="true">${(state.user.first_name || "?")[0]}</span><span class="account-name">${state.user.handle || state.user.first_name}</span></summary>
@@ -99,25 +113,22 @@ export function renderMasthead() {
   tabs.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
-export function renderFooter({ canInstall }) {
+export function renderFooter() {
   const admin = hasAdminSession();
   mount(
     document.getElementById("foot"),
     html`<div class="foot-inner">
       <p class="foot-line">${t("foot.line")}</p>
       <nav class="foot-links" aria-label="${t("foot.more")}">
-        <a data-nav href="/report-submit">${t("foot.report")}</a>
-        <a data-nav href="/report-submit?mode=add">${t("foot.add")}</a>
-        <a data-nav href="/feedback">${t("foot.feedback")}</a>
         <a data-nav href="/tips">${t("tab.tips")}</a>
         <a data-nav href="/about">${t("foot.about")}</a>
-        <a href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        ${canInstall ? html`<button type="button" class="link-btn" data-action="install">${t("tips.install.cta")}</button>` : ""}
+        <a href="${GITHUB}" data-action="open-public-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${TELEGRAM}" data-action="open-public-link" target="_blank" rel="noopener noreferrer">${t("platform.telegram")}</a>
         ${admin
           ? html`<a class="foot-staff" data-nav href="/admin">${t("foot.dashboard")}</a>`
           : html`<a class="foot-staff" data-nav href="/admin-gate">${t("foot.staff")}</a>`}
       </nav>
-      <p class="foot-credit">${t("foot.design")} <a href="${DESIGNER}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Rachad Ghanem</bdi></a></p>
+      <p class="foot-credit">${t("foot.design")} <a href="${DESIGNER}" data-action="open-public-link" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Rachad Ghanem</bdi></a></p>
     </div>`,
   );
 }

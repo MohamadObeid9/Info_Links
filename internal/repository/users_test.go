@@ -100,6 +100,21 @@ func TestUserRepository_CreateGuest(t *testing.T) {
 	}
 }
 
+func TestUserRepository_UpdatePreferences(t *testing.T) {
+	repo, mock := newTestUserRepo(t)
+	mock.ExpectQuery(updateUserPreferencesQuery).WithArgs(19, "eng", "system").
+		WillReturnRows(userRow(19, "mohamad", "hassan", 55, false, "[]"))
+	got, err := repo.UpdatePreferences(context.Background(), 19, "eng", "system")
+	assertRepoErr(t, mock, err, nil)
+	if want := wantUser(19, "mohamad", "hassan", 55, false, []int{}); !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+
+	mock.ExpectQuery(updateUserPreferencesQuery).WithArgs(404, "fr", "").WillReturnError(sql.ErrNoRows)
+	_, err = repo.UpdatePreferences(context.Background(), 404, "fr", "")
+	assertRepoErr(t, mock, err, errs.ErrUserNotFound)
+}
+
 func TestUserRepository_ClaimGuest(t *testing.T) {
 	tests := []struct {
 		name     string

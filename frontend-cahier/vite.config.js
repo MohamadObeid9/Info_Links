@@ -1,10 +1,40 @@
-import { defineConfig } from "vite";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { createServer, defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const backend = "http://localhost:8080";
 
+// Dev only: mount the previous UI from ../frontend at /old, as the Go server does.
+function legacyFrontend() {
+  const root = fileURLToPath(new URL("../frontend", import.meta.url));
+  return {
+    name: "legacy-frontend",
+    apply: "serve",
+    async configureServer(server) {
+      if (!existsSync(`${root}/index.html`) || process.env.VITEST) return;
+      const legacy = await createServer({
+        configFile: false,
+        root,
+        base: "/old/",
+        appType: "spa",
+        cacheDir: `${root}/node_modules/.vite-old`,
+        server: { middlewareMode: true, hmr: { server: server.httpServer, path: "__hmr" } },
+      });
+      server.httpServer?.on("close", () => legacy.close());
+      server.middlewares.use((req, res, next) => {
+        const path = req.url.split("?")[0];
+        if (path === "/old") req.url = "/old/" + req.url.slice(4);
+        else if (!path.startsWith("/old/")) return next();
+        legacy.middlewares(req, res, next);
+      });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    legacyFrontend(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: false,
@@ -29,7 +59,7 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api\//, /^\/admin/, /^\/courses?(\/|$)/, /^\/program\//, /^\/sitemap/, /^\/robots/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/old(\/|$)/, /^\/admin/, /^\/courses?(\/|$)/, /^\/program\//, /^\/sitemap/, /^\/robots/],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.endsWith(".woff2"),

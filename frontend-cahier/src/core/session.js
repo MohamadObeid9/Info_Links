@@ -1,5 +1,6 @@
 import { request, ApiError, STUDENT_TOKEN_KEY, studentToken } from "./api.js";
 import { state, set, save, load, isRegistered } from "./state.js";
+import { syncPreferences, flushPreferences } from "./preferences.js";
 
 const UID_KEY = "infolinks_student_uid";
 const HAS_ACCOUNT_KEY = "infolinks_has_account";
@@ -17,7 +18,7 @@ export function validateIdentity(input) {
   return "";
 }
 
-function applyUser(user) {
+function applyUser(user, prefs = "resume") {
   const registered = !!user && user.is_guest === false;
   if (registered) {
     save(HAS_ACCOUNT_KEY, "1");
@@ -26,6 +27,7 @@ function applyUser(user) {
     save(UID_KEY, null);
   }
   set({ user: user || null, favorites: new Set(user?.favorite_course_ids || []) });
+  syncPreferences(user, prefs);
 }
 
 function storeToken(token) {
@@ -40,9 +42,9 @@ async function createGuest() {
   return studentToken();
 }
 
-async function loadProfile() {
+async function loadProfile(prefs = "resume") {
   const user = await request("/api/users/me");
-  applyUser(user);
+  applyUser(user, prefs);
   return user;
 }
 
@@ -56,8 +58,9 @@ export function bootstrap() {
 
 async function runBootstrap() {
   try {
-    if (!studentToken()) await createGuest();
-    if (studentToken()) await loadProfile();
+    const fresh = !studentToken();
+    if (fresh) await createGuest();
+    if (studentToken()) await loadProfile(fresh ? "carry" : "resume");
   } catch (err) {
     if (err.status === 401 || err.status === 403) {
       await resetToGuest();
@@ -73,7 +76,7 @@ async function resetToGuest() {
   save(UID_KEY, null);
   try {
     await createGuest();
-    await loadProfile();
+    await loadProfile("carry");
   } catch {
     applyUser(null);
   }
@@ -85,17 +88,20 @@ async function resetToGuest() {
  */
 export async function authenticate(mode, input, { confirmDifferent = false } = {}) {
   await bootstrap();
+  await flushPreferences();
   const body = clean(input);
   if (mode === "register") body.confirm_different = !!confirmDifferent;
   const path = mode === "register" ? "/api/users/register" : "/api/users/login";
   const data = await request(path, { method: "POST", body });
   storeToken(data?.token);
-  if (data?.user) applyUser(data.user);
-  else await loadProfile();
+  const prefs = mode === "register" ? "carry" : "adopt";
+  if (data?.user) applyUser(data.user, prefs);
+  else await loadProfile(prefs);
   return state.user;
 }
 
 export async function signOut() {
+  await flushPreferences();
   await resetToGuest();
 }
 

@@ -26,11 +26,11 @@
 }
 
 .slims {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
+  row-gap: 1rem;
 }
 
-.notebook,
-.slim {
+.notebook {
   position: relative;
   display: grid;
   place-items: center;
@@ -46,8 +46,7 @@
     box-shadow 0.12s ease-out;
 }
 
-.notebook::before,
-.slim::before {
+.notebook::before {
   content: "";
   position: absolute;
   inset-block: 0;
@@ -57,14 +56,12 @@
   border-inline-end: 2px solid rgb(0 0 0 / 0.35);
 }
 
-.notebook:hover,
-.slim:hover {
+.notebook:hover {
   transform: translate(-3px, -4px) rotate(-1.2deg);
   box-shadow: 11px 12px 0 var(--line);
 }
 
-.notebook:active,
-.slim:active {
+.notebook:active {
   transform: translate(4px, 4px);
   box-shadow: 2px 2px 0 var(--line);
 }
@@ -79,11 +76,6 @@
   max-width: 100%;
   text-align: center;
   gap: 0.35rem;
-}
-
-.slim .etiquette {
-  flex-direction: column-reverse;
-  gap: 0.45rem;
 }
 
 .etiquette-name {
@@ -105,11 +97,59 @@
   line-height: 1;
 }
 
+.slim {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 3.6rem;
+  padding-block: 0.5rem;
+  padding-inline: 1.4rem 0.75rem;
+  background: var(--cover);
+  border: 3px solid var(--line);
+  box-shadow: 5px 5px 0 var(--line);
+  text-decoration: none;
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+}
+
+.slim::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.55rem;
+  background: rgb(0 0 0 / 0.28);
+}
+
+.slim:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--line);
+}
+
+.slim:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--line);
+}
+
 .slim-icon {
-  display: block;
-  font-size: 1.85rem;
+  flex: none;
+  font-size: 1.2rem;
   line-height: 1;
-  font-style: normal;
+}
+
+.slim-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: #fff;
+  color: #0e1116;
+  border: 2px solid #0e1116;
+  border-radius: 5px;
+  padding: 0.1rem 0.55rem;
+  font-weight: 800;
+  font-size: var(--fs-s);
 }
 
 .cover-band {
@@ -283,6 +323,20 @@
 
 .margin {
   position: relative;
+}
+
+.sheet.is-split::before {
+  display: none;
+}
+
+.sheet.is-split .semester > .margin::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  width: 7px;
+  border-inline: 2.5px solid var(--margin);
+  pointer-events: none;
 }
 
 .numeral {
@@ -667,8 +721,7 @@
     gap: 1rem;
   }
 
-  .notebook,
-  .slim {
+  .notebook {
     aspect-ratio: 3 / 4;
     padding-inline-start: 1.25rem;
     box-shadow: 5px 5px 0 var(--line);
@@ -686,8 +739,24 @@
     font-size: var(--fs-m);
   }
 
+  .slims {
+    margin-top: 1.5rem;
+    row-gap: 0.75rem;
+  }
+
+  .slim {
+    gap: 0.3rem;
+    padding-inline: 0.9rem 0.35rem;
+  }
+
   .slim-icon {
-    font-size: 1.5rem;
+    font-size: 1.05rem;
+  }
+
+  .slim-name {
+    padding-inline: 0.35rem;
+    font-size: 0.8rem;
+    overflow-wrap: break-word;
   }
 
   .cover-inner {
@@ -701,6 +770,10 @@
 
   .semester > .margin {
     border-inline-end: 3px solid var(--margin);
+  }
+
+  .sheet.is-split .semester > .margin::after {
+    display: none;
   }
 
   .numeral {

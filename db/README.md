@@ -102,8 +102,8 @@ Added in `000004_add_user_system` (see [ADR 008](../docs/adr/008-student-identit
 | `number` | 1-100, enforced by `users_number_range_chk`; null for guests |
 | `is_guest` | `true` until the visitor registers and claims the row |
 | `favorite_course_ids` | Current favorites set, kept for one-read "My Courses" |
-| `prefered_lang` | Read-only preference, default `eng`; CHECK allows `eng`, `fr`, `ar` (spelling matches the column) |
-| `prefered_theme` | Read-only preference, default `system`; CHECK allows `system`, `dark`, `light` |
+| `prefered_lang` | Language preference, default `eng`; CHECK allows `eng`, `fr`, `ar` (spelling matches the column) |
+| `prefered_theme` | Theme preference, default `system`; CHECK allows `system`, `dark`, `light` |
 | `created_at`, `last_seen_at` | First seen and last activity |
 
 Uniqueness is a **partial index** — `users_unique_username` on `(first_name, last_name, number) WHERE is_guest = false`. Guests are exempt, so unnamed guest rows never collide. A duplicate registration raises `23505`, which the API returns as `409`.

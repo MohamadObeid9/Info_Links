@@ -98,7 +98,7 @@ function tree(programs, query) {
     );
   }
   if (single) blocks = blocks.flat();
-  return html`<div class="sheet">${withServices(blocks)}</div>`;
+  return html`<div class="sheet is-split">${withServices(blocks)}</div>`;
 }
 
 function extraMatches(query) {
@@ -151,8 +151,7 @@ function shelf({ titleTag = "h1" } = {}) {
     <ul class="slims">
       ${SECTIONS.filter(([tab]) => state.available[tab] !== false).map(
         ([tab, icon]) => html`<li><a class="slim" style="--cover: var(${SECTION_COVERS[tab]})" data-nav href="${href({ tab })}">
-          ${etiquette(t(`tab.${tab}`), html`<span class="slim-icon" aria-hidden="true">${icon}</span>`)}
-        </a></li>`,
+          <span class="slim-icon" aria-hidden="true">${icon}</span><span class="slim-name">${t(`tab.${tab}`)}</span></a></li>`,
       )}
     </ul>
   </section>`;
