@@ -4,6 +4,7 @@ import { isRegistered } from "../core/state.js";
 import { authenticate, validateIdentity, hasAccountOnDevice } from "../core/session.js";
 import { openModal, closeModal } from "./modal.js";
 import { toast } from "./toast.js";
+import { copyText } from "./links.js";
 
 export function requireStudent(reason, then) {
   if (isRegistered()) {
@@ -85,9 +86,7 @@ function bindAuth(dialog, { reason, then, mode, preset } = {}) {
     button.disabled = true;
     try {
       const user = await authenticate("register", preset, { confirmDifferent: true });
-      closeModal();
-      toast(t("auth.welcome", { handle: user?.handle || "" }));
-      then?.();
+      showSavedLogin(preset, user, then);
     } catch (err) {
       error.hidden = false;
       error.textContent = err.status === 409 ? t("auth.error.taken") : t("error.network");
@@ -105,9 +104,12 @@ function bindAuth(dialog, { reason, then, mode, preset } = {}) {
     button.setAttribute("aria-busy", "true");
     try {
       const user = await authenticate(mode, input);
-      closeModal();
-      toast(t("auth.welcome", { handle: user?.handle || "" }));
-      then?.();
+      if (mode === "register") showSavedLogin(input, user, then);
+      else {
+        closeModal();
+        toast(t("auth.welcome", { handle: user?.handle || "" }));
+        then?.();
+      }
     } catch (err) {
       if (err.status === 409 && err.code === "name_exists") {
         openModal({ title: t("auth.dup.title"), body: duplicateForm(input) });
@@ -126,6 +128,35 @@ function bindAuth(dialog, { reason, then, mode, preset } = {}) {
         button.disabled = false;
         button.removeAttribute("aria-busy");
       }
+    }
+  });
+}
+
+function showSavedLogin(creds, user, then) {
+  const first = String(creds.first_name || user?.first_name || "").trim();
+  const last = String(creds.last_name || user?.last_name || "").trim();
+  const number = String(creds.number || user?.number || "");
+  const text = `${first} · ${last} · ${number}`;
+  const dialog = openModal({
+    title: t("auth.savedTitle"),
+    body: html`<p class="lede">${t("auth.savedBody")}</p>
+      <p class="saved-login"><bdi>${text}</bdi></p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-copy-login>${t("auth.savedCopy")}</button>
+        <button type="button" class="btn" data-close>${t("auth.savedDone")}</button>
+      </div>`,
+    onClose: () => {
+      toast(t("auth.welcome", { handle: user?.handle || "" }));
+      then?.();
+    },
+  });
+  dialog.querySelector("[data-copy-login]")?.addEventListener("click", async (e) => {
+    const button = e.currentTarget;
+    try {
+      await copyText(`${first} ${last} ${number}`);
+      button.textContent = t("auth.savedCopied");
+    } catch {
+      toast(t("link.copyFailed"), { error: true });
     }
   });
 }

@@ -1,7 +1,8 @@
-import { describe, it, expect } from "vitest";
-import { encodeContributionNote } from "./forms.js";
+import { describe, it, expect, beforeEach } from "vitest";
+import { encodeContributionNote, report, reportProblem, resetReport, feedback, feedbackProblem } from "./forms.js";
 import { parseItems, tickKey } from "./checklists.js";
-import { safeUrl } from "../ui/links.js";
+import { safeUrl, whatsappHref } from "../ui/links.js";
+import { state } from "../core/state.js";
 import { validateIdentity } from "../core/session.js";
 
 describe("contribution note", () => {
@@ -51,6 +52,75 @@ describe("leaving confirmation", async () => {
     expect(platformOf("https://drive.google.com/drive/folders/x")).toBe("Google Drive");
     expect(platformOf("https://classroom.google.com/c/x")).toBe("Google Classroom");
     expect(platformOf("https://drive.google.com.evil.example/x")).toBe("drive.google.com.evil.example");
+    expect(platformOf("https://wa.me/96171123456")).toBe("WhatsApp");
+  });
+});
+
+describe("whatsapp links", () => {
+  it("turns a phone number into a wa.me address", () => {
+    expect(whatsappHref("+961 71 123 456")).toBe("https://wa.me/96171123456");
+    expect(whatsappHref("https://wa.me/96171123456")).toBe("https://wa.me/96171123456");
+    expect(whatsappHref("")).toBe("");
+  });
+});
+
+describe("report and feedback forms", () => {
+  const course = {
+    id: 12,
+    code: "NFA008",
+    name: "Bases de données",
+    links: [{ id: 4, url: "https://t.me/nfa008", label: "Groupe" }],
+  };
+
+  beforeEach(() => {
+    state.catalog = { courseById: new Map([[12, course]]) };
+    Object.assign(report, { mode: "report", courseId: "12", linkId: "", description: "", url: "" });
+    Object.assign(feedback, { category: "", rating: 0, message: "" });
+  });
+
+  it("refuses a report that does not name one link", () => {
+    report.description = "the group is full";
+    expect(reportProblem()).toBe("form.error.link");
+    report.linkId = "4";
+    expect(reportProblem()).toBe("");
+  });
+
+  it("clears the report form after a successful send", () => {
+    Object.assign(report, {
+      programId: "1",
+      yearId: "2",
+      semesterId: "3",
+      courseId: "12",
+      linkId: "4",
+      description: "the group is full",
+      url: "https://t.me/nfa008",
+      platform: "drive",
+      content: ["td"],
+      note: "mail l jem3a",
+      sending: true,
+    });
+    resetReport();
+    expect(report).toMatchObject({
+      programId: "",
+      yearId: "",
+      semesterId: "",
+      courseId: "",
+      linkId: "",
+      description: "",
+      url: "",
+      platform: "telegram",
+      content: [],
+      note: "",
+      sending: false,
+    });
+  });
+
+  it("asks what Other feedback is about", () => {
+    feedback.category = "other";
+    feedback.rating = 4;
+    expect(feedbackProblem()).toBe("feedback.error.other");
+    feedback.message = "the search is hard to find";
+    expect(feedbackProblem()).toBe("");
   });
 });
 

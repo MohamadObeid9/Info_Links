@@ -265,7 +265,7 @@ export function adminGateView() {
   }
   return html`<section class="wizard admin-login" aria-labelledby="staff-title">
     <a class="back" data-nav href="/"><span aria-hidden="true" class="back-arrow">←</span> ${t("admin.gate.back")}</a>
-    <div class="admin-login-cover" style="--cover: var(--cover-graphite)">
+    <div class="admin-login-cover" style="--cover: var(--cover-blue)">
       ${etiquette(t("admin.gate.title"), html`<span>${t("admin.gate.badge")}</span>`)}
     </div>
     <p class="wizard-sub">${t("admin.gate.sub")}</p>

@@ -82,6 +82,7 @@ describe("buildCatalog with the real dataset", () => {
     expect(semesterNumeral("Semestre 5")).toBe("5");
     expect(semesterNumeral("Semestres 6-7 (Communs)")).toBe("6–7");
     expect(contentTypes("exams, td,bogus")).toEqual(["td", "exams"]);
+    expect(contentTypes("sessions,td")).toEqual(["td"]);
     expect(contentTypes(null)).toEqual([]);
   });
 });

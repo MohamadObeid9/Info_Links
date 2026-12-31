@@ -1,5 +1,5 @@
 .shelf {
-  margin-bottom: 3rem;
+  margin-bottom: 0;
 }
 
 .shelf-title {
@@ -7,11 +7,11 @@
   line-height: 0.92;
   font-variation-settings: "wdth" 78;
   letter-spacing: -0.025em;
-  max-width: 14ch;
+  max-width: 22ch;
 }
 
 .shelf-sub {
-  margin: 0.9rem 0 2rem;
+  margin: 0.75rem 0 1.25rem;
   font-size: var(--fs-l);
   font-weight: 500;
   max-width: 52ch;
@@ -26,7 +26,7 @@
 }
 
 .slims {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   row-gap: 1rem;
 }
 
@@ -377,6 +377,7 @@
   font-family: var(--hand);
   font-size: var(--fs-xl);
   font-weight: 700;
+  letter-spacing: 0;
   color: var(--pen);
 }
 
@@ -558,6 +559,34 @@
   white-space: nowrap;
 }
 
+.type-legend-label {
+  margin-top: 0.85rem;
+  font-weight: 700;
+}
+
+.type-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.1rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.type-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.type-legend-elective {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
 .inline-service {
   margin-inline-start: calc(var(--margin-col) + 1.5rem);
   max-width: 34rem;
@@ -712,7 +741,7 @@
   }
 
   .shelf-sub {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.1rem;
   }
 
   .notebooks,
@@ -740,7 +769,7 @@
   }
 
   .slims {
-    margin-top: 1.5rem;
+    margin-top: 1.15rem;
     row-gap: 0.75rem;
   }
 

@@ -150,6 +150,11 @@
   text-align: left;
 }
 
+.copy-status {
+  font-size: var(--fs-s);
+  font-weight: 650;
+}
+
 .leave-note {
   font-family: var(--hand);
   font-size: var(--fs-xl);
@@ -317,6 +322,29 @@
   font-weight: 700;
   color: var(--pen);
   line-height: 1.1;
+}
+
+.form-hint {
+  font-weight: 500;
+  max-width: 52ch;
+}
+
+.saved-login {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--outline);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--line);
+  font-weight: 800;
+  font-size: var(--fs-l);
+}
+
+.install-steps {
+  margin: 0.8rem 0 0;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 600;
 }
 
 .segmented {
@@ -777,7 +805,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
-  max-width: 15rem;
+  max-width: 17.5rem;
   margin-block: 1.25rem 1rem;
   padding-block: 1.25rem;
   padding-inline: 1.75rem 1rem;

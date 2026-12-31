@@ -3,15 +3,23 @@ import { t, tn } from "../core/i18n.js";
 import { state, isRegistered } from "../core/state.js";
 import { matches, highlight } from "../core/search.js";
 import { href } from "../core/router.js";
-import { linkLine, serviceCard, courseEntry, backLink, coverBand, SECTION_COVERS } from "./parts.js";
-import { linkHref, safeUrl } from "../ui/links.js";
+import { linkLine, serviceCard, courseEntry, backLink, coverBand, SECTION_COVERS, TAG_ICON } from "./parts.js";
+import { linkHref, safeUrl, PLATFORM } from "../ui/links.js";
 
 const mobileBack = () => (state.mobile ? backLink("/", t("wizard.programs")) : "");
+
+const guestNote = () =>
+  isRegistered()
+    ? ""
+    : html`<p class="guest-note">${t("guest.note")} <button type="button" class="link-btn" data-action="sign-in">${t("guest.cta")}</button></p>`;
 
 const head = (titleKey, subKey, extra = "") =>
   html`${mobileBack()}${coverBand(SECTION_COVERS[titleKey.slice(4)] || "--cover-graphite", t(titleKey), "", subKey ? t(subKey) : "", extra)}`;
 
-const nothing = (query) => html`<div class="empty"><p class="empty-title">${t("search.none", { query })}</p></div>`;
+const nothing = (query, emptyKey) =>
+  query
+    ? html`<div class="empty"><p class="empty-title">${t("search.none", { query })}</p><p>${t("search.noneHint")}</p></div>`
+    : html`<div class="empty"><p class="empty-title">${t(emptyKey)}</p></div>`;
 
 export function extraView() {
   const q = state.query;
@@ -19,6 +27,7 @@ export function extraView() {
     .map((s) => ({ ...s, shown: matches(q, s.title) ? s.links : s.links.filter((l) => matches(q, l.label, l.note)) }))
     .filter((s) => s.shown.length);
   return html`${head("tab.extra", "extra.sub")}
+    ${guestNote()}
     ${sections.length
       ? html`<div class="sheet is-split">${sections.map(
           (s) => html`<section class="semester is-extra" aria-labelledby="ex-${s.id}">
@@ -29,14 +38,15 @@ export function extraView() {
             </div>
           </section>`,
         )}</div>`
-      : nothing(q)}`;
+      : nothing(q, "extra.none")}`;
 }
 
 export function communityView() {
   const q = state.query;
   const list = state.services.filter((s) => matches(q, s.title, s.owner_name, s.category, s.description));
   return html`${head("tab.community", "community.sub", html`<a class="btn" data-nav href="/tips#promote">${t("community.promote")}</a>`)}
-    ${list.length ? html`<div class="card-grid">${list.map((s) => serviceCard(s, { context: "community", query: q, level: 2 }))}</div>` : nothing(q)}`;
+    ${guestNote()}
+    ${list.length ? html`<div class="card-grid">${list.map((s) => serviceCard(s, { context: "community", query: q, level: 2 }))}</div>` : nothing(q, "community.none")}`;
 }
 
 export function sidebar() {
@@ -80,7 +90,7 @@ export function companiesView() {
           </article>`,
         )}</div>`
       : all.length
-        ? nothing(q || companyFilter)
+        ? nothing(q || companyFilter, "companies.none")
         : html`<div class="empty"><p class="empty-title">${t("companies.none")}</p></div>`}`;
 }
 
@@ -103,29 +113,70 @@ export function favoritesView() {
     ${courses.length
       ? html`<ol class="courses is-standalone">${courses.map((c) => courseEntry(c, { query: q, path: true }))}</ol>`
       : state.favorites.size
-        ? nothing(q)
+        ? nothing(q, "favorites.emptyTitle")
         : html`<div class="empty"><p class="empty-title">${t("favorites.emptyTitle")}</p><p>${t("favorites.empty")}</p></div>`}`;
 }
 
 const TELEGRAM_GUIDE = "https://t.me/Info_Links_Contributing_Guide";
+const LINK_PLATFORMS = ["telegram", "drive", "classroom", "other"];
+const LINK_TAGS = ["td", "cours", "videos", "exams", "other"];
+
+function linkTypesLegend() {
+  return html`<p class="type-legend-label">${t("tips.types.where")}</p>
+    <ul class="type-legend">
+      ${LINK_PLATFORMS.map(
+        (type) => html`<li>
+          <span class="platform" data-platform="${type}" aria-hidden="true">${PLATFORM[type].abbr}</span>
+          <span>${t(`platform.${type}`)}</span>
+        </li>`,
+      )}
+    </ul>
+    <p class="type-legend-label">${t("tips.types.inside")}</p>
+    <ul class="type-legend">
+      ${LINK_TAGS.map(
+        (tag) => html`<li><span class="tag" data-tag="${tag}"><span aria-hidden="true">${TAG_ICON[tag]}</span> ${t(`tag.${tag}`)}</span></li>`,
+      )}
+    </ul>
+    <p class="type-legend-elective"><span class="elective">${t("course.elective")}</span> ${t("tips.types.elective")}</p>`;
+}
+
+function tipHaystack(id) {
+  const fields = [t(`tips.${id}.title`), t(`tips.${id}.body`), t(`tips.${id}.more`, {})];
+  if (id === "types") {
+    fields.push(
+      t("tips.types.where"),
+      t("tips.types.inside"),
+      t("tips.types.elective"),
+      t("course.elective"),
+      ...LINK_PLATFORMS.flatMap((type) => [PLATFORM[type].abbr, t(`platform.${type}`)]),
+      ...LINK_TAGS.map((tag) => t(`tag.${tag}`)),
+    );
+  }
+  return fields;
+}
 
 export function tipsView({ canInstall }) {
+  const q = state.query;
   const tip = (id, icon, titleKey, body) => html`<section class="semester is-tip" id="${id}" aria-labelledby="tip-${id}">
     <div class="margin" aria-hidden="true"><span class="numeral is-icon">${icon}</span></div>
     <div class="semester-body"><h2 class="semester-title" id="tip-${id}">${t(titleKey)}</h2>${body}</div>
   </section>`;
   const tips = [
+    ["find", "🔎", ""],
+    ["types", "🏷️", linkTypesLegend()],
     ["star", "⭐", ""],
+    ["copy", "⎘", ""],
     ["links", "🔗", ""],
     ["add", "➕", html`<p class="actions"><a class="btn btn-primary" data-nav href="/report-submit?mode=add">${t("tips.add.cta")}</a>
-      <a class="btn" href="${TELEGRAM_GUIDE}" target="_blank" rel="noopener noreferrer">${t("tips.add.guide")} ↗</a></p>`],
+      <a class="btn" href="${TELEGRAM_GUIDE}" data-action="open-public-link" target="_blank" rel="noopener noreferrer">${t("tips.add.guide")} ↗</a></p>`],
     ["report", "🛠️", html`<p class="actions"><a class="btn btn-primary" data-nav href="/report-submit">${t("tips.report.cta")}</a></p>`],
     ["feedback", "💬", html`<p class="actions"><a class="btn btn-primary" data-nav href="/feedback">${t("tips.feedback.cta")}</a></p>`],
-    ["promote", "🤝", html`<p class="actions"><a class="btn" href="${TELEGRAM_GUIDE}" target="_blank" rel="noopener noreferrer">${t("tips.promote.cta")} ↗</a></p>`],
-    ["install", "📲", canInstall ? html`<p class="actions"><button type="button" class="btn btn-primary" data-action="install">${t("tips.install.cta")}</button></p>` : ""],
-  ].filter(([id]) => matches(state.query, t(`tips.${id}.title`), t(`tips.${id}.body`)));
+    ["promote", "🤝", html`<p class="actions"><a class="btn" href="${TELEGRAM_GUIDE}" data-action="open-public-link" target="_blank" rel="noopener noreferrer">${t("tips.promote.cta")} ↗</a></p>`],
+    ["install", "📲", canInstall ? html`<p class="actions"><button type="button" class="btn btn-primary" data-action="install">${t("tips.install.cta")}</button></p>` : html`<p>${t("tips.install.done")}</p>`],
+  ].filter(([id]) => matches(q, ...tipHaystack(id)));
   return html`${head("tab.tips", "tips.sub")}
+    ${guestNote()}
     ${tips.length
-      ? html`<div class="sheet is-split">${tips.map(([id, icon, extra]) => tip(id, icon, `tips.${id}.title`, html`<p>${highlight(t(`tips.${id}.body`), state.query)}</p>${extra}`))}</div>`
-      : nothing(state.query)}`;
+      ? html`<div class="sheet is-split">${tips.map(([id, icon, extra]) => tip(id, icon, `tips.${id}.title`, html`<p>${highlight(t(`tips.${id}.body`), q)}</p>${t(`tips.${id}.more`) !== `tips.${id}.more` ? html`<p>${highlight(t(`tips.${id}.more`), q)}</p>` : ""}${extra}`))}</div>`
+      : nothing(q, "tips.none")}`;
 }

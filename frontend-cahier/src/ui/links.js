@@ -27,7 +27,39 @@ const HOSTS = [
   [/(^|\.)(t\.me|telegram\.me|telegram\.org)$/, "Telegram"],
   [/^classroom\.google\.com$/, "Google Classroom"],
   [/^(drive|docs)\.google\.com$/, "Google Drive"],
+  [/^(wa\.me|api\.whatsapp\.com)$/, "WhatsApp"],
 ];
+
+export function whatsappHref(phone) {
+  const raw = String(phone || "").trim();
+  if (!raw) return "";
+  if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(raw)) return safeUrl(raw);
+  if (/^whatsapp:/i.test(raw)) {
+    const match = raw.match(/phone=([0-9]+)/i);
+    return match ? `https://wa.me/${match[1]}` : "";
+  }
+  const digits = raw.replace(/\D/g, "");
+  return digits ? `https://wa.me/${digits}` : "";
+}
+
+export async function copyText(text) {
+  const value = String(text || "");
+  if (!value) throw new Error("empty");
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const box = document.createElement("textarea");
+  box.value = value;
+  box.setAttribute("readonly", "");
+  box.style.position = "fixed";
+  box.style.left = "-9999px";
+  document.body.append(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  if (!ok) throw new Error("copy");
+}
 
 export function platformOf(url) {
   const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
@@ -57,12 +89,30 @@ function confirmLink(link, programId) {
       ${link.note ? html`<p class="leave-note"><strong>${t("leave.note")}</strong> ${link.note}</p>` : ""}
       <div class="actions">
         <a class="btn btn-primary" href="${url}" target="_blank" rel="noopener noreferrer" data-go>${t("leave.open")} ↗</a>
+        <button class="btn" type="button" data-copy>${t("link.copy")}</button>
         <button class="btn btn-quiet" type="button" data-close>${t("action.cancel")}</button>
-      </div>`,
+      </div>
+      <p class="sr-only" data-copy-status aria-live="polite"></p>`,
+  });
+  const copyBtn = dialog.querySelector("[data-copy]");
+  const copyStatus = dialog.querySelector("[data-copy-status]");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await copyText(url);
+      copyBtn.textContent = t("link.copied");
+      copyStatus.textContent = t("link.copied");
+    } catch {
+      copyStatus.className = "copy-status";
+      copyStatus.textContent = t("link.copyFailed");
+    }
   });
   dialog.querySelector("[data-go]").addEventListener("click", () => {
-    if (link.kind === "service") trackServiceClick(link.id, link.context || "list");
-    else trackLinkClick(link, programId);
+    if (link.kind === "service") {
+      trackServiceClick(link.id, link.context || "list", {
+        url,
+        target: platform === "WhatsApp" ? "WhatsApp" : platform === "Telegram" ? "Telegram" : "website",
+      });
+    } else trackLinkClick(link, programId);
     closeModal();
   });
 }

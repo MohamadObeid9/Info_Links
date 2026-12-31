@@ -63,7 +63,7 @@ function semesterBlock({ semester, courses }, query, level = 4) {
 
 function withServices(blocks) {
   const services = state.services;
-  if (!services.length) return blocks;
+  if (state.mobile || !services.length) return blocks;
   const out = [];
   blocks.forEach((b, i) => {
     out.push(b);
@@ -188,7 +188,6 @@ function semesterList(program) {
   const year = program.years.find((y) => y.semesters.some((s) => s.id === state.semesterId));
   const semester = year?.semesters.find((s) => s.id === state.semesterId);
   if (!semester) return pickSemester(program);
-  const service = state.services[0];
   return html`<section class="wizard">
     ${backLink(href({ tab: program.slug }), program.name)}
     <div class="semester is-solo">
@@ -198,7 +197,6 @@ function semesterList(program) {
         <p class="wizard-sub">${year.name}</p>
         ${guestNote()}
         <ol class="courses">${semester.courses.map((c) => courseEntry(c))}</ol>
-        ${service ? html`<aside class="inline-service" aria-label="${t("tab.community")}"><p class="inline-service-label">${t("community.inline")}</p>${serviceCard(service, { context: "inline", level: 0 })}</aside>` : ""}
       </div>
     </div>
   </section>`;

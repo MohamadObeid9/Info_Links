@@ -126,6 +126,13 @@ func TestFeedbackService_Create(t *testing.T) {
 			resultWanted: nil,
 		},
 		{
+			name:         "accept valid category: other",
+			feedback:     models.Feedback{Category: "other", Rating: 3, Message: "the search is hard to find"},
+			createErr:    nil,
+			err:          nil,
+			resultWanted: &models.Feedback{Category: "other", Rating: 3, Message: "the search is hard to find"},
+		},
+		{
 			name:         "accept valid category: ui/ux",
 			feedback:     models.Feedback{Category: "ui/ux", Rating: 3, Message: "nice"},
 			createErr:    nil,

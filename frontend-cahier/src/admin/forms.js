@@ -12,7 +12,6 @@ const CONTENT_TYPES = [
   ["td", "TD"],
   ["cours", "Cours"],
   ["videos", "Videos"],
-  ["sessions", "Sessions"],
   ["exams", "Exams"],
   ["other", "Other"],
 ];

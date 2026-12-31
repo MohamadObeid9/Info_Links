@@ -22,7 +22,7 @@ export function yearNumeral(name) {
   return m ? m[0] : "";
 }
 
-const CONTENT_TYPES = ["td", "cours", "videos", "sessions", "exams", "other"];
+const CONTENT_TYPES = ["td", "cours", "videos", "exams", "other"];
 export function contentTypes(value) {
   const set = new Set(
     String(value || "")

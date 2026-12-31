@@ -2,7 +2,6 @@ import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "@fontsource-variable/cairo/index.css";
 import "@fontsource-variable/readex-pro/index.css";
 import "@fontsource-variable/caveat/index.css";
-import "@fontsource/aref-ruqaa/arabic-700.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -18,11 +17,12 @@ import { loadContent, loadCollection } from "./core/api.js";
 import { buildCatalog } from "./core/data.js";
 import { startRouter, navigate, href, parse } from "./core/router.js";
 import { bootstrap, signOut, toggleFavorite } from "./core/session.js";
-import { trackView, trackSearch, startAnalytics } from "./core/analytics.js";
+import { trackView, trackSearch, startAnalytics, trackPwaInstall } from "./core/analytics.js";
 import { keepFocus } from "./ui/focus.js";
 import { renderMastheadOnce, renderMasthead, renderFooter } from "./ui/shell.js";
 import { openAuth, requireStudent } from "./ui/auth.js";
 import { openLink, openPublicLink } from "./ui/links.js";
+import { canOfferInstall, runInstall } from "./ui/install.js";
 import { toast } from "./ui/toast.js";
 import { suggestCompany, suggestChecklist } from "./ui/suggest.js";
 import { directoryView } from "./views/directory.js";
@@ -45,7 +45,7 @@ import {
 } from "./views/admin.js";
 import { serviceLinks } from "./views/parts.js";
 import {
-  reportView, feedbackView, report, feedback, prefillReport, reportProblem, reportPayload, resetReport, send,
+  reportView, feedbackView, report, feedback, prefillReport, reportProblem, reportPayload, resetReport, feedbackProblem, send,
 } from "./views/forms.js";
 
 startPreferences();
@@ -66,7 +66,7 @@ function homeView() {
     case "community": return communityView();
     case "companies": return state.available.companies ? companiesView() : directoryView();
     case "checklists": return state.available.checklists ? checklistsView() : directoryView();
-    case "tips": return tipsView({ canInstall: !!installPrompt });
+    case "tips": return tipsView({ canInstall: canOfferInstall() });
     case "favorites": return favoritesView();
     default: return directoryView();
   }
@@ -262,10 +262,10 @@ const actions = {
   "suggest-company": () => suggestCompany(),
   "suggest-checklist": () => suggestChecklist(),
   install: async () => {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    await installPrompt.userChoice.catch(() => null);
-    installPrompt = null;
+    const prompt = installPrompt;
+    const outcome = await runInstall(prompt);
+    if (prompt) installPrompt = null;
+    if (outcome === "accepted") trackPwaInstall();
     set({});
   },
   reload: () => loadAll(),
@@ -374,6 +374,8 @@ document.addEventListener("submit", async (e) => {
   const fail = (key) => {
     error.textContent = t(key);
     error.hidden = false;
+    error.tabIndex = -1;
+    error.focus();
   };
   if (kind === "report") {
     const problem = reportProblem();
@@ -386,6 +388,11 @@ document.addEventListener("submit", async (e) => {
         await send(path, body);
         const msg = report.mode === "add" ? "add.sent" : "report.sent";
         resetReport();
+        const url = new URL(location.href);
+        if (url.searchParams.has("course")) {
+          url.searchParams.delete("course");
+          history.replaceState(null, "", url.pathname + url.search);
+        }
         toast(t(msg));
       } catch (err) {
         report.sending = false;
@@ -395,7 +402,8 @@ document.addEventListener("submit", async (e) => {
     });
   }
   if (kind === "feedback") {
-    if (!feedback.category || !feedback.rating) return fail("feedback.error");
+    const problem = feedbackProblem();
+    if (problem) return fail(problem);
     requireStudent("feedback", async () => {
       feedback.sending = true;
       set({});
@@ -454,6 +462,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 window.addEventListener("appinstalled", () => {
   installPrompt = null;
+  trackPwaInstall();
   set({});
 });
 

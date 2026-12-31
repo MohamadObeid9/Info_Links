@@ -3,9 +3,9 @@ import { t } from "../core/i18n.js";
 import { state } from "../core/state.js";
 import { highlight } from "../core/search.js";
 import { href } from "../core/router.js";
-import { linkHref, safeUrl, PLATFORM } from "../ui/links.js";
+import { linkHref, safeUrl, whatsappHref, PLATFORM } from "../ui/links.js";
 
-export const TAG_ICON = { td: "✏️", cours: "📄", videos: "🎬", sessions: "🎤", exams: "📝", other: "📦" };
+export const TAG_ICON = { td: "✏️", cours: "📄", videos: "🎬", exams: "📝", other: "📦" };
 
 export function tags(list) {
   if (!list?.length) return "";
@@ -54,11 +54,7 @@ export function coursePath(course) {
 }
 
 export function serviceCard(s, { compact = false, context = "list", query = "", level = 3 } = {}) {
-  const links = [
-    ...(safeUrl(s.url) ? [{ label: t("service.site"), url: s.url }] : []),
-    ...(s.links || []).filter((l) => safeUrl(l.url)),
-  ];
-  const phone = String(s.phone || "").replace(/[^\d+]/g, "");
+  const links = serviceLinks(s);
   return html`<article class="service${compact ? " is-compact" : ""}">
     <div class="service-head">
       <span class="service-mark" aria-hidden="true">${s.emoji || "🤝"}</span>
@@ -73,17 +69,26 @@ export function serviceCard(s, { compact = false, context = "list", query = "", 
     </div>
     ${compact ? "" : html`<p class="service-desc">${highlight(s.description, query)}</p>`}
     <div class="service-actions">
-      ${links.slice(0, compact ? 1 : 3).map(
+      ${links.slice(0, compact ? 1 : 4).map(
         (l, i) => html`<a class="btn btn-small" href="${linkHref(l.url)}" target="_blank" rel="noopener noreferrer"
           data-action="open-service" data-id="${s.id}" data-index="${i}" data-context="${context}">${l.label || t("service.open")}</a>`,
       )}
-      ${!compact && phone ? html`<a class="btn btn-small btn-quiet" href="tel:${phone}">${t("service.call")}</a>` : ""}
     </div>
   </article>`;
 }
 
 export function serviceLinks(s) {
-  return [...(safeUrl(s.url) ? [{ label: t("service.site"), url: s.url }] : []), ...(s.links || []).filter((l) => safeUrl(l.url))];
+  const whatsapp = whatsappHref(s.phone);
+  const site = safeUrl(s.url);
+  const extras = (s.links || []).filter((l) => {
+    const url = safeUrl(l.url);
+    return url && url !== site && url !== whatsapp;
+  });
+  return [
+    ...(site ? [{ label: t("service.site"), url: s.url }] : []),
+    ...(whatsapp && whatsapp !== site ? [{ label: t("service.whatsapp"), url: whatsapp }] : []),
+    ...extras,
+  ];
 }
 
 const PROGRAM_COVERS = ["--cover-blue", "--cover-red", "--cover-green", "--cover-violet"];
@@ -94,7 +99,7 @@ export const SECTION_COVERS = {
   checklists: "--cover-violet",
   tips: "--cover-teal",
   favorites: "--cover-pink",
-  report: "--cover-graphite",
+  report: "--cover-violet",
   feedback: "--cover-teal",
   about: "--cover-blue",
   admin: "--cover-graphite",

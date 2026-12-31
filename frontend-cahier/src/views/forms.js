@@ -5,9 +5,9 @@ import { request } from "../core/api.js";
 import { safeUrl } from "../ui/links.js";
 import { TAG_ICON, coverBand, SECTION_COVERS } from "./parts.js";
 
-const CONTENT = ["td", "cours", "videos", "sessions", "exams", "other"];
+const CONTENT = ["td", "cours", "videos", "exams", "other"];
 const PLATFORMS = ["telegram", "drive", "classroom", "other"];
-export const FEEDBACK_CATEGORIES = ["ui/ux", "content", "functionality", "performance", "accessibility"];
+export const FEEDBACK_CATEGORIES = ["ui/ux", "content", "functionality", "performance", "accessibility", "other"];
 
 export const report = {
   mode: "report",
@@ -105,9 +105,11 @@ export function reportView() {
           <label class="field"><span>${t("add.note")}</span>
             <input data-draft="report" name="note" maxlength="120" placeholder="${t("add.notePlaceholder")}" value="${report.note}" />
             <small>${t("add.noteHint")}</small></label>`
-        : html`<label class="field"><span>${t("report.which")}</span>
-            <select data-draft="report" name="linkId" ${course ? "" : "disabled"}>
-              <option value="">${t("report.anyLink")}</option>
+        : course && !course.links.length
+          ? html`<p class="form-hint">${t("report.noLinks")} <a data-nav href="/report-submit?mode=add&course=${course.id}">${t("course.addLink")}</a></p>`
+          : html`<label class="field"><span>${t("report.which")}</span>
+            <select data-draft="report" name="linkId" ${course ? "" : "disabled"} required>
+              <option value="">${t("report.chooseLink")}</option>
               ${(course?.links || []).map((l) => html`<option value="${l.id}" ${String(l.id) === report.linkId ? "selected" : ""}>${l.label || t("link.untitled")}${l.note ? ` (${l.note})` : ""}</option>`)}
             </select></label>
           <label class="field"><span>${t("report.what")}</span>
@@ -118,8 +120,11 @@ export function reportView() {
 }
 
 export function reportProblem() {
-  if (!selectedCourse()) return "form.error.course";
+  const course = selectedCourse();
+  if (!course) return "form.error.course";
   if (report.mode === "add") return safeUrl(report.url) ? "" : "form.error.url";
+  if (!course.links.length) return "report.noLinks";
+  if (!course.links.some((l) => String(l.id) === report.linkId)) return "form.error.link";
   return report.description.trim() ? "" : "form.error.description";
 }
 
@@ -133,8 +138,26 @@ export function reportPayload() {
   return ["/api/reports", { course_name: courseName, link_url: link?.url || "", description: report.description.trim() }];
 }
 
+export function feedbackProblem() {
+  if (!feedback.category || !feedback.rating) return "feedback.error";
+  if (feedback.category === "other" && !feedback.message.trim()) return "feedback.error.other";
+  return "";
+}
+
 export function resetReport() {
-  Object.assign(report, { linkId: "", description: "", url: "", content: [], note: "", sending: false });
+  Object.assign(report, {
+    programId: "",
+    yearId: "",
+    semesterId: "",
+    courseId: "",
+    linkId: "",
+    description: "",
+    url: "",
+    platform: "telegram",
+    content: [],
+    note: "",
+    sending: false,
+  });
 }
 
 export function feedbackView() {
@@ -161,8 +184,8 @@ export function feedbackView() {
       </fieldset>
       <fieldset class="step${f.rating ? " is-open" : ""}" ${f.rating ? "" : "disabled"}>
         <legend><span class="step-n" aria-hidden="true">3</span> ${t("feedback.step3")}</legend>
-        <label class="field"><span class="sr-only">${t("feedback.step3")}</span>
-          <textarea data-draft="feedback" name="message" rows="4" maxlength="2000" placeholder="${t("feedback.placeholder")}">${f.message}</textarea></label>
+        <label class="field"><span>${f.category === "other" ? t("feedback.otherWhat") : t("feedback.step3")}</span>
+          <textarea data-draft="feedback" name="message" rows="4" maxlength="2000" placeholder="${t(f.category === "other" ? "feedback.otherPlaceholder" : "feedback.placeholder")}" ${f.category === "other" ? "required" : ""}>${f.message}</textarea></label>
         <p class="form-error" role="alert" hidden></p>
         <div class="actions"><button class="btn btn-primary" type="submit" ${f.sending ? "disabled aria-busy=true" : ""}>${t("feedback.send")}</button></div>
       </fieldset>
