@@ -13,6 +13,7 @@ var (
 	ErrUserNameRequired  = errors.New("first and last name are required")
 	ErrUserInvalidSort   = errors.New("sort must be name, first_seen, last_seen, visits, clicks, or favorites")
 	ErrUserInvalidOrder  = errors.New("order must be asc or desc")
+	ErrUserInvalidPrefs  = errors.New("prefered_lang must be eng, fr, or ar and prefered_theme must be system, light, or dark")
 )
 
 // Analytics errors

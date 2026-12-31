@@ -7,7 +7,7 @@
 export COMPOSE_DISABLE_ENV_FILE := 1
 
 GO_PKGS            := ./cmd/... ./internal/...
-GO_CMDS            := ./cmd/server ./cmd/seed
+GO_CMDS            := ./cmd/server ./cmd/seed ./cmd/seed-activity
 MIGRATE_PATH       := db/migrations
 LOAD_TEST_DIR      := docs/load_tests
 LOCAL_DSN          ?= postgres://postgres:postgres@localhost:5432/infolinks?sslmode=disable
@@ -33,20 +33,35 @@ help: ## Show this help
 dev-setup: ## Ensure .env, frontend deps, local Postgres, migrations, and seed data
 	@test -f .env || (echo "missing .env — copy .env.example and fill JWT/Supabase keys"; exit 1)
 	@test -f "$(SEED_FILE)" || (echo "missing $(SEED_FILE) — export Admin → backup JSON there"; exit 1)
-	@if [ ! -d frontend/node_modules ]; then \
+	@if [ ! -x frontend/node_modules/.bin/vite ]; then \
 		echo "==> installing frontend deps"; \
 		cd frontend && npm ci; \
+	fi
+	@if [ ! -x frontend-cahier/node_modules/.bin/vite ]; then \
+		echo "==> installing frontend-cahier deps"; \
+		cd frontend-cahier && npm ci; \
 	fi
 	@echo "==> starting local Postgres"
 	docker compose up -d --wait db
 	@echo "==> applying migrations"
 	migrate -path $(MIGRATE_PATH) -database "$(LOCAL_DSN)" up
-	@echo "==> seeding (skipped if programs already exist)"
+	@echo "==> seeding courses (skipped if programs already exist)"
 	go run ./cmd/seed -file "$(SEED_FILE)" -dsn "$(LOCAL_DSN)" -if-empty
+	@echo "==> seeding demo students and community services (skipped if already present)"
+	go run ./cmd/seed-activity -dsn "$(LOCAL_DSN)" -if-empty
 
 .PHONY: dev
-dev: dev-setup ## One-shot: DB + migrate + seed + Air (:8080) + Vite (:5173)
-	@echo "==> API (Air) on :8080 + Vite HMR on :5173 — open http://localhost:5173"
+dev: dev-setup ## One-shot: DB + migrate + seed + Air (:8080) + Cahiers Vite (:5173)
+	@echo "==> API (Air) on :8080 + frontend-cahier HMR on :5173 — open http://localhost:5173"
+	@echo "==> Ctrl+C stops Air and Vite; Postgres keeps running (make docker-down to stop it)"
+	@trap 'kill 0' INT TERM EXIT; \
+		air & \
+		(cd frontend-cahier && npm run dev) & \
+		wait
+
+.PHONY: dev-old
+dev-old: dev-setup ## Same as make dev, but with the original frontend/ Vite
+	@echo "==> API (Air) on :8080 + frontend HMR on :5173 — open http://localhost:5173"
 	@echo "==> Ctrl+C stops Air and Vite; Postgres keeps running (make docker-down to stop it)"
 	@trap 'kill 0' INT TERM EXIT; \
 		air & \
@@ -58,8 +73,8 @@ run: dev-setup ## One-shot local stack, then go run only (no hot reload)
 	go run ./cmd/server
 
 .PHONY: frontend-dev
-frontend-dev: ## Start Vite alone on :5173 (proxies API/SEO to :8080)
-	cd frontend && npm run dev
+frontend-dev: ## Start Cahiers Vite alone on :5173 (proxies API/SEO to :8080)
+	cd frontend-cahier && npm run dev
 
 ##@ Build
 
@@ -171,6 +186,10 @@ seed: ## Load course content from SEED_FILE into local Postgres
 .PHONY: seed-if-empty
 seed-if-empty: ## Seed only when programs table is empty
 	go run ./cmd/seed -file "$(SEED_FILE)" -dsn "$(LOCAL_DSN)" -if-empty
+
+.PHONY: seed-activity
+seed-activity: ## Seed Lebanese demo students + simulated site activity (-replace wipes prior registered users)
+	go run ./cmd/seed-activity -dsn "$(LOCAL_DSN)" -replace
 
 ##@ Load tests (k6; server must be running on :8080)
 

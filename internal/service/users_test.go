@@ -53,6 +53,11 @@ type fakeUserRepo struct {
 	byIDResult models.User
 	byIDErr    error
 
+	prefsCalls int
+	prefsLang  string
+	prefsTheme string
+	prefsErr   error
+
 	favoriteCalls    int
 	favoriteUserID   int
 	favoriteCourseID int
@@ -145,6 +150,54 @@ func (f *fakeUserRepo) DeleteStaleGuests(ctx context.Context, olderThan time.Tim
 		return 0, f.staleErr
 	}
 	return f.staleResult, nil
+}
+
+func (f *fakeUserRepo) UpdatePreferences(ctx context.Context, userID int, lang string, theme string) (models.User, error) {
+	f.prefsCalls++
+	f.prefsLang = lang
+	f.prefsTheme = theme
+	if f.prefsErr != nil {
+		return models.User{}, f.prefsErr
+	}
+	return models.User{ID: userID, PreferedLang: lang, PreferedTheme: theme}, nil
+}
+
+func TestUserService_UpdatePreferences(t *testing.T) {
+	tests := []struct {
+		name    string
+		userID  int
+		lang    string
+		theme   string
+		repoErr error
+		err     error
+	}{
+		{name: "language only", userID: 19, lang: "fr"},
+		{name: "theme only", userID: 19, theme: "dark"},
+		{name: "both", userID: 19, lang: "ar", theme: "system"},
+		{name: "invalid user", userID: 0, lang: "fr", err: errs.ErrUserInvalidID},
+		{name: "nothing to change", userID: 19, err: errs.ErrUserInvalidPrefs},
+		{name: "unknown language", userID: 19, lang: "en", err: errs.ErrUserInvalidPrefs},
+		{name: "unknown theme", userID: 19, theme: "blue", err: errs.ErrUserInvalidPrefs},
+		{name: "missing user", userID: 19, lang: "eng", repoErr: errs.ErrUserNotFound, err: errs.ErrUserNotFound},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			repo := &fakeUserRepo{prefsErr: tt.repoErr}
+			got, err := NewUserService(repo).UpdatePreferences(context.Background(), tt.userID, tt.lang, tt.theme)
+			if !errors.Is(err, tt.err) {
+				t.Fatalf("err = %v, want %v", err, tt.err)
+			}
+			if tt.err != nil {
+				if tt.repoErr == nil && repo.prefsCalls != 0 {
+					t.Fatalf("invalid input reached the repository")
+				}
+				return
+			}
+			if repo.prefsLang != tt.lang || repo.prefsTheme != tt.theme || got.ID != tt.userID {
+				t.Fatalf("stored (%q, %q) for %d", repo.prefsLang, repo.prefsTheme, got.ID)
+			}
+		})
+	}
 }
 
 func (f *fakeUserRepo) AddFavorite(ctx context.Context, userID int, courseID int) error {

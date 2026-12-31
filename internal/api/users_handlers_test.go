@@ -31,6 +31,11 @@ type fakeUserService struct {
 	meResult models.User
 	meErr    error
 
+	prefsUserID int
+	prefsLang   string
+	prefsTheme  string
+	prefsErr    error
+
 	favoriteCalls    int
 	favoriteUserID   int
 	favoriteCourseID string
@@ -85,6 +90,16 @@ func (f *fakeUserService) GetUser(ctx context.Context, userID int) (models.User,
 		return models.User{}, f.meErr
 	}
 	return f.meResult, nil
+}
+
+func (f *fakeUserService) UpdatePreferences(ctx context.Context, userID int, lang string, theme string) (models.User, error) {
+	f.prefsUserID = userID
+	f.prefsLang = lang
+	f.prefsTheme = theme
+	if f.prefsErr != nil {
+		return models.User{}, f.prefsErr
+	}
+	return models.User{ID: userID, PreferedLang: lang, PreferedTheme: theme}, nil
 }
 
 func (f *fakeUserService) AddFavorite(ctx context.Context, userID int, courseIDStr string) error {
@@ -439,6 +454,50 @@ func TestHandleGetMe(t *testing.T) {
 			t.Fatalf("status = %d, want %d", rr.Code, http.StatusUnauthorized)
 		}
 	})
+}
+
+func TestHandlePatchPreferences(t *testing.T) {
+	const path = "/api/users/me/preferences"
+	const body = `{"prefered_lang":"fr","prefered_theme":"dark"}`
+
+	t.Run("200 updates the token's user", func(t *testing.T) {
+		fakeUser := &fakeUserService{}
+		h := testHandler(t, withUser(fakeUser))
+		rr := httptest.NewRecorder()
+
+		h.handlePatchPreferences(rr, studentRequest(http.MethodPatch, path, body))
+
+		if rr.Code != http.StatusOK {
+			t.Fatalf("status = %d, want %d", rr.Code, http.StatusOK)
+		}
+		if fakeUser.prefsUserID != testStudentID || fakeUser.prefsLang != "fr" || fakeUser.prefsTheme != "dark" {
+			t.Fatalf("got (%d, %q, %q)", fakeUser.prefsUserID, fakeUser.prefsLang, fakeUser.prefsTheme)
+		}
+	})
+
+	t.Run("401 without a user in context", func(t *testing.T) {
+		h := testHandler(t, withUser(&fakeUserService{}))
+		rr := httptest.NewRecorder()
+		h.handlePatchPreferences(rr, jsonRequest(http.MethodPatch, path, body))
+		if rr.Code != http.StatusUnauthorized {
+			t.Fatalf("status = %d, want %d", rr.Code, http.StatusUnauthorized)
+		}
+	})
+
+	for _, tt := range []struct {
+		err  error
+		want int
+	}{
+		{errs.ErrUserInvalidPrefs, http.StatusBadRequest},
+		{errs.ErrUserNotFound, http.StatusNotFound},
+	} {
+		h := testHandler(t, withUser(&fakeUserService{prefsErr: tt.err}))
+		rr := httptest.NewRecorder()
+		h.handlePatchPreferences(rr, studentRequest(http.MethodPatch, path, body))
+		if rr.Code != tt.want {
+			t.Fatalf("%v: status = %d, want %d", tt.err, rr.Code, tt.want)
+		}
+	}
 }
 
 // The favorite owner comes from the token context, never from the request.

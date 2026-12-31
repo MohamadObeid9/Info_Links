@@ -1,4 +1,5 @@
 import { AppState } from "./state.js";
+import { pathView } from "./view-paths.js";
 import { trackVisit, apiRequest } from "./supabase.js";
 import { setBtnLoading } from "./ui.js";
 import { loadAll, onSearch } from "./data.js";
@@ -8,11 +9,8 @@ import {
   renderSemFilters,
 } from "./home.js";
 
-const VALID_VIEWS = ["home", "report-submit", "feedback", "about", "admin-gate", "admin"];
-
 function _getPathView() {
-  const path = window.location.pathname.replace("/", "");
-  return VALID_VIEWS.includes(path) ? path : "home";
+  return pathView();
 }
 
 // ===================== EXPORT =====================

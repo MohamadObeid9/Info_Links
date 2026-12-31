@@ -117,6 +117,33 @@ func (s *UserService) GetUser(ctx context.Context, userID int) (models.User, err
 	return user, nil
 }
 
+// UpdatePreferences changes the stored language and/or theme. An empty value
+// keeps the current one, but at least one preference is required.
+func (s *UserService) UpdatePreferences(ctx context.Context, userID int, lang string, theme string) (models.User, error) {
+	if userID <= 0 {
+		return models.User{}, errs.ErrUserInvalidID
+	}
+	if lang == "" && theme == "" {
+		return models.User{}, errs.ErrUserInvalidPrefs
+	}
+	switch lang {
+	case "", "eng", "fr", "ar":
+	default:
+		return models.User{}, errs.ErrUserInvalidPrefs
+	}
+	switch theme {
+	case "", "system", "light", "dark":
+	default:
+		return models.User{}, errs.ErrUserInvalidPrefs
+	}
+
+	user, err := s.repo.UpdatePreferences(ctx, userID, lang, theme)
+	if err != nil {
+		return models.User{}, fmt.Errorf("update preferences: %w", err)
+	}
+	return user, nil
+}
+
 func (s *UserService) AddFavorite(ctx context.Context, userID int, courseIDStr string) error {
 	courseID, err := parseCourseID(courseIDStr)
 	if err != nil {

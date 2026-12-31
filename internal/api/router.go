@@ -22,7 +22,7 @@ func NewRouter(cfg config.Config, logger *slog.Logger, h *Handler, seoH *seo.Han
 	registerPublicRoutes(mux, h, cfg)
 	registerAdminRoutes(mux, h, cfg.JWTSecret)
 	registerSEORoutes(mux, seoH)
-	mux.Handle("/", newStaticFileHandler(resolveStaticDir()))
+	mux.Handle("/", newStaticFileHandler(resolveStaticDir(), resolveCahierDir()))
 
 	origins := allowedOrigins(cfg.CorsAllowedOrigins)
 	securedHandler := withSecurityHeaders(mux, contentSecurityPolicy(origins))
@@ -62,6 +62,7 @@ func registerPublicRoutes(mux *http.ServeMux, h *Handler, cfg config.Config) {
 	mux.HandleFunc("POST /api/users/login", h.handleLoginUser)
 	mux.HandleFunc("POST /api/users/register", h.handleRegisterUser)
 	mux.HandleFunc("GET /api/users/me", middleware.RequireUser(jwtSecret, h.handleGetMe))
+	mux.HandleFunc("PATCH /api/users/me/preferences", middleware.RequireUser(jwtSecret, h.handlePatchPreferences))
 	mux.HandleFunc("POST /api/users/me/favorites/{course_id}", middleware.RequireRegisteredUser(jwtSecret, h.handleAddFavorite))
 	mux.HandleFunc("DELETE /api/users/me/favorites/{course_id}", middleware.RequireRegisteredUser(jwtSecret, h.handleRemoveFavorite))
 
@@ -164,6 +165,14 @@ func resolveStaticDir() string {
 	return staticDir
 }
 
+func resolveCahierDir() string {
+	dir := "frontend-cahier/dist"
+	if _, err := os.Stat(filepath.Join(dir, "index.html")); err != nil {
+		return ""
+	}
+	return dir
+}
+
 const (
 	cacheControlHTML   = "public, max-age=0, must-revalidate"
 	cacheControlHashed = "public, max-age=31536000, immutable"
@@ -183,9 +192,17 @@ func staticCacheControl(urlPath string, servingHTML bool) string {
 	return cacheControlStatic
 }
 
-func newStaticFileHandler(staticDir string) http.Handler {
-	fs := http.FileServer(http.Dir(staticDir))
-	indexPath := filepath.Join(staticDir, "index.html")
+func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
+	dirs := []string{staticDir}
+	indexHTML := filepath.Join(staticDir, "index.html")
+	if len(studentDir) > 0 && studentDir[0] != "" {
+		dirs = append([]string{studentDir[0]}, dirs...)
+		indexHTML = filepath.Join(studentDir[0], "index.html")
+	}
+	servers := make([]http.Handler, len(dirs))
+	for i, dir := range dirs {
+		servers[i] = http.FileServer(http.Dir(dir))
+	}
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if isSEOPath(r.URL.Path) {
@@ -193,46 +210,89 @@ func newStaticFileHandler(staticDir string) http.Handler {
 			return
 		}
 
-		relPath := strings.TrimPrefix(filepath.Clean(r.URL.Path), "/")
-		path := filepath.Join(staticDir, relPath)
+		if isLegacyPath(r.URL.Path) {
+			w.Header().Set("Cache-Control", cacheControlHTML)
+			http.ServeFile(w, r, filepath.Join(staticDir, "index.html"))
+			return
+		}
 
-		info, err := os.Stat(path)
-		if err != nil {
-			if os.IsNotExist(err) {
-				if isSPAPath(r.URL.Path) {
-					w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
-					http.ServeFile(w, r, indexPath)
+		if r.URL.Path != "/" {
+			relPath := strings.TrimPrefix(filepath.Clean(r.URL.Path), "/")
+			for i, dir := range dirs {
+				path := filepath.Join(dir, relPath)
+				info, err := os.Stat(path)
+				if err != nil {
+					if os.IsNotExist(err) {
+						continue
+					}
+					http.Error(w, "internal server error", http.StatusInternalServerError)
 					return
 				}
-				http.NotFound(w, r)
+				if info.IsDir() {
+					continue
+				}
+				servingHTML := strings.EqualFold(filepath.Base(path), "index.html")
+				w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, servingHTML))
+				servers[i].ServeHTTP(w, r)
 				return
 			}
-			http.Error(w, "internal server error", http.StatusInternalServerError)
-			return
 		}
 
-		if info.IsDir() && r.URL.Path != "/" {
-			if isSPAPath(r.URL.Path) {
-				w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
-				http.ServeFile(w, r, indexPath)
-				return
-			}
-			http.NotFound(w, r)
+		if isSPAPath(r.URL.Path) {
+			w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, true))
+			http.ServeFile(w, r, indexHTML)
 			return
 		}
-
-		servingHTML := r.URL.Path == "/" || strings.EqualFold(filepath.Base(path), "index.html")
-		w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, servingHTML))
-		fs.ServeHTTP(w, r)
+		http.NotFound(w, r)
 	})
+}
+
+// isLegacyPath matches /old and the previous UI's views under it.
+func isLegacyPath(path string) bool {
+	switch path {
+	case "/old",
+		"/old/",
+		"/old/report-submit",
+		"/old/feedback",
+		"/old/about",
+		"/old/admin-gate",
+		"/old/admin":
+		return true
+	default:
+		return false
+	}
 }
 
 func isSPAPath(path string) bool {
 	switch path {
-	case "/", "/report-submit", "/feedback", "/about", "/admin-gate", "/admin":
+	case "/",
+		"/report-submit",
+		"/feedback",
+		"/about",
+		"/tips",
+		"/checklists",
+		"/extra",
+		"/community",
+		"/companies",
+		"/favorites",
+		"/admin-gate",
+		"/admin":
 		return true
 	default:
-		return false
+		// Program tabs: /licence-info, /master-aisl, …
+		if path == "" || path == "/" || strings.Count(path, "/") != 1 {
+			return false
+		}
+		seg := strings.TrimPrefix(path, "/")
+		if seg == "" || strings.Contains(seg, ".") {
+			return false
+		}
+		switch seg {
+		case "api", "assets", "icons", "course", "courses", "program", "sitemap.xml", "robots.txt", "sw.js":
+			return false
+		default:
+			return true
+		}
 	}
 }
 

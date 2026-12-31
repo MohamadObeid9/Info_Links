@@ -69,6 +69,7 @@ type userService interface {
 	RegisterUser(ctx context.Context, guestID int, u models.User, confirmDifferent bool) (models.User, error)
 	LoginUser(ctx context.Context, guestID int, u models.User) (models.User, error)
 	GetUser(ctx context.Context, userID int) (models.User, error)
+	UpdatePreferences(ctx context.Context, userID int, lang string, theme string) (models.User, error)
 	AddFavorite(ctx context.Context, userID int, courseIDStr string) error
 	RemoveFavorite(ctx context.Context, userID int, courseIDStr string) error
 	ListStudents(ctx context.Context, limit int, offset int, q string, sort string, order string) ([]models.UserListItem, error)

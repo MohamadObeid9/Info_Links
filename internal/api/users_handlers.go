@@ -97,6 +97,32 @@ func (h *Handler) handleGetMe(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, user)
 }
 
+func (h *Handler) handlePatchPreferences(w http.ResponseWriter, r *http.Request) {
+	userID, ok := requireUserID(w, r)
+	if !ok {
+		return
+	}
+
+	var body struct {
+		PreferedLang  string `json:"prefered_lang"`
+		PreferedTheme string `json:"prefered_theme"`
+	}
+	if !decodeJSONBody(w, r, &body) {
+		return
+	}
+
+	user, err := h.userService.UpdatePreferences(r.Context(), userID, body.PreferedLang, body.PreferedTheme)
+	if err != nil {
+		if errors.Is(err, errs.ErrUserInvalidPrefs) {
+			writeJSONError(w, r, http.StatusBadRequest, errs.ErrUserInvalidPrefs.Error())
+			return
+		}
+		mapGetUserErr(h, w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, user)
+}
+
 func (h *Handler) handleAddFavorite(w http.ResponseWriter, r *http.Request) {
 	userID, ok := requireUserID(w, r)
 	if !ok {

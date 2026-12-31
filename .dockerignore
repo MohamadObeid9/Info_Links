@@ -2,5 +2,7 @@
 .env
 frontend/node_modules
 frontend/dist
+frontend-cahier/node_modules
+frontend-cahier/dist
 .cursor
 **/*_test.go

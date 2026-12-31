@@ -151,6 +151,18 @@ func (r *postgresUserRepository) GetByCredentials(ctx context.Context, u models.
 	return user, nil
 }
 
+// UpdatePreferences stores a user's language and theme; an empty value is left unchanged.
+func (r *postgresUserRepository) UpdatePreferences(ctx context.Context, userID int, lang string, theme string) (models.User, error) {
+	user, err := scanUser(r.db.QueryRowContext(ctx, updateUserPreferencesQuery, userID, lang, theme))
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return models.User{}, errs.ErrUserNotFound
+		}
+		return models.User{}, fmt.Errorf("update user preferences: %w", err)
+	}
+	return user, nil
+}
+
 func (r *postgresUserRepository) AddFavorite(ctx context.Context, userID int, courseID int) error {
 	return r.toggleFavorite(ctx, userID, courseID, addFavoriteQuery, "added")
 }

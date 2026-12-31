@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-04-18T22:42:11.635Z",
+  "exported_at": "2026-12-04T14:46:02.333Z",
   "programs": [
     {
       "id": 1,
@@ -78,15 +78,9 @@
   ],
   "semesters": [
     {
-      "id": 14,
-      "year_id": 7,
-      "name": "Semestre 5",
-      "display_order": 1
-    },
-    {
-      "id": 7,
-      "year_id": 4,
-      "name": "Semestre 5",
+      "id": 1,
+      "year_id": 1,
+      "name": "Semestre 1",
       "display_order": 1
     },
     {
@@ -96,14 +90,20 @@
       "display_order": 1
     },
     {
-      "id": 11,
-      "year_id": 6,
-      "name": "Semestre 9",
+      "id": 7,
+      "year_id": 4,
+      "name": "Semestre 5",
       "display_order": 1
     },
     {
       "id": 18,
       "year_id": 9,
+      "name": "Semestre 9",
+      "display_order": 1
+    },
+    {
+      "id": 11,
+      "year_id": 6,
       "name": "Semestre 9",
       "display_order": 1
     },
@@ -114,26 +114,26 @@
       "display_order": 1
     },
     {
-      "id": 5,
-      "year_id": 3,
-      "name": "Semestre 5",
-      "display_order": 1
-    },
-    {
-      "id": 1,
-      "year_id": 1,
-      "name": "Semestre 1",
-      "display_order": 1
-    },
-    {
       "id": 3,
       "year_id": 2,
       "name": "Semestre 3",
       "display_order": 1
     },
     {
-      "id": 6,
+      "id": 5,
       "year_id": 3,
+      "name": "Semestre 5",
+      "display_order": 1
+    },
+    {
+      "id": 14,
+      "year_id": 7,
+      "name": "Semestre 5",
+      "display_order": 1
+    },
+    {
+      "id": 15,
+      "year_id": 7,
       "name": "Semestre 6",
       "display_order": 2
     },
@@ -162,12 +162,6 @@
       "display_order": 2
     },
     {
-      "id": 15,
-      "year_id": 7,
-      "name": "Semestre 6",
-      "display_order": 2
-    },
-    {
       "id": 17,
       "year_id": 8,
       "name": "Semestre 8",
@@ -186,959 +180,750 @@
       "display_order": 2
     },
     {
-      "id": 20,
-      "year_id": 9,
-      "name": "Semestres 7-9 (Communs)",
-      "display_order": 3
+      "id": 6,
+      "year_id": 3,
+      "name": "Semestre 6",
+      "display_order": 2
     },
     {
-      "id": 13,
-      "year_id": 6,
-      "name": "Semestres 9-10 (Communs)",
+      "id": 21,
+      "year_id": 4,
+      "name": "Semestres 6-7 (Communs)",
       "display_order": 3
     }
   ],
   "courses": [
     {
-      "id": 87,
-      "semester_id": 17,
-      "name": "NSY107",
-      "code": "NSY107",
-      "display_order": 0,
-      "is_optional": true
+      "id": 89,
+      "placement_id": 32,
+      "semester_id": 12,
+      "name": "Architecture Java 2",
+      "code": "GLG204",
+      "is_optional": false,
+      "display_order": 0
+    },
+    {
+      "id": 88,
+      "placement_id": 31,
+      "semester_id": 11,
+      "name": "Architecture Java 1",
+      "code": "GLG203",
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 85,
+      "placement_id": 18,
       "semester_id": 6,
       "name": "Rapport",
       "code": "LB111",
-      "display_order": 0,
-      "is_optional": false
-    },
-    {
-      "id": 6,
-      "semester_id": 2,
-      "name": "Java 1",
-      "code": "NFA031",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 51,
-      "semester_id": 12,
-      "name": "NSY115",
-      "code": "NSY115",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 79,
-      "semester_id": 20,
-      "name": "DNT104",
-      "code": "DNT104",
-      "display_order": 1,
-      "is_optional": true
-    },
-    {
-      "id": 59,
-      "semester_id": 14,
-      "name": "Anglais",
-      "code": "ANG330",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 53,
-      "semester_id": 13,
-      "name": "DNT104",
-      "code": "DNT104",
-      "display_order": 1,
-      "is_optional": true
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 10,
+      "placement_id": 80,
       "semester_id": 3,
-      "name": "Réseaux",
+      "name": "Reseaux",
       "code": "NFA009",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 42,
-      "semester_id": 9,
-      "name": "Linux",
-      "code": "NSY103",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 1,
-      "semester_id": 1,
-      "name": "Base de Données BDD",
-      "code": "NFA008",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 64,
-      "semester_id": 15,
-      "name": "Paradigmes",
-      "code": "UTC503",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 14,
-      "semester_id": 4,
-      "name": "Java 3",
-      "code": "NFA035",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 37,
-      "semester_id": 8,
-      "name": "Paradigmes",
-      "code": "UTC503",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 29,
-      "semester_id": 6,
-      "name": "Paradigmes",
-      "code": "UTC503",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 76,
-      "semester_id": 19,
-      "name": "RSX218",
-      "code": "RSX218",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 20,
-      "semester_id": 5,
-      "name": "Anglais",
-      "code": "ANG320",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 32,
-      "semester_id": 7,
-      "name": "Anglais",
-      "code": "ANG330",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 45,
-      "semester_id": 10,
-      "name": "UATN01",
-      "code": "UATN01",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 70,
-      "semester_id": 17,
-      "name": "UATN01",
-      "code": "UATN01",
-      "display_order": 1,
-      "is_optional": true
-    },
-    {
-      "id": 68,
-      "semester_id": 16,
-      "name": "RSX103",
-      "code": "RSX103",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 74,
-      "semester_id": 18,
-      "name": "RSX217",
-      "code": "RSX217",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 49,
-      "semester_id": 11,
-      "name": "NSY205",
-      "code": "NSY205",
-      "display_order": 1,
-      "is_optional": false
-    },
-    {
-      "id": 2,
-      "semester_id": 1,
-      "name": "Archi Machine",
-      "code": "NFA004",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 11,
-      "semester_id": 3,
-      "name": "Java 2",
-      "code": "NFA032",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 15,
-      "semester_id": 4,
-      "name": "Graphes",
-      "code": "NFA010",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 46,
-      "semester_id": 10,
-      "name": "NSY107",
-      "code": "NSY107",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 50,
-      "semester_id": 11,
-      "name": "ENG210",
-      "code": "ENG210",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 52,
-      "semester_id": 12,
-      "name": "NSY206",
-      "code": "NSY206",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 65,
-      "semester_id": 15,
-      "name": "RSX101",
-      "code": "RSX101",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 75,
-      "semester_id": 18,
-      "name": "ENG210",
-      "code": "ENG210",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 77,
-      "semester_id": 19,
-      "name": "RSX116",
-      "code": "RSX116",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 30,
-      "semester_id": 6,
-      "name": "RSX",
-      "code": "RSX101",
-      "display_order": 2,
-      "is_optional": true
-    },
-    {
-      "id": 38,
-      "semester_id": 8,
-      "name": "SGBD",
-      "code": "NFP107",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 54,
-      "semester_id": 13,
-      "name": "CFA109",
-      "code": "CFA109",
-      "display_order": 2,
-      "is_optional": true
-    },
-    {
-      "id": 7,
-      "semester_id": 2,
-      "name": "Outils Seni oula",
-      "code": "MVA003",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 80,
-      "semester_id": 20,
-      "name": "CFA109",
-      "code": "CFA109",
-      "display_order": 2,
-      "is_optional": true
-    },
-    {
-      "id": 71,
-      "semester_id": 17,
-      "name": "RSX102",
-      "code": "RSX102",
-      "display_order": 2,
-      "is_optional": true
-    },
-    {
-      "id": 21,
-      "semester_id": 5,
-      "name": "Cyberstructure",
-      "code": "UTC505",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 60,
-      "semester_id": 14,
-      "name": "Cyberstructure",
-      "code": "UTC505",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 33,
-      "semester_id": 7,
-      "name": "Cyberstructure",
-      "code": "UTC505",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 43,
-      "semester_id": 9,
-      "name": "Java 4",
-      "code": "NFP121",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 69,
-      "semester_id": 16,
-      "name": "Recherche Opérationnelle RO",
-      "code": "RCP101",
-      "display_order": 2,
-      "is_optional": false
-    },
-    {
-      "id": 61,
-      "semester_id": 14,
-      "name": "Outils Mathématiques",
-      "code": "UTC501",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 34,
-      "semester_id": 7,
-      "name": "Outils Mathématiques",
-      "code": "UTC501",
-      "display_order": 3,
-      "is_optional": false
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 22,
+      "placement_id": 39,
       "semester_id": 5,
       "name": "GDN",
       "code": "GDN100",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 44,
-      "semester_id": 9,
-      "name": "Recherche Opérationnelle RO",
-      "code": "RCP101",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 72,
-      "semester_id": 17,
-      "name": "ENG251",
-      "code": "ENG251",
-      "display_order": 3,
-      "is_optional": true
-    },
-    {
-      "id": 39,
-      "semester_id": 8,
-      "name": "RSX101",
-      "code": "RSX101",
-      "display_order": 3,
-      "is_optional": true
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 16,
-      "semester_id": 4,
+      "placement_id": 77,
+      "semester_id": 15,
       "name": "Enjeux",
       "code": "TED001",
-      "display_order": 3,
-      "is_optional": false
+      "is_optional": false,
+      "display_order": 0
     },
     {
-      "id": 55,
-      "semester_id": 13,
-      "name": "HSE134",
-      "code": "HSE134",
-      "display_order": 3,
-      "is_optional": true
+      "id": 16,
+      "placement_id": 45,
+      "semester_id": 8,
+      "name": "Enjeux",
+      "code": "TED001",
+      "is_optional": false,
+      "display_order": 0
     },
     {
-      "id": 12,
-      "semester_id": 3,
-      "name": "Automates",
-      "code": "MVA004",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 78,
+      "id": 46,
+      "placement_id": 28,
       "semester_id": 19,
-      "name": "RSX112",
-      "code": "RSX112",
-      "display_order": 3,
-      "is_optional": false
+      "name": "Cloud",
+      "code": "NSY107",
+      "is_optional": false,
+      "display_order": 0
+    },
+    {
+      "id": 93,
+      "placement_id": 53,
+      "semester_id": 19,
+      "name": "Management interculturel",
+      "code": "MSE212",
+      "is_optional": false,
+      "display_order": 0
+    },
+    {
+      "id": 92,
+      "placement_id": 52,
+      "semester_id": 19,
+      "name": "Innovation",
+      "code": "ENG270",
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 47,
+      "placement_id": 69,
       "semester_id": 10,
-      "name": "ENG251",
+      "name": "Oral 2",
       "code": "ENG251",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 31,
-      "semester_id": 6,
-      "name": "SGBD",
-      "code": "NFP107",
-      "display_order": 3,
-      "is_optional": true
-    },
-    {
-      "id": 3,
-      "semester_id": 1,
-      "name": "Web 1",
-      "code": "NFA040",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 8,
-      "semester_id": 2,
-      "name": "Web 2",
-      "code": "NFA042",
-      "display_order": 3,
-      "is_optional": false
-    },
-    {
-      "id": 66,
-      "semester_id": 14,
-      "name": "Linux",
-      "code": "NSY103",
-      "display_order": 3,
-      "is_optional": true
-    },
-    {
-      "id": 81,
-      "semester_id": 20,
-      "name": "HSE134",
-      "code": "HSE134",
-      "display_order": 3,
-      "is_optional": true
-    },
-    {
-      "id": 82,
-      "semester_id": 20,
-      "name": "GDN",
-      "code": "GDN100",
-      "display_order": 4,
-      "is_optional": true
-    },
-    {
-      "id": 40,
-      "semester_id": 8,
-      "name": "RSX102",
-      "code": "RSX102",
-      "display_order": 4,
-      "is_optional": true
-    },
-    {
-      "id": 9,
-      "semester_id": 2,
-      "name": "Web 3",
-      "code": "NFA021",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 73,
-      "semester_id": 17,
-      "name": "SGBD",
-      "code": "NFP107",
-      "display_order": 4,
-      "is_optional": true
-    },
-    {
-      "id": 56,
-      "semester_id": 13,
-      "name": "GDN",
-      "code": "GDN100",
-      "display_order": 4,
-      "is_optional": true
-    },
-    {
-      "id": 4,
-      "semester_id": 1,
-      "name": "JavaScript",
-      "code": "NFA041",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 67,
-      "semester_id": 14,
-      "name": "Java 4",
-      "code": "NFP121",
-      "display_order": 4,
-      "is_optional": true
-    },
-    {
-      "id": 23,
-      "semester_id": 5,
-      "name": "Outils Mathématiques",
-      "code": "UTC501",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 62,
-      "semester_id": 14,
-      "name": "Systèmes d'exploitation SE",
-      "code": "UTC502",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 48,
-      "semester_id": 10,
-      "name": "NFP103",
-      "code": "NFP103",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 35,
-      "semester_id": 7,
-      "name": "Systèmes d'exploitation SE",
-      "code": "UTC502",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 17,
-      "semester_id": 4,
-      "name": "PLSQL",
-      "code": "NFA011",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 13,
-      "semester_id": 3,
-      "name": "Systèmes d'exploitation SE",
-      "code": "NFA003",
-      "display_order": 4,
-      "is_optional": false
-    },
-    {
-      "id": 24,
-      "semester_id": 5,
-      "name": "Systèmes d'exploitation SE",
-      "code": "UTC502",
-      "display_order": 5,
-      "is_optional": false
-    },
-    {
-      "id": 41,
-      "semester_id": 8,
-      "name": "RSX103",
-      "code": "RSX103",
-      "display_order": 5,
-      "is_optional": true
-    },
-    {
-      "id": 36,
-      "semester_id": 7,
-      "name": "SIBD",
-      "code": "UTC504",
-      "display_order": 5,
-      "is_optional": false
-    },
-    {
-      "id": 57,
-      "semester_id": 13,
-      "name": "FAB121",
-      "code": "FAB121",
-      "display_order": 5,
-      "is_optional": true
-    },
-    {
-      "id": 5,
-      "semester_id": 1,
-      "name": "Base d'Analyse",
-      "code": "MVA010",
-      "display_order": 5,
-      "is_optional": false
-    },
-    {
-      "id": 18,
-      "semester_id": 4,
-      "name": "Méthodes",
-      "code": "NFA007",
-      "display_order": 5,
-      "is_optional": false
-    },
-    {
-      "id": 63,
-      "semester_id": 14,
-      "name": "SIBD",
-      "code": "UTC504",
-      "display_order": 5,
-      "is_optional": false
-    },
-    {
-      "id": 83,
-      "semester_id": 20,
-      "name": "FAB121",
-      "code": "FAB121",
-      "display_order": 5,
-      "is_optional": true
-    },
-    {
-      "id": 58,
-      "semester_id": 13,
-      "name": "GFN106",
-      "code": "GFN106",
-      "display_order": 6,
-      "is_optional": true
-    },
-    {
-      "id": 84,
-      "semester_id": 20,
-      "name": "GFN106",
-      "code": "GFN106",
-      "display_order": 6,
-      "is_optional": true
-    },
-    {
-      "id": 19,
-      "semester_id": 4,
-      "name": "Structures de Données",
-      "code": "NFA006",
-      "display_order": 6,
-      "is_optional": false
-    },
-    {
-      "id": 25,
-      "semester_id": 5,
-      "name": "SIBD",
-      "code": "UTC504",
-      "display_order": 6,
-      "is_optional": false
-    },
-    {
-      "id": 26,
-      "semester_id": 5,
-      "name": "Linux",
-      "code": "NSY103",
-      "display_order": 7,
-      "is_optional": true
-    },
-    {
-      "id": 27,
-      "semester_id": 5,
-      "name": "Java 4",
-      "code": "NFP121",
-      "display_order": 8,
-      "is_optional": true
-    },
-    {
-      "id": 28,
-      "semester_id": 5,
-      "name": "Recherche Opérationnelle RO",
-      "code": "RCP101",
-      "display_order": 9,
-      "is_optional": true
-    }
-  ],
-  "links": [
-    {
-      "id": 132,
-      "course_id": 87,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1cw9sFbwpcvis9ZwiyoIpML11AlUrt-Pt?usp=sharing",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 0,
-      "content_type": "td,cours,videos"
-    },
-    {
-      "id": 96,
-      "course_id": 44,
-      "type": "telegram",
-      "url": "https://t.me/+d_aXlXXXdeE2NGY0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 60,
-      "course_id": 27,
-      "type": "telegram",
-      "url": "https://t.me/+2qTDnDXIVFw4YTE8",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "exams"
-    },
-    {
-      "id": 62,
-      "course_id": 28,
-      "type": "telegram",
-      "url": "https://t.me/+d_aXlXXXdeE2NGY0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 127,
-      "course_id": 74,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1m3T59XS1djeHPxaLnzbAijljD6pRcW76?usp=sharing",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos"
-    },
-    {
-      "id": 64,
-      "course_id": 29,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/116ELsBUpQPdYA-IV32AsCAH9UKkbP_3_",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 66,
-      "course_id": 30,
-      "type": "telegram",
-      "url": "https://t.me/+vMVCtaPLqvY2MzVk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos,other"
-    },
-    {
-      "id": 33,
-      "course_id": 15,
-      "type": "telegram",
-      "url": "https://t.me/+KqulXozZNLQ3YmZk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 3,
-      "course_id": 2,
-      "type": "telegram",
-      "url": "https://t.me/NFA004",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 122,
-      "course_id": 69,
-      "type": "telegram",
-      "url": "https://t.me/+d_aXlXXXdeE2NGY0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 120,
-      "course_id": 67,
-      "type": "telegram",
-      "url": "https://t.me/+2qTDnDXIVFw4YTE8",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "exams"
-    },
-    {
-      "id": 70,
-      "course_id": 31,
-      "type": "telegram",
-      "url": "https://t.me/+pijj3RPQ7fowODRk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 94,
-      "course_id": 43,
-      "type": "telegram",
-      "url": "https://t.me/+2qTDnDXIVFw4YTE8",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "exams"
+      "placement_id": 79,
+      "semester_id": 15,
+      "name": "Oral 1",
+      "code": "ENG261",
+      "is_optional": false,
+      "display_order": 0
     },
     {
-      "id": 80,
-      "course_id": 36,
-      "type": "telegram",
-      "url": "https://t.me/+8Bvi3lCCI980Yjdk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams"
+      "id": 93,
+      "placement_id": 38,
+      "semester_id": 12,
+      "name": "Management interculturel",
+      "code": "MSE212",
+      "is_optional": false,
+      "display_order": 0
     },
     {
-      "id": 48,
-      "course_id": 22,
-      "type": "telegram",
-      "url": "https://t.me/+hXZTPglNE2IwMjRk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams,other"
-    },
-    {
-      "id": 129,
-      "course_id": 82,
-      "type": "telegram",
-      "url": "https://t.me/+hXZTPglNE2IwMjRk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams,other"
-    },
-    {
-      "id": 100,
-      "course_id": 56,
-      "type": "telegram",
-      "url": "https://t.me/+hXZTPglNE2IwMjRk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams,other"
-    },
-    {
-      "id": 104,
-      "course_id": 61,
-      "type": "telegram",
-      "url": "https://t.me/Outilemathematique",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos"
-    },
-    {
-      "id": 35,
-      "course_id": 16,
-      "type": "telegram",
-      "url": "https://t.me/+XGWZeSjvYjRkZjE0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 109,
-      "course_id": 63,
-      "type": "telegram",
-      "url": "https://t.me/+8Bvi3lCCI980Yjdk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 14,
-      "course_id": 8,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/11cVSs-WDe5owq4gg9pOlp1o3_zrW--7O?usp=sharing",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 9,
-      "course_id": 5,
-      "type": "telegram",
-      "url": "https://t.me/+rNoctdF1JYBkMGVk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "exams"
-    },
-    {
-      "id": 10,
-      "course_id": 6,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1cVm1QPQQDR6WqOvEj8zn2Bc-jEfDeePC",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours"
+      "id": 92,
+      "placement_id": 37,
+      "semester_id": 12,
+      "name": "Innovation",
+      "code": "ENG270",
+      "is_optional": false,
+      "display_order": 0
     },
     {
       "id": 91,
-      "course_id": 42,
-      "type": "telegram",
-      "url": "https://t.me/LinuxOnlin",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos,other"
+      "placement_id": 35,
+      "semester_id": 11,
+      "name": "Conduite de projet informatique",
+      "code": "GLG206",
+      "is_optional": false,
+      "display_order": 0
+    },
+    {
+      "id": 94,
+      "placement_id": 44,
+      "semester_id": 8,
+      "name": "Oral 1",
+      "code": "ENG261",
+      "is_optional": false,
+      "display_order": 0
+    },
+    {
+      "id": 90,
+      "placement_id": 34,
+      "semester_id": 10,
+      "name": "Conception Front-End",
+      "code": "NFP122",
+      "is_optional": false,
+      "display_order": 0
+    },
+    {
+      "id": 20,
+      "placement_id": 15,
+      "semester_id": 5,
+      "name": "Anglais",
+      "code": "ANG320",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 1,
+      "placement_id": 81,
+      "semester_id": 1,
+      "name": "Base de Données BDD",
+      "code": "NFA008",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 6,
+      "placement_id": 5,
+      "semester_id": 2,
+      "name": "Java 1",
+      "code": "NFA031",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 14,
+      "placement_id": 10,
+      "semester_id": 4,
+      "name": "Java 3",
+      "code": "NFA035",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 32,
+      "placement_id": 16,
+      "semester_id": 7,
+      "name": "Anglais",
+      "code": "ANG330",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 29,
+      "placement_id": 20,
+      "semester_id": 6,
+      "name": "Paradigmes",
+      "code": "UTC503",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 53,
+      "placement_id": 30,
+      "semester_id": 10,
+      "name": "Droit numerique",
+      "code": "DNT104",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 76,
+      "placement_id": 47,
+      "semester_id": 19,
+      "name": "Projets avancés en réseaux",
+      "code": "RSX218",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 74,
+      "placement_id": 58,
+      "semester_id": 18,
+      "name": "Nouvelles architectures de réseaux",
+      "code": "RSX217",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 68,
+      "placement_id": 60,
+      "semester_id": 16,
+      "name": "Conception de services reseaux",
+      "code": "RSX103",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 32,
+      "placement_id": 17,
+      "semester_id": 14,
+      "name": "Anglais",
+      "code": "ANG330",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 53,
+      "placement_id": 42,
+      "semester_id": 17,
+      "name": "Droit numerique",
+      "code": "DNT104",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 29,
+      "placement_id": 21,
+      "semester_id": 8,
+      "name": "Paradigmes",
+      "code": "UTC503",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 29,
+      "placement_id": 22,
+      "semester_id": 15,
+      "name": "Paradigmes",
+      "code": "UTC503",
+      "is_optional": false,
+      "display_order": 1
+    },
+    {
+      "id": 26,
+      "placement_id": 48,
+      "semester_id": 21,
+      "name": "Linux",
+      "code": "NSY103",
+      "is_optional": true,
+      "display_order": 1
+    },
+    {
+      "id": 50,
+      "placement_id": 26,
+      "semester_id": 18,
+      "name": "Ingenieur de demain",
+      "code": "ENG210",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 15,
+      "placement_id": 11,
+      "semester_id": 4,
+      "name": "Graphes",
+      "code": "NFA010",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 11,
+      "placement_id": 8,
+      "semester_id": 3,
+      "name": "Java 2",
+      "code": "NFA032",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 21,
+      "placement_id": 36,
+      "semester_id": 5,
+      "name": "Cyberstructure",
+      "code": "UTC505",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 21,
+      "placement_id": 41,
+      "semester_id": 7,
+      "name": "Cyberstructure",
+      "code": "UTC505",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 46,
+      "placement_id": 33,
+      "semester_id": 12,
+      "name": "Cloud",
+      "code": "NSY107",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 21,
+      "placement_id": 40,
+      "semester_id": 14,
+      "name": "Cyberstructure",
+      "code": "UTC505",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 50,
+      "placement_id": 19,
+      "semester_id": 11,
+      "name": "Ingenieur de demain",
+      "code": "ENG210",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 31,
+      "placement_id": 57,
+      "semester_id": 21,
+      "name": "SGBD",
+      "code": "NFP107",
+      "is_optional": true,
+      "display_order": 2
+    },
+    {
+      "id": 77,
+      "placement_id": 63,
+      "semester_id": 17,
+      "name": "Réseaux mobiles et sans fil",
+      "code": "RSX116",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 30,
+      "placement_id": 61,
+      "semester_id": 6,
+      "name": "RSX",
+      "code": "RSX101",
+      "is_optional": true,
+      "display_order": 2
+    },
+    {
+      "id": 2,
+      "placement_id": 1,
+      "semester_id": 1,
+      "name": "Archi Machine",
+      "code": "NFA004",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 30,
+      "placement_id": 62,
+      "semester_id": 15,
+      "name": "RSX",
+      "code": "RSX101",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 7,
+      "placement_id": 76,
+      "semester_id": 2,
+      "name": "Outils Seni 1",
+      "code": "MVA003",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 28,
+      "placement_id": 65,
+      "semester_id": 16,
+      "name": "RO",
+      "code": "RCP101",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 27,
+      "placement_id": 56,
+      "semester_id": 9,
+      "name": "Java 4",
+      "code": "NFP121",
+      "is_optional": false,
+      "display_order": 2
+    },
+    {
+      "id": 8,
+      "placement_id": 6,
+      "semester_id": 2,
+      "name": "Web 2",
+      "code": "NFA042",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 78,
+      "placement_id": 46,
+      "semester_id": 17,
+      "name": "Sécurité des réseaux",
+      "code": "RSX112",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 47,
+      "placement_id": 29,
+      "semester_id": 17,
+      "name": "Oral 2",
+      "code": "ENG251",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 31,
+      "placement_id": 23,
+      "semester_id": 6,
+      "name": "SGBD",
+      "code": "NFP107",
+      "is_optional": true,
+      "display_order": 3
+    },
+    {
+      "id": 26,
+      "placement_id": 27,
+      "semester_id": 16,
+      "name": "Linux",
+      "code": "NSY103",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 3,
+      "placement_id": 2,
+      "semester_id": 1,
+      "name": "Web 1",
+      "code": "NFA040",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 30,
+      "placement_id": 25,
+      "semester_id": 8,
+      "name": "RSX",
+      "code": "RSX101",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 23,
+      "placement_id": 74,
+      "semester_id": 7,
+      "name": "Outils Seni 3",
+      "code": "UTC501",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 23,
+      "placement_id": 75,
+      "semester_id": 14,
+      "name": "Outils Seni 3",
+      "code": "UTC501",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 28,
+      "placement_id": 54,
+      "semester_id": 21,
+      "name": "RO",
+      "code": "RCP101",
+      "is_optional": true,
+      "display_order": 3
+    },
+    {
+      "id": 16,
+      "placement_id": 12,
+      "semester_id": 4,
+      "name": "Enjeux",
+      "code": "TED001",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 12,
+      "placement_id": 9,
+      "semester_id": 3,
+      "name": "Automates",
+      "code": "MVA004",
+      "is_optional": false,
+      "display_order": 3
+    },
+    {
+      "id": 4,
+      "placement_id": 3,
+      "semester_id": 1,
+      "name": "JavaScript",
+      "code": "NFA041",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 13,
+      "placement_id": 70,
+      "semester_id": 3,
+      "name": "SE 2 seni",
+      "code": "NFA003",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 17,
+      "placement_id": 66,
+      "semester_id": 4,
+      "name": "PLSQL",
+      "code": "NFA011",
+      "is_optional": true,
+      "display_order": 4
+    },
+    {
+      "id": 22,
+      "placement_id": 78,
+      "semester_id": 7,
+      "name": "GDN",
+      "code": "GDN100",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 22,
+      "placement_id": 72,
+      "semester_id": 14,
+      "name": "GDN",
+      "code": "GDN100",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 9,
+      "placement_id": 7,
+      "semester_id": 2,
+      "name": "Web 3",
+      "code": "NFA021",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 31,
+      "placement_id": 24,
+      "semester_id": 15,
+      "name": "SGBD",
+      "code": "NFP107",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 24,
+      "placement_id": 68,
+      "semester_id": 7,
+      "name": "SE 3 seni",
+      "code": "UTC502",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 24,
+      "placement_id": 67,
+      "semester_id": 14,
+      "name": "SE 3 seni",
+      "code": "UTC502",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 48,
+      "placement_id": 43,
+      "semester_id": 10,
+      "name": "Linux 2",
+      "code": "NFP103",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 23,
+      "placement_id": 73,
+      "semester_id": 5,
+      "name": "Outils Seni 3",
+      "code": "UTC501",
+      "is_optional": false,
+      "display_order": 4
+    },
+    {
+      "id": 25,
+      "placement_id": 51,
+      "semester_id": 7,
+      "name": "SIBD",
+      "code": "UTC504",
+      "is_optional": false,
+      "display_order": 5
     },
     {
       "id": 18,
-      "course_id": 10,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/13_WKw2TB5QLrCDfu4yEEM1MceDziSSNd?usp=drive_link",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos,exams"
+      "placement_id": 13,
+      "semester_id": 4,
+      "name": "Méthodes",
+      "code": "NFA007",
+      "is_optional": false,
+      "display_order": 5
     },
+    {
+      "id": 25,
+      "placement_id": 50,
+      "semester_id": 14,
+      "name": "SIBD",
+      "code": "UTC504",
+      "is_optional": false,
+      "display_order": 5
+    },
+    {
+      "id": 5,
+      "placement_id": 4,
+      "semester_id": 1,
+      "name": "Base d'Analyse",
+      "code": "MVA010",
+      "is_optional": false,
+      "display_order": 5
+    },
+    {
+      "id": 24,
+      "placement_id": 59,
+      "semester_id": 5,
+      "name": "SE 3 seni",
+      "code": "UTC502",
+      "is_optional": false,
+      "display_order": 5
+    },
+    {
+      "id": 19,
+      "placement_id": 14,
+      "semester_id": 4,
+      "name": "Structures de Données",
+      "code": "NFA006",
+      "is_optional": false,
+      "display_order": 6
+    },
+    {
+      "id": 25,
+      "placement_id": 49,
+      "semester_id": 5,
+      "name": "SIBD",
+      "code": "UTC504",
+      "is_optional": false,
+      "display_order": 6
+    },
+    {
+      "id": 26,
+      "placement_id": 71,
+      "semester_id": 5,
+      "name": "Linux",
+      "code": "NSY103",
+      "is_optional": true,
+      "display_order": 7
+    },
+    {
+      "id": 27,
+      "placement_id": 55,
+      "semester_id": 5,
+      "name": "Java 4",
+      "code": "NFP121",
+      "is_optional": true,
+      "display_order": 8
+    },
+    {
+      "id": 28,
+      "placement_id": 64,
+      "semester_id": 5,
+      "name": "RO",
+      "code": "RCP101",
+      "is_optional": true,
+      "display_order": 9
+    }
+  ],
+  "links": [
     {
       "id": 37,
       "course_id": 17,
@@ -1150,76 +935,6 @@
       "content_type": "td,cours,videos"
     },
     {
-      "id": 102,
-      "course_id": 60,
-      "type": "telegram",
-      "url": "https://t.me/UTC505Abbas",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos,exams"
-    },
-    {
-      "id": 24,
-      "course_id": 12,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1Z_kLjejDMStUIzqW9W747I-uGhZJEvCv?usp=sharing",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos,exams"
-    },
-    {
-      "id": 27,
-      "course_id": 13,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1E_XjuTSd727TOI8QvgmyEJ37nPW5txk_?usp=drive_link",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos,exams"
-    },
-    {
-      "id": 99,
-      "course_id": 49,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1EQ2IPv3aLJe0yIgRRkOUxMywqGS60g1H?usp=sharing",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos,other"
-    },
-    {
-      "id": 124,
-      "course_id": 73,
-      "type": "telegram",
-      "url": "https://t.me/+pijj3RPQ7fowODRk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 39,
-      "course_id": 18,
-      "type": "telegram",
-      "url": "https://t.me/+TtFT9TPNk3c1Nzg0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 106,
-      "course_id": 62,
-      "type": "telegram",
-      "url": "https://t.me/+Gz2MLnT80cdhMmY0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
       "id": 17,
       "course_id": 9,
       "type": "telegram",
@@ -1228,26 +943,6 @@
       "note": "",
       "display_order": 1,
       "content_type": "videos"
-    },
-    {
-      "id": 117,
-      "course_id": 66,
-      "type": "telegram",
-      "url": "https://t.me/LinuxOnlin",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos,other"
-    },
-    {
-      "id": 41,
-      "course_id": 19,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1tySxrG2f7-hDz2QibLkOEpbeiR_7RIdw?usp=sharing",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos,exams"
     },
     {
       "id": 21,
@@ -1270,8 +965,118 @@
       "content_type": "td,cours,videos"
     },
     {
-      "id": 87,
-      "course_id": 39,
+      "id": 127,
+      "course_id": 74,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1m3T59XS1djeHPxaLnzbAijljD6pRcW76?usp=sharing",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,videos"
+    },
+    {
+      "id": 128,
+      "course_id": 77,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1KJlYV6aLqo0gOyYu1KiDj2T_BObpuAG1?usp=sharing",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 29,
+      "course_id": 14,
+      "type": "telegram",
+      "url": "https://t.me/+xm1e5uD2tNVmMzQ0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 163,
+      "course_id": 48,
+      "type": "telegram",
+      "url": "https://t.me/+c0QqSSODqa9iMWE0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "exams"
+    },
+    {
+      "id": 156,
+      "course_id": 20,
+      "type": "telegram",
+      "url": "https://t.me/+K_A-AeSGm69iYmU0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "exams"
+    },
+    {
+      "id": 27,
+      "course_id": 13,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1E_XjuTSd727TOI8QvgmyEJ37nPW5txk_?usp=drive_link",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 35,
+      "course_id": 16,
+      "type": "telegram",
+      "url": "https://t.me/+XGWZeSjvYjRkZjE0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "videos"
+    },
+    {
+      "id": 179,
+      "course_id": 53,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1iW4AeQlzNxQDgWjNDqsaog6ICdIWanjw",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "exams"
+    },
+    {
+      "id": 14,
+      "course_id": 8,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/11cVSs-WDe5owq4gg9pOlp1o3_zrW--7O?usp=sharing",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "videos"
+    },
+    {
+      "id": 39,
+      "course_id": 18,
+      "type": "telegram",
+      "url": "https://t.me/+TtFT9TPNk3c1Nzg0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "videos"
+    },
+    {
+      "id": 41,
+      "course_id": 19,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1tySxrG2f7-hDz2QibLkOEpbeiR_7RIdw?usp=sharing",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 66,
+      "course_id": 30,
       "type": "telegram",
       "url": "https://t.me/+vMVCtaPLqvY2MzVk",
       "label": "Link 1",
@@ -1280,14 +1085,24 @@
       "content_type": "videos,other"
     },
     {
-      "id": 113,
-      "course_id": 65,
+      "id": 60,
+      "course_id": 27,
       "type": "telegram",
-      "url": "https://t.me/+vMVCtaPLqvY2MzVk",
+      "url": "https://t.me/+2qTDnDXIVFw4YTE8",
       "label": "Link 1",
       "note": "",
       "display_order": 1,
-      "content_type": "videos,other"
+      "content_type": "exams"
+    },
+    {
+      "id": 5,
+      "course_id": 3,
+      "type": "telegram",
+      "url": "https://t.me/WEB1NFA040",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,videos,exams"
     },
     {
       "id": 46,
@@ -1300,38 +1115,18 @@
       "content_type": "td,cours,videos,exams"
     },
     {
-      "id": 73,
-      "course_id": 33,
+      "id": 180,
+      "course_id": 68,
       "type": "telegram",
-      "url": "https://t.me/UTC505Abbas",
+      "url": "https://t.me/+GRnda02DUUc2NzBk",
       "label": "Link 1",
       "note": "",
       "display_order": 1,
-      "content_type": "td,cours,videos,exams"
-    },
-    {
-      "id": 84,
-      "course_id": 38,
-      "type": "telegram",
-      "url": "https://t.me/+pijj3RPQ7fowODRk",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
+      "content_type": "exams"
     },
     {
       "id": 50,
       "course_id": 23,
-      "type": "telegram",
-      "url": "https://t.me/Outilemathematique",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos"
-    },
-    {
-      "id": 75,
-      "course_id": 34,
       "type": "telegram",
       "url": "https://t.me/Outilemathematique",
       "label": "Link 1",
@@ -1350,58 +1145,18 @@
       "content_type": "videos"
     },
     {
-      "id": 7,
-      "course_id": 4,
-      "type": "telegram",
-      "url": "https://t.me/+rj8HxGe_JwQ0OTE0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 77,
-      "course_id": 35,
-      "type": "telegram",
-      "url": "https://t.me/+Gz2MLnT80cdhMmY0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 5,
-      "course_id": 3,
-      "type": "telegram",
-      "url": "https://t.me/WEB1NFA040",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,videos,exams"
-    },
-    {
-      "id": 128,
-      "course_id": 77,
+      "id": 181,
+      "course_id": 78,
       "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1KJlYV6aLqo0gOyYu1KiDj2T_BObpuAG1?usp=sharing",
+      "url": "https://drive.google.com/file/d/1uNXNGBwl8l6cr-3Aa2WEx5zd6DHXKGpQ/view?usp=drivesdk",
       "label": "Link 1",
       "note": "",
       "display_order": 1,
-      "content_type": "td,cours,videos,exams"
+      "content_type": "exams"
     },
     {
-      "id": 82,
-      "course_id": 37,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/116ELsBUpQPdYA-IV32AsCAH9UKkbP_3_",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "videos"
-    },
-    {
-      "id": 111,
-      "course_id": 64,
+      "id": 64,
+      "course_id": 29,
       "type": "drive",
       "url": "https://drive.google.com/drive/folders/116ELsBUpQPdYA-IV32AsCAH9UKkbP_3_",
       "label": "Link 1",
@@ -1420,34 +1175,14 @@
       "content_type": "td,cours,exams"
     },
     {
-      "id": 1,
-      "course_id": 1,
+      "id": 70,
+      "course_id": 31,
       "type": "telegram",
-      "url": "https://t.me/nfa008",
+      "url": "https://t.me/+pijj3RPQ7fowODRk",
       "label": "Link 1",
       "note": "",
       "display_order": 1,
-      "content_type": "cours,videos,exams"
-    },
-    {
-      "id": 29,
-      "course_id": 14,
-      "type": "telegram",
-      "url": "https://t.me/+xm1e5uD2tNVmMzQ0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "td,cours,videos,exams"
-    },
-    {
-      "id": 12,
-      "course_id": 7,
-      "type": "telegram",
-      "url": "https://t.me/+xIEG0FsA6NNiZGI0",
-      "label": "Link 1",
-      "note": "",
-      "display_order": 1,
-      "content_type": "exams"
+      "content_type": "videos"
     },
     {
       "id": 57,
@@ -1460,14 +1195,194 @@
       "content_type": "videos,other"
     },
     {
-      "id": 83,
-      "course_id": 37,
+      "id": 166,
+      "course_id": 85,
+      "type": "telegram",
+      "url": "https://t.me/+ZGPnZnzZ9FdkNzQ0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "videos,other"
+    },
+    {
+      "id": 3,
+      "course_id": 2,
+      "type": "telegram",
+      "url": "https://t.me/NFA004",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "videos"
+    },
+    {
+      "id": 48,
+      "course_id": 22,
+      "type": "telegram",
+      "url": "https://t.me/+hXZTPglNE2IwMjRk",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,exams,other"
+    },
+    {
+      "id": 62,
+      "course_id": 28,
+      "type": "telegram",
+      "url": "https://t.me/+d_aXlXXXdeE2NGY0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,exams"
+    },
+    {
+      "id": 9,
+      "course_id": 5,
+      "type": "telegram",
+      "url": "https://t.me/+rNoctdF1JYBkMGVk",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "exams"
+    },
+    {
+      "id": 7,
+      "course_id": 4,
+      "type": "telegram",
+      "url": "https://t.me/+rj8HxGe_JwQ0OTE0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "videos"
+    },
+    {
+      "id": 10,
+      "course_id": 6,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1cVm1QPQQDR6WqOvEj8zn2Bc-jEfDeePC",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours"
+    },
+    {
+      "id": 1,
+      "course_id": 1,
+      "type": "telegram",
+      "url": "https://t.me/nfa008",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "cours,videos,exams"
+    },
+    {
+      "id": 12,
+      "course_id": 7,
+      "type": "telegram",
+      "url": "https://t.me/+xIEG0FsA6NNiZGI0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "exams"
+    },
+    {
+      "id": 33,
+      "course_id": 15,
+      "type": "telegram",
+      "url": "https://t.me/+KqulXozZNLQ3YmZk",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 1,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 58,
+      "course_id": 26,
+      "type": "telegram",
+      "url": "https://t.me/+eync0dgMHlQ5YmVk",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "exams"
+    },
+    {
+      "id": 65,
+      "course_id": 29,
       "type": "telegram",
       "url": "https://t.me/+0l3tWDmXw5RmODM0",
       "label": "Link 2",
       "note": "",
       "display_order": 2,
       "content_type": "exams"
+    },
+    {
+      "id": 71,
+      "course_id": 31,
+      "type": "telegram",
+      "url": "https://t.me/+wfsaJbxw-8RjODZk",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "exams"
+    },
+    {
+      "id": 49,
+      "course_id": 22,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1dpK968WeGJHCQOY32WOiNDQwjlxKrnW9?usp=classroom_web&authuser=0",
+      "label": "Link 2",
+      "note": "mail l jem3a",
+      "display_order": 2,
+      "content_type": "videos"
+    },
+    {
+      "id": 51,
+      "course_id": 23,
+      "type": "telegram",
+      "url": "https://t.me/+pdG05nNF2phlNTE8",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "td,cours,exams"
+    },
+    {
+      "id": 47,
+      "course_id": 21,
+      "type": "telegram",
+      "url": "https://t.me/+si1FEJ0P6JlhZjQ0",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "td,cours,exams"
+    },
+    {
+      "id": 19,
+      "course_id": 10,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/14IkvbjDC9JuCS-PDp85cxkB6amSsplmr?usp=sharing",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 25,
+      "course_id": 12,
+      "type": "telegram",
+      "url": "https://t.me/+UmGCoLMdUDNhMGY0",
+      "label": "Link 1",
+      "note": "",
+      "display_order": 2,
+      "content_type": "td,exams,other"
+    },
+    {
+      "id": 4,
+      "course_id": 2,
+      "type": "telegram",
+      "url": "https://t.me/+szBY688YDM0yN2U0",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "td,cours,exams"
     },
     {
       "id": 2,
@@ -1530,20 +1445,20 @@
       "content_type": "td,exams"
     },
     {
+      "id": 42,
+      "course_id": 19,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1Cd9kA0hDzA80AKrWpQti1lF9fBD0g05z",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 2,
+      "content_type": "videos"
+    },
+    {
       "id": 22,
       "course_id": 11,
       "type": "telegram",
       "url": "https://t.me/+QMztlyJgelQ4Yjc0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 25,
-      "course_id": 12,
-      "type": "telegram",
-      "url": "https://t.me/+UmGCoLMdUDNhMGY0",
       "label": "Link 2",
       "note": "",
       "display_order": 2,
@@ -1590,16 +1505,6 @@
       "content_type": "cours,exams"
     },
     {
-      "id": 19,
-      "course_id": 10,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/14IkvbjDC9JuCS-PDp85cxkB6amSsplmr?usp=sharing",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,cours,videos,exams"
-    },
-    {
       "id": 38,
       "course_id": 17,
       "type": "telegram",
@@ -1620,48 +1525,38 @@
       "content_type": "td,cours,exams"
     },
     {
-      "id": 42,
-      "course_id": 19,
+      "id": 63,
+      "course_id": 28,
       "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1Cd9kA0hDzA80AKrWpQti1lF9fBD0g05z",
+      "url": "https://drive.google.com/drive/folders/1ySeTgHo1lutNBNrS5QSUgWdo6ZzmO-2Z",
       "label": "Link 2",
-      "note": "",
+      "note": "mail l jem3a",
       "display_order": 2,
-      "content_type": "videos"
+      "content_type": "td,cours,videos,other"
     },
     {
-      "id": 74,
-      "course_id": 33,
+      "id": 67,
+      "course_id": 30,
       "type": "telegram",
-      "url": "https://t.me/+si1FEJ0P6JlhZjQ0",
+      "url": "https://t.me/+ma1UGCbhHR1kYjU0",
       "label": "Link 2",
       "note": "",
       "display_order": 2,
-      "content_type": "td,cours,exams"
+      "content_type": "exams"
     },
     {
-      "id": 76,
-      "course_id": 34,
+      "id": 61,
+      "course_id": 27,
       "type": "telegram",
-      "url": "https://t.me/+pdG05nNF2phlNTE8",
+      "url": "https://t.me/+CLBD6V1xyAxkY2E8",
       "label": "Link 2",
       "note": "",
       "display_order": 2,
-      "content_type": "td,cours,exams"
+      "content_type": "videos,exams,other"
     },
     {
       "id": 53,
       "course_id": 24,
-      "type": "telegram",
-      "url": "https://t.me/+nLCISc3u_J8xMzE0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,exams"
-    },
-    {
-      "id": 78,
-      "course_id": 35,
       "type": "telegram",
       "url": "https://t.me/+nLCISc3u_J8xMzE0",
       "label": "Link 2",
@@ -1680,301 +1575,71 @@
       "content_type": "other"
     },
     {
-      "id": 81,
-      "course_id": 36,
-      "type": "telegram",
-      "url": "https://t.me/+Z50vDndRPzc5MTc0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "other"
-    },
-    {
-      "id": 58,
-      "course_id": 26,
-      "type": "telegram",
-      "url": "https://t.me/+eync0dgMHlQ5YmVk",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 63,
-      "course_id": 28,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1ySeTgHo1lutNBNrS5QSUgWdo6ZzmO-2Z",
-      "label": "Link 2",
-      "note": "mail l jem3a",
-      "display_order": 2,
-      "content_type": "td,cours,videos,other"
-    },
-    {
-      "id": 65,
+      "id": 167,
       "course_id": 29,
       "type": "telegram",
-      "url": "https://t.me/+0l3tWDmXw5RmODM0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 71,
-      "course_id": 31,
-      "type": "telegram",
-      "url": "https://t.me/+wfsaJbxw-8RjODZk",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 49,
-      "course_id": 22,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1dpK968WeGJHCQOY32WOiNDQwjlxKrnW9?usp=classroom_web&authuser=0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "videos"
-    },
-    {
-      "id": 130,
-      "course_id": 82,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1dpK968WeGJHCQOY32WOiNDQwjlxKrnW9?usp=classroom_web&authuser=0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "videos"
-    },
-    {
-      "id": 101,
-      "course_id": 56,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1dpK968WeGJHCQOY32WOiNDQwjlxKrnW9?usp=classroom_web&authuser=0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "videos"
-    },
-    {
-      "id": 47,
-      "course_id": 21,
-      "type": "telegram",
-      "url": "https://t.me/+si1FEJ0P6JlhZjQ0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 103,
-      "course_id": 60,
-      "type": "telegram",
-      "url": "https://t.me/+si1FEJ0P6JlhZjQ0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 51,
-      "course_id": 23,
-      "type": "telegram",
-      "url": "https://t.me/+pdG05nNF2phlNTE8",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 110,
-      "course_id": 63,
-      "type": "telegram",
-      "url": "https://t.me/+Z50vDndRPzc5MTc0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "other"
-    },
-    {
-      "id": 105,
-      "course_id": 61,
-      "type": "telegram",
-      "url": "https://t.me/+pdG05nNF2phlNTE8",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 107,
-      "course_id": 62,
-      "type": "telegram",
-      "url": "https://t.me/+nLCISc3u_J8xMzE0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,exams"
-    },
-    {
-      "id": 92,
-      "course_id": 42,
-      "type": "telegram",
-      "url": "https://t.me/+eync0dgMHlQ5YmVk",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 118,
-      "course_id": 66,
-      "type": "telegram",
-      "url": "https://t.me/+eync0dgMHlQ5YmVk",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 61,
-      "course_id": 27,
-      "type": "telegram",
-      "url": "https://t.me/+CLBD6V1xyAxkY2E8",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "videos,exams,other"
-    },
-    {
-      "id": 95,
-      "course_id": 43,
-      "type": "telegram",
-      "url": "https://t.me/+CLBD6V1xyAxkY2E8",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "videos,exams,other"
-    },
-    {
-      "id": 121,
-      "course_id": 67,
-      "type": "telegram",
-      "url": "https://t.me/+CLBD6V1xyAxkY2E8",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "videos,exams,other"
-    },
-    {
-      "id": 97,
-      "course_id": 44,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1ySeTgHo1lutNBNrS5QSUgWdo6ZzmO-2Z",
-      "label": "Link 2",
-      "note": "mail l jem3a",
-      "display_order": 2,
-      "content_type": "td,cours,videos,other"
-    },
-    {
-      "id": 123,
-      "course_id": 69,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1ySeTgHo1lutNBNrS5QSUgWdo6ZzmO-2Z",
-      "label": "Link 2",
-      "note": "mail l jem3a",
-      "display_order": 2,
-      "content_type": "td,cours,videos,other"
-    },
-    {
-      "id": 4,
-      "course_id": 2,
-      "type": "telegram",
-      "url": "https://t.me/+szBY688YDM0yN2U0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 112,
-      "course_id": 64,
-      "type": "telegram",
-      "url": "https://t.me/+0l3tWDmXw5RmODM0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 67,
-      "course_id": 30,
-      "type": "telegram",
-      "url": "https://t.me/+ma1UGCbhHR1kYjU0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 88,
-      "course_id": 39,
-      "type": "telegram",
-      "url": "https://t.me/+ma1UGCbhHR1kYjU0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 114,
-      "course_id": 65,
-      "type": "telegram",
-      "url": "https://t.me/+ma1UGCbhHR1kYjU0",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 85,
-      "course_id": 38,
-      "type": "telegram",
-      "url": "https://t.me/+wfsaJbxw-8RjODZk",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 125,
-      "course_id": 73,
-      "type": "telegram",
-      "url": "https://t.me/+wfsaJbxw-8RjODZk",
-      "label": "Link 2",
-      "note": "",
-      "display_order": 2,
-      "content_type": "exams"
-    },
-    {
-      "id": 79,
-      "course_id": 35,
-      "type": "telegram",
-      "url": "https://t.me/+Rl9pqfXutr81NDFk",
+      "url": "https://t.me/+GMu1GbrmRCVjOGM0",
       "label": "Link 3",
       "note": "",
       "display_order": 3,
-      "content_type": "videos"
+      "content_type": "td,videos"
     },
     {
-      "id": 54,
-      "course_id": 24,
-      "type": "telegram",
-      "url": "https://t.me/+Rl9pqfXutr81NDFk",
+      "id": 16,
+      "course_id": 8,
+      "type": "classroom",
+      "url": "https://classroom.google.com/c/Nzg1NDA0MjkxODM4?cjc=7yah7noc",
       "label": "Link 3",
+      "note": "mail 3adi",
+      "display_order": 3,
+      "content_type": "td,cours,exams"
+    },
+    {
+      "id": 31,
+      "course_id": 14,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1f5_FA66OcQEvlh_4nmhtwqQhbDzNMepC",
+      "label": "Link 3",
+      "note": "",
+      "display_order": 3,
+      "content_type": "other"
+    },
+    {
+      "id": 23,
+      "course_id": 11,
+      "type": "classroom",
+      "url": "https://classroom.google.com/c/ODEzMjgwMDQ3MzE0?cjc=b6sfiwzh",
+      "label": "Link 3",
+      "note": "mail 3adi",
+      "display_order": 3,
+      "content_type": "td,cours,exams"
+    },
+    {
+      "id": 175,
+      "course_id": 23,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1wHAXOmU570jvZI6QmXXxjAlEtVcei_Oq",
+      "label": "Link 3",
+      "note": "",
+      "display_order": 3,
+      "content_type": "td,cours,videos,exams"
+    },
+    {
+      "id": 176,
+      "course_id": 16,
+      "type": "telegram",
+      "url": "https://t.me/+-SD4ybTIliQ3NjBk",
+      "label": "Link 3",
+      "note": "Revision",
+      "display_order": 3,
+      "content_type": "other"
+    },
+    {
+      "id": 26,
+      "course_id": 12,
+      "type": "telegram",
+      "url": "https://t.me/+BiKWyBi_VPA5NjI8",
+      "label": "Link 2",
       "note": "",
       "display_order": 3,
       "content_type": "videos"
@@ -1990,16 +1655,6 @@
       "content_type": "exams"
     },
     {
-      "id": 16,
-      "course_id": 8,
-      "type": "classroom",
-      "url": "https://classroom.google.com/c/Nzg1NDA0MjkxODM4?cjc=7yah7noc",
-      "label": "Link 3",
-      "note": "mail 3adi",
-      "display_order": 3,
-      "content_type": "td,cours,exams"
-    },
-    {
       "id": 43,
       "course_id": 19,
       "type": "telegram",
@@ -2010,10 +1665,10 @@
       "content_type": "videos,exams"
     },
     {
-      "id": 68,
-      "course_id": 30,
+      "id": 54,
+      "course_id": 24,
       "type": "telegram",
-      "url": "https://t.me/+jv9KDX_ae7FmMTE0",
+      "url": "https://t.me/+Rl9pqfXutr81NDFk",
       "label": "Link 3",
       "note": "",
       "display_order": 3,
@@ -2030,124 +1685,44 @@
       "content_type": "td,videos"
     },
     {
-      "id": 31,
-      "course_id": 14,
+      "id": 68,
+      "course_id": 30,
+      "type": "telegram",
+      "url": "https://t.me/+jv9KDX_ae7FmMTE0",
+      "label": "Link 3",
+      "note": "",
+      "display_order": 3,
+      "content_type": "videos"
+    },
+    {
+      "id": 174,
+      "course_id": 27,
       "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1f5_FA66OcQEvlh_4nmhtwqQhbDzNMepC",
+      "url": "https://drive.google.com/drive/folders/1k5IFixnrjq0EV1FZ-e_HycGcd06wfZN_?usp=sharing",
       "label": "Link 3",
       "note": "",
       "display_order": 3,
-      "content_type": "other"
+      "content_type": "td,cours,videos,exams,other"
     },
     {
-      "id": 26,
-      "course_id": 12,
-      "type": "telegram",
-      "url": "https://t.me/+BiKWyBi_VPA5NjI8",
-      "label": "Link 3",
+      "id": 177,
+      "course_id": 10,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/13_WKw2TB5QLrCDfu4yEEM1MceDziSSNd?usp=drive_link",
+      "label": "Link 1",
       "note": "",
-      "display_order": 3,
-      "content_type": "videos"
+      "display_order": 4,
+      "content_type": "td,cours,videos,exams"
     },
     {
-      "id": 115,
-      "course_id": 65,
+      "id": 178,
+      "course_id": 26,
       "type": "telegram",
-      "url": "https://t.me/+jv9KDX_ae7FmMTE0",
-      "label": "Link 3",
-      "note": "",
-      "display_order": 3,
-      "content_type": "videos"
-    },
-    {
-      "id": 89,
-      "course_id": 39,
-      "type": "telegram",
-      "url": "https://t.me/+jv9KDX_ae7FmMTE0",
-      "label": "Link 3",
-      "note": "",
-      "display_order": 3,
-      "content_type": "videos"
-    },
-    {
-      "id": 23,
-      "course_id": 11,
-      "type": "classroom",
-      "url": "https://classroom.google.com/c/ODEzMjgwMDQ3MzE0?cjc=b6sfiwzh",
-      "label": "Link 3",
-      "note": "mail 3adi",
-      "display_order": 3,
-      "content_type": "td,cours,exams"
-    },
-    {
-      "id": 119,
-      "course_id": 66,
-      "type": "telegram",
-      "url": "https://t.me/+svNJ1MvGzQZjODI0",
-      "label": "Link 3",
-      "note": "",
-      "display_order": 3,
-      "content_type": "td,videos"
-    },
-    {
-      "id": 93,
-      "course_id": 42,
-      "type": "telegram",
-      "url": "https://t.me/+svNJ1MvGzQZjODI0",
-      "label": "Link 3",
-      "note": "",
-      "display_order": 3,
-      "content_type": "td,videos"
-    },
-    {
-      "id": 108,
-      "course_id": 62,
-      "type": "telegram",
-      "url": "https://t.me/+Rl9pqfXutr81NDFk",
-      "label": "Link 3",
-      "note": "",
-      "display_order": 3,
-      "content_type": "videos"
-    },
-    {
-      "id": 44,
-      "course_id": 19,
-      "type": "telegram",
-      "url": "https://t.me/+SAnQt0BKu5FjMjc0",
+      "url": "https://t.me/+bW1NP05QYi41ZTc0",
       "label": "Link 4",
       "note": "",
       "display_order": 4,
       "content_type": "videos"
-    },
-    {
-      "id": 116,
-      "course_id": 65,
-      "type": "telegram",
-      "url": "https://t.me/+eKhO1GpX-5kxYTY8",
-      "label": "Link 4",
-      "note": "",
-      "display_order": 4,
-      "content_type": "videos,other"
-    },
-    {
-      "id": 90,
-      "course_id": 39,
-      "type": "telegram",
-      "url": "https://t.me/+eKhO1GpX-5kxYTY8",
-      "label": "Link 4",
-      "note": "",
-      "display_order": 4,
-      "content_type": "videos,other"
-    },
-    {
-      "id": 32,
-      "course_id": 14,
-      "type": "telegram",
-      "url": "https://t.me/+MvXj0fP6FmI5Nzc0",
-      "label": "Link 4",
-      "note": "",
-      "display_order": 4,
-      "content_type": "exams"
     },
     {
       "id": 69,
@@ -2160,6 +1735,36 @@
       "content_type": "videos,other"
     },
     {
+      "id": 44,
+      "course_id": 19,
+      "type": "telegram",
+      "url": "https://t.me/+SAnQt0BKu5FjMjc0",
+      "label": "Link 4",
+      "note": "",
+      "display_order": 4,
+      "content_type": "videos"
+    },
+    {
+      "id": 32,
+      "course_id": 14,
+      "type": "telegram",
+      "url": "https://t.me/+MvXj0fP6FmI5Nzc0",
+      "label": "Link 4",
+      "note": "",
+      "display_order": 4,
+      "content_type": "exams"
+    },
+    {
+      "id": 155,
+      "course_id": 8,
+      "type": "other",
+      "url": "https://github.com/henrykozhaya/NFA042-TDs",
+      "label": "Link 4",
+      "note": "Github",
+      "display_order": 4,
+      "content_type": "td,exams"
+    },
+    {
       "id": 45,
       "course_id": 19,
       "type": "telegram",
@@ -2168,9 +1773,49 @@
       "note": "",
       "display_order": 5,
       "content_type": "td,cours,exams"
+    },
+    {
+      "id": 157,
+      "course_id": 30,
+      "type": "telegram",
+      "url": "https://t.me/RSX101REVISION",
+      "label": "Link 5",
+      "note": "",
+      "display_order": 5,
+      "content_type": "videos,exams"
     }
   ],
   "extra_sections": [
+    {
+      "id": 11,
+      "title": "LU",
+      "icon": "💡",
+      "display_order": 0
+    },
+    {
+      "id": 13,
+      "title": "Useful WhatsApp Links",
+      "icon": "☎️",
+      "display_order": 0
+    },
+    {
+      "id": 10,
+      "title": "Mshakal Klshi",
+      "icon": "📁",
+      "display_order": 0
+    },
+    {
+      "id": 8,
+      "title": "LU Master",
+      "icon": "📚",
+      "display_order": 0
+    },
+    {
+      "id": 12,
+      "title": "Projects For All",
+      "icon": "📜",
+      "display_order": 0
+    },
     {
       "id": 1,
       "title": "Sessions (Tous modules)",
@@ -2179,43 +1824,167 @@
     },
     {
       "id": 2,
-      "title": "Préparation DELF B2",
+      "title": "DELF B2",
       "icon": "🇫🇷",
       "display_order": 2
     },
     {
       "id": 4,
-      "title": "CISCO 1 (Basic)",
+      "title": "CISCO",
       "icon": "🌐",
       "display_order": 4
-    },
-    {
-      "id": 5,
-      "title": "CISCO 2 & CISCO 3",
-      "icon": "🌐",
-      "display_order": 5
     }
   ],
   "extra_links": [
     {
-      "id": 6,
-      "section_id": 5,
+      "id": 33,
+      "section_id": 13,
+      "type": "other",
+      "url": "https://chat.whatsapp.com/DHjWQLYsaXyDBcRsO4w1vF?s=cl&p=a&iam=2",
+      "label": "CNAM: الرابطة الطلابية",
+      "note": "WhatsApp",
+      "display_order": 0,
+      "content_type": null
+    },
+    {
+      "id": 27,
+      "section_id": 12,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1g5t-_ERPuleRxBuI4IibPgK2yCa28s40?usp=sharing",
+      "label": "Drive",
+      "note": "",
+      "display_order": 0,
+      "content_type": "other"
+    },
+    {
+      "id": 28,
+      "section_id": 13,
+      "type": "other",
+      "url": "https://chat.whatsapp.com/JCfr9dOGoX6LwBfZAekXYN",
+      "label": "Cnam News 1",
+      "note": "WhatsApp",
+      "display_order": 0,
+      "content_type": null
+    },
+    {
+      "id": 29,
+      "section_id": 13,
+      "type": "other",
+      "url": "https://chat.whatsapp.com/G7Jo0g7E58g2J2xs7YJU4P",
+      "label": "cnam  طلاب ال",
+      "note": "WhatsApp",
+      "display_order": 0,
+      "content_type": null
+    },
+    {
+      "id": 30,
+      "section_id": 13,
+      "type": "other",
+      "url": "https://chat.whatsapp.com/Gdj0hjtiuN6HLm3dBVOZb3",
+      "label": "Informatique",
+      "note": "WhatsApp",
+      "display_order": 0,
+      "content_type": null
+    },
+    {
+      "id": 13,
+      "section_id": 8,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1Pcwm9qXY5HZ4RVDMjkGfCxpo3B5jEAe0",
+      "label": "Info Master M1",
+      "note": "",
+      "display_order": 0,
+      "content_type": "td,cours,exams,other"
+    },
+    {
+      "id": 17,
+      "section_id": 2,
+      "type": "telegram",
+      "url": "https://t.me/+2g5Ryeh6XqcxODZk",
+      "label": "Link 2",
+      "note": "",
+      "display_order": 0,
+      "content_type": "td,exams,other"
+    },
+    {
+      "id": 12,
+      "section_id": 8,
+      "type": "other",
+      "url": "https://github.com/HadiHz88/LU-M1S2",
+      "label": "LU M1 S2",
+      "note": "Github",
+      "display_order": 0,
+      "content_type": "td,cours,exams,other"
+    },
+    {
+      "id": 16,
+      "section_id": 8,
+      "type": "other",
+      "url": "https://github.com/HadiHz88/LU-M1S1",
+      "label": "LU M1 S1",
+      "note": "Github",
+      "display_order": 0,
+      "content_type": "td,cours,exams,other"
+    },
+    {
+      "id": 21,
+      "section_id": 8,
+      "type": "other",
+      "url": "https://github.com/HadiHz88/LU-M2-AIDE",
+      "label": "LU M2 S1",
+      "note": "Github",
+      "display_order": 0,
+      "content_type": "td,cours,exams,other"
+    },
+    {
+      "id": 24,
+      "section_id": 11,
+      "type": "other",
+      "url": "https://lunisc.org/en/",
+      "label": "LUNISC",
+      "note": "",
+      "display_order": 0,
+      "content_type": "td,cours,videos,exams,other"
+    },
+    {
+      "id": 25,
+      "section_id": 11,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1TbOHssod4bYYZwgdcdkEjnn7n6c5CTmk",
+      "label": "ULFG Branch 3",
+      "note": "",
+      "display_order": 0,
+      "content_type": "td,cours,exams,other"
+    },
+    {
+      "id": 26,
+      "section_id": 4,
       "type": "drive",
       "url": "https://drive.google.com/drive/folders/1maAs8JQsFF1FWuFExTSIhFKMYFBHiM65?usp=drive_link",
-      "label": "Link 1",
+      "label": "CISCO 2 & CISCO 3",
       "note": "",
-      "display_order": 1,
+      "display_order": 0,
       "content_type": "cours,videos"
     },
     {
-      "id": 5,
-      "section_id": 4,
-      "type": "drive",
-      "url": "https://drive.google.com/drive/folders/13wW1e2CocTe816KRFV9yh10abqc7OIpA?usp=drive_link",
+      "id": 20,
+      "section_id": 10,
+      "type": "telegram",
+      "url": "https://t.me/+gcbHJvl8EYAzOTA0",
       "label": "Link 1",
-      "note": "",
+      "note": "kl mawed awal 4 snin",
+      "display_order": 0,
+      "content_type": "td,cours,videos,exams,other"
+    },
+    {
+      "id": 1,
+      "section_id": 1,
+      "type": "drive",
+      "url": "https://drive.google.com/drive/folders/1PcrWZVI2I4YiopCavvyuF60QVeK3UdH3",
+      "label": "Nouveau",
+      "note": "jdid",
       "display_order": 1,
-      "content_type": "td,cours,videos"
+      "content_type": "exams"
     },
     {
       "id": 3,
@@ -2228,14 +1997,14 @@
       "content_type": "td,cours,videos,exams,other"
     },
     {
-      "id": 1,
-      "section_id": 1,
+      "id": 5,
+      "section_id": 4,
       "type": "drive",
-      "url": "https://drive.google.com/drive/folders/1PcrWZVI2I4YiopCavvyuF60QVeK3UdH3",
-      "label": "Nouveau",
-      "note": "jdid",
+      "url": "https://drive.google.com/drive/folders/13wW1e2CocTe816KRFV9yh10abqc7OIpA?usp=drive_link",
+      "label": "CISCO 1 (Basic)",
+      "note": "",
       "display_order": 1,
-      "content_type": "exams"
+      "content_type": "td,cours,videos"
     },
     {
       "id": 2,

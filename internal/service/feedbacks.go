@@ -27,7 +27,7 @@ func (s *FeedbackService) Create(ctx context.Context, feedback models.Feedback) 
 	}
 
 	switch feedback.Category {
-	case "ui/ux", "content", "functionality", "performance", "accessibility":
+	case "ui/ux", "content", "functionality", "performance", "accessibility", "other":
 	default:
 		return errs.ErrFeedbackInvalidCategory
 	}

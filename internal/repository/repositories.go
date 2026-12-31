@@ -20,6 +20,7 @@ type UserRepository interface {
 	GetByID(ctx context.Context, id int) (models.User, error)
 	GetByCredentials(ctx context.Context, u models.User) (models.User, error)
 	NameExists(ctx context.Context, firstName string, lastName string) (bool, error)
+	UpdatePreferences(ctx context.Context, userID int, lang string, theme string) (models.User, error)
 	AddFavorite(ctx context.Context, userID int, courseID int) error
 	RemoveFavorite(ctx context.Context, userID int, courseID int) error
 	ListStudents(ctx context.Context, params StudentListParams) ([]models.UserListItem, error)
