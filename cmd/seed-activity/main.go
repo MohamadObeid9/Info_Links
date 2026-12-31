@@ -270,71 +270,71 @@ func demoServices() []serviceSeed {
 		{
 			Title: "Java & Algo tutoring", OwnerName: "Karim Haddad", Category: "tutoring", Emoji: "📚",
 			Description: "L1–L2 Java, algo, and TD walkthroughs. WhatsApp for slots — Hamra / online.",
-			Phone: "+961 71 234 567", URL: "https://t.me/cnam_java_help",
-			Links: []map[string]string{{"label": "Telegram", "url": "https://t.me/cnam_java_help"}, {"label": "WhatsApp", "url": "https://wa.me/96171234567"}},
+			Phone:       "+961 71 234 567", URL: "https://t.me/cnam_java_help",
+			Links:  []map[string]string{{"label": "Telegram", "url": "https://t.me/cnam_java_help"}, {"label": "WhatsApp", "url": "https://wa.me/96171234567"}},
 			Status: "active", Trial: false, DaysLeft: 45, Order: 10,
 		},
 		{
 			Title: "Canva & poster design", OwnerName: "Maya Khoury", Category: "design", Emoji: "🎨",
 			Description: "Club posters, CV polish, and pitch decks. Student prices, 48h turnaround.",
-			Phone: "+961 76 111 222", URL: "https://instagram.com/maya.designs.lb",
-			Links: []map[string]string{{"label": "Instagram", "url": "https://instagram.com/maya.designs.lb"}},
+			Phone:       "+961 76 111 222", URL: "https://instagram.com/maya.designs.lb",
+			Links:  []map[string]string{{"label": "Instagram", "url": "https://instagram.com/maya.designs.lb"}},
 			Status: "active", Trial: false, DaysLeft: 60, Order: 20,
 		},
 		{
 			Title: "Manoushe night runs", OwnerName: "Elie Saad", Category: "food", Emoji: "🥙",
 			Description: "Batch orders from the corner bakery during late study sessions. Cash on delivery around campus.",
-			Phone: "+961 03 555 818", URL: "https://t.me/manoushe_runs",
-			Links: []map[string]string{{"label": "Order on Telegram", "url": "https://t.me/manoushe_runs"}},
+			Phone:       "+961 03 555 818", URL: "https://t.me/manoushe_runs",
+			Links:  []map[string]string{{"label": "Order on Telegram", "url": "https://t.me/manoushe_runs"}},
 			Status: "active", Trial: false, DaysLeft: 30, Order: 30,
 		},
 		{
 			Title: "Print & bind near CNAM", OwnerName: "Nadine Farah", Category: "print", Emoji: "🖨️",
 			Description: "TD packs, rapports, and plastic covers. Same-day if you send before 4pm.",
-			Phone: "+961 01 234 890", URL: "https://wa.me/96101234890",
-			Links: []map[string]string{{"label": "WhatsApp", "url": "https://wa.me/96101234890"}},
+			Phone:       "+961 01 234 890", URL: "https://wa.me/96101234890",
+			Links:  []map[string]string{{"label": "WhatsApp", "url": "https://wa.me/96101234890"}},
 			Status: "active", Trial: false, DaysLeft: 90, Order: 40,
 		},
 		{
 			Title: "English oral coaching", OwnerName: "Sara Mansour", Category: "tutoring", Emoji: "🗣️",
 			Description: "Presentation practice and oral exam drills for L2/L3. Soft correction, not grammar hell.",
-			Phone: "+961 78 900 112", URL: "https://t.me/sara_english_cnam",
-			Links: []map[string]string{{"label": "Telegram", "url": "https://t.me/sara_english_cnam"}},
+			Phone:       "+961 78 900 112", URL: "https://t.me/sara_english_cnam",
+			Links:  []map[string]string{{"label": "Telegram", "url": "https://t.me/sara_english_cnam"}},
 			Status: "trial", Trial: true, DaysLeft: 12, Order: 50,
 		},
 		{
 			Title: "Second-hand textbooks", OwnerName: "Rami Obeid", Category: "books", Emoji: "📖",
 			Description: "GLG / NFA books and old exam packs. Meet at the stairs after class.",
-			Phone: "+961 70 444 221", URL: "https://t.me/cnam_books_swap",
-			Links: []map[string]string{{"label": "Browse Telegram", "url": "https://t.me/cnam_books_swap"}},
+			Phone:       "+961 70 444 221", URL: "https://t.me/cnam_books_swap",
+			Links:  []map[string]string{{"label": "Browse Telegram", "url": "https://t.me/cnam_books_swap"}},
 			Status: "active", Trial: false, DaysLeft: 50, Order: 60,
 		},
 		{
 			Title: "Laptop repair & SSD upgrades", OwnerName: "Hassan Nassar", Category: "tech", Emoji: "💻",
 			Description: "Thermal paste, RAM, Ubuntu dual-boot. Honest quotes — I study here too.",
-			Phone: "+961 81 333 909", URL: "https://wa.me/96181333909",
-			Links: []map[string]string{{"label": "WhatsApp", "url": "https://wa.me/96181333909"}},
+			Phone:       "+961 81 333 909", URL: "https://wa.me/96181333909",
+			Links:  []map[string]string{{"label": "WhatsApp", "url": "https://wa.me/96181333909"}},
 			Status: "active", Trial: false, DaysLeft: 40, Order: 70,
 		},
 		{
 			Title: "Photography for clubs", OwnerName: "Lynn Aoun", Category: "media", Emoji: "📷",
 			Description: "Event coverage and headshots for student clubs. Lightroom edits included.",
-			Phone: "+961 79 212 343", URL: "https://instagram.com/lynn.shoots.lb",
-			Links: []map[string]string{{"label": "Portfolio", "url": "https://instagram.com/lynn.shoots.lb"}},
+			Phone:       "+961 79 212 343", URL: "https://instagram.com/lynn.shoots.lb",
+			Links:  []map[string]string{{"label": "Portfolio", "url": "https://instagram.com/lynn.shoots.lb"}},
 			Status: "trial", Trial: true, DaysLeft: 8, Order: 80,
 		},
 		{
 			Title: "Resume & LinkedIn clinic", OwnerName: "Georges Melki", Category: "career", Emoji: "🧾",
 			Description: "30-min review for internships in Beirut tech. Bring your draft PDF.",
-			Phone: "+961 71 777 040", URL: "https://t.me/georges_cv_clinic",
-			Links: []map[string]string{{"label": "Book a slot", "url": "https://t.me/georges_cv_clinic"}},
+			Phone:       "+961 71 777 040", URL: "https://t.me/georges_cv_clinic",
+			Links:  []map[string]string{{"label": "Book a slot", "url": "https://t.me/georges_cv_clinic"}},
 			Status: "active", Trial: false, DaysLeft: 35, Order: 90,
 		},
 		{
 			Title: "Frozen — old note shop", OwnerName: "Old Notes LB", Category: "books", Emoji: "🧊",
 			Description: "Was selling scanned notes; paused until next semester.",
-			Phone: "", URL: "https://t.me/old_notes_paused",
-			Links: []map[string]string{},
+			Phone:       "", URL: "https://t.me/old_notes_paused",
+			Links:  []map[string]string{},
 			Status: "frozen", Trial: false, DaysLeft: -5, Order: 100,
 		},
 	}
@@ -460,7 +460,7 @@ func loadCourses(ctx context.Context, db *sql.DB) ([]courseRef, error) {
 	if err != nil {
 		return nil, fmt.Errorf("load courses: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []courseRef
 	for rows.Next() {
 		var c courseRef
@@ -485,7 +485,7 @@ func loadLinks(ctx context.Context, db *sql.DB) ([]linkRef, error) {
 	if err != nil {
 		return nil, fmt.Errorf("load links: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []linkRef
 	for rows.Next() {
 		var l linkRef
@@ -502,7 +502,7 @@ func loadExtraLinks(ctx context.Context, db *sql.DB) ([]extraRef, error) {
 	if err != nil {
 		return nil, fmt.Errorf("load extra_links: %w", err)
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []extraRef
 	for rows.Next() {
 		var e extraRef
