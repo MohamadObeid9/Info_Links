@@ -315,9 +315,7 @@
   padding-top: 1.25rem;
 }
 
-.semester + .semester,
-.semester + .inline-service,
-.inline-service + .semester {
+.semester + .semester {
   margin-top: 1rem;
 }
 
@@ -587,20 +585,6 @@
   margin-top: 0.9rem;
 }
 
-.inline-service {
-  margin-inline-start: calc(var(--margin-col) + 1.5rem);
-  max-width: 34rem;
-  padding: 0.5rem 0;
-}
-
-.inline-service-label {
-  font-family: var(--hand);
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--pen);
-  margin-bottom: 0.4rem;
-}
-
 .also {
   margin-top: 3rem;
 }
@@ -735,8 +719,7 @@
     padding-inline-start: 0;
   }
 
-  .year-title,
-  .inline-service {
+  .year-title {
     margin-inline-start: 0;
   }
 

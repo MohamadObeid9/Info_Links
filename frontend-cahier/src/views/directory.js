@@ -3,7 +3,7 @@ import { t, tn } from "../core/i18n.js";
 import { state, isRegistered } from "../core/state.js";
 import { matches, score } from "../core/search.js";
 import { href } from "../core/router.js";
-import { courseEntry, linkLine, serviceCard, backLink, coverBand, etiquette, programCover, coursesIn, SECTION_COVERS } from "./parts.js";
+import { courseEntry, linkLine, backLink, coverBand, etiquette, programCover, coursesIn, SECTION_COVERS } from "./parts.js";
 
 const heading = (level, cls, id, content) =>
   level === 2
@@ -61,21 +61,6 @@ function semesterBlock({ semester, courses }, query, level = 4) {
   </section>`;
 }
 
-function withServices(blocks) {
-  const services = state.services;
-  if (state.mobile || !services.length) return blocks;
-  const out = [];
-  blocks.forEach((b, i) => {
-    out.push(b);
-    if ((i + 1) % 3 === 0) {
-      const s = services[Math.floor(i / 3) % services.length];
-      out.push(html`<aside class="inline-service" aria-label="${t("tab.community")}">
-        <p class="inline-service-label">${t("community.inline")}</p>${serviceCard(s, { context: "inline", level: 0 })}</aside>`);
-    }
-  });
-  return out;
-}
-
 function tree(programs, query) {
   const visible = visibleTree(programs, { yearId: state.yearId, semesterId: state.semesterId, query });
   if (!visible.length) return null;
@@ -98,7 +83,7 @@ function tree(programs, query) {
     );
   }
   if (single) blocks = blocks.flat();
-  return html`<div class="sheet is-split">${withServices(blocks)}</div>`;
+  return html`<div class="sheet is-split">${blocks}</div>`;
 }
 
 function extraMatches(query) {

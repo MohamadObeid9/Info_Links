@@ -1,7 +1,7 @@
 import { html } from "../core/html.js";
 import { t, tn } from "../core/i18n.js";
 import { navigate } from "../core/router.js";
-import { etiquette, coverBand, SECTION_COVERS, programCover, coursesIn } from "./parts.js";
+import { etiquette, coverBand, SECTION_COVERS, coursesIn } from "./parts.js";
 import { ApiError } from "../core/api.js";
 import { openModal, closeModal } from "../ui/modal.js";
 import { toast } from "../ui/toast.js";
@@ -51,6 +51,9 @@ export const adminDash = {
 
 let ui = { softReload: async () => {}, paint: () => {}, catalog: () => null };
 let pendingConfirm = null;
+const studentDirectory = new Map();
+let directoryLoaded = false;
+let directoryInflight = null;
 
 export function bindAdminUi(fns) {
   ui = { ...ui, ...fns };
@@ -200,6 +203,45 @@ function nextDisplayOrder(courseId) {
   return max + 1;
 }
 
+function studentHandle(user) {
+  if (!user) return "";
+  return user.handle || `${user.first_name || ""}_${user.last_name || ""}_${user.number ?? ""}`.replace(/^_|_$/g, "");
+}
+
+async function loadStudentDirectory() {
+  if (directoryLoaded) return studentDirectory;
+  if (directoryInflight) return directoryInflight;
+  directoryInflight = (async () => {
+    try {
+      for (let page = 0; page < 20; page++) {
+        const rows = asList(await adminRequest(`/api/admin/users?limit=100&offset=${page * 100}`), ["users"]);
+        for (const user of rows) {
+          if (user?.id != null) studentDirectory.set(Number(user.id), studentHandle(user));
+        }
+        if (rows.length < 100) break;
+      }
+      directoryLoaded = true;
+    } catch {
+      /* inbox still works with the numeric id */
+    } finally {
+      directoryInflight = null;
+    }
+    return studentDirectory;
+  })();
+  return directoryInflight;
+}
+
+function senderLine(userId) {
+  if (userId == null || userId === "") return html`<p class="admin-muted">${t("admin.sender.none")}</p>`;
+  const handle = studentDirectory.get(Number(userId));
+  return html`<p class="admin-muted">${t("admin.sender", { handle: handle || `#${userId}` })}</p>`;
+}
+
+function searchBar(placeholderKey) {
+  return html`<label class="admin-search"><span class="sr-only">${t(placeholderKey)}</span>
+    <input type="search" name="admin-search" data-draft="admin-search" value="${adminDash.search}" placeholder="${t(placeholderKey)}" /></label>`;
+}
+
 function matchContributionCourseId(name) {
   const q = String(name || "").trim().toLowerCase();
   if (!q) return null;
@@ -233,9 +275,12 @@ export async function loadAdminTab() {
     } else {
       const limit = PAGE_SIZE + 1;
       const offset = adminDash.offset;
+      const q = adminDash.search.trim();
       let path = `/api/admin/${tab}?limit=${limit}&offset=${offset}`;
       if (tab === "students") path = `/api/admin/users?limit=${limit}&offset=${offset}`;
       if (tab === "services") path = `/api/admin/services?limit=${limit}&offset=${offset}`;
+      if (q) path += `&q=${encodeURIComponent(q)}`;
+      if (tab === "feedback" || tab === "reports" || tab === "contributions") await loadStudentDirectory();
       const data = await adminRequest(path);
       const keys =
         tab === "students"
@@ -350,10 +395,9 @@ function coursesPanel() {
   if (!programs.length) return html`<p class="no-links">${t("admin.empty")}</p>`;
   return html`${toolbar(html`
       <button type="button" class="btn btn-primary btn-small" data-action="admin-add-course">${t("admin.action.addCourse")}</button>
-      <label class="admin-search"><span class="sr-only">${t("admin.search")}</span>
-        <input type="search" name="admin-search" data-draft="admin-search" value="${adminDash.search}" placeholder="${t("admin.search")}" /></label>
+      ${searchBar("admin.search")}
     `)}
-    <div class="sheet">
+    <div class="sheet is-split">
       ${programs.map((p) => {
         const years = (p.years || [])
           .map((y) => {
@@ -397,11 +441,12 @@ function coursesPanel() {
           })
           .filter(Boolean);
         if (!years.length && q) return null;
-        return html`<section class="semester" aria-labelledby="adm-p-${p.id}">
-          <div class="margin" aria-hidden="true"><span class="numeral is-icon" style="color: var(${programCover(p)})">■</span></div>
-          <div class="semester-body">
-            <h2 class="semester-title" id="adm-p-${p.id}">${p.name}
+        return html`<section class="semester admin-program" aria-labelledby="adm-p-${p.id}">
+          <div class="margin">
+            <h2 class="semester-title admin-program-title" id="adm-p-${p.id}">${p.name}
               <span class="count">${tn("count.years", p.years.length)} · ${tn("count.courses", coursesIn(p))}</span></h2>
+          </div>
+          <div class="semester-body">
             ${years}
           </div>
         </section>`;
@@ -410,11 +455,16 @@ function coursesPanel() {
 }
 
 function extraPanel() {
-  const sections = catalog().extraSections || [];
-  return html`${toolbar(html`<button type="button" class="btn btn-primary btn-small" data-action="admin-add-section">${t("admin.action.addSection")}</button>`)}
+  const q = adminDash.search.trim().toLowerCase();
+  const sections = (catalog().extraSections || []).filter((section) => {
+    if (!q) return true;
+    if ((section.title || "").toLowerCase().includes(q)) return true;
+    return (section.links || []).some((l) => (l.label || "").toLowerCase().includes(q) || (l.url || "").toLowerCase().includes(q));
+  });
+  return html`${toolbar(html`<button type="button" class="btn btn-primary btn-small" data-action="admin-add-section">${t("admin.action.addSection")}</button>${searchBar("admin.search.extra")}`)}
     ${!sections.length
       ? html`<p class="no-links">${t("admin.empty")}</p>`
-      : html`<div class="sheet">
+      : html`<div class="sheet is-split">
           ${sections.map(
             (section, i) => html`<section class="semester" aria-labelledby="adm-ex-${section.id}">
               <div class="margin" aria-hidden="true"><span class="numeral">${i + 1}</span></div>
@@ -451,7 +501,7 @@ function queueSheet(rows, renderBody) {
   if (adminDash.loading) return html`<p class="no-links">${t("loading")}</p>`;
   if (adminDash.error) return html`<p class="form-error" role="alert">${adminDash.error}</p>`;
   if (!rows.length) return html`<p class="no-links">${t("admin.empty")}</p>`;
-  return html`<div class="sheet">
+  return html`<div class="sheet is-split">
     ${rows.map(
       (row, i) => html`<section class="semester" aria-labelledby="adm-q-${row.id || i}">
         <div class="margin" aria-hidden="true"><span class="numeral">${adminDash.offset + i + 1}</span></div>
@@ -550,15 +600,16 @@ function panelBody() {
   if (tab === "extra") return extraPanel();
   if (tab === "analytics") return analyticsPanel();
   if (tab === "students") {
-    return queueSheet(adminDash.rows, (u) => html`
+    return html`${toolbar(searchBar("admin.search.students"))}
+      ${queueSheet(adminDash.rows, (u) => html`
       <h2 class="semester-title">${u.handle || `${u.first_name || ""} ${u.last_name || ""}`.trim() || `#${u.id}`}</h2>
       <p class="about-note">${u.number != null ? t("admin.student.number", { n: u.number }) : ""} · ${t("admin.student.visits", { n: u.visit_count || 0 })} · ${t("admin.student.clicks", { n: u.click_count || 0 })}</p>
       <div class="admin-row-actions">
         <button type="button" class="btn btn-small btn-danger" data-action="admin-delete-student" data-id="${u.id}">${t("action.delete")}</button>
-      </div>`);
+      </div>`)}`;
   }
   if (tab === "services") {
-    return html`${toolbar(html`<button type="button" class="btn btn-primary btn-small" data-action="admin-add-service">${t("admin.action.addService")}</button>`)}
+    return html`${toolbar(html`<button type="button" class="btn btn-primary btn-small" data-action="admin-add-service">${t("admin.action.addService")}</button>${searchBar("admin.search.services")}`)}
       ${queueSheet(adminDash.rows, (s) => html`
         <h2 class="semester-title">${s.emoji || "🤝"} ${s.title || s.name || `#${s.id}`} ${statusLine(s)}</h2>
         <p>${s.description || s.category || ""}</p>
@@ -566,25 +617,31 @@ function panelBody() {
         ${serviceActions(s)}`)}`;
   }
   if (tab === "reports") {
-    return queueSheet(adminDash.rows, (r) => html`
+    return html`${toolbar(searchBar("admin.search.reports"))}
+      ${queueSheet(adminDash.rows, (r) => html`
       <h2 class="semester-title">${pick(r, ["course_name", "category"]) || `#${r.id}`} ${statusLine(r)}</h2>
+      ${senderLine(r.user_id)}
       <p>${pick(r, ["description", "message", "note"])}</p>
       <p class="admin-muted">${pick(r, ["link_url", "url"])}</p>
-      ${reportActions(r)}`);
+      ${reportActions(r)}`)}`;
   }
   if (tab === "contributions") {
-    return queueSheet(adminDash.rows, (c) => html`
+    return html`${toolbar(searchBar("admin.search.contributions"))}
+      ${queueSheet(adminDash.rows, (c) => html`
       <h2 class="semester-title">${pick(c, ["course_name"]) || `#${c.id}`} ${statusLine(c)}</h2>
+      ${senderLine(c.user_id)}
       <p><a class="admin-url" href="${c.link_url}" target="_blank" rel="noopener noreferrer">${shortUrl(c.link_url)}</a></p>
       <p class="admin-muted">${pick(c, ["note", "message"])}</p>
-      ${contribActions(c)}`);
+      ${contribActions(c)}`)}`;
   }
   if (tab === "feedback") {
-    return queueSheet(adminDash.rows, (f) => html`
+    return html`${toolbar(searchBar("admin.search.feedback"))}
+      ${queueSheet(adminDash.rows, (f) => html`
       <h2 class="semester-title">${pick(f, ["category"]) || `#${f.id}`} ${statusLine(f)}
         <span class="count">${f.rating ? `${f.rating}/5` : ""}</span></h2>
+      ${senderLine(f.user_id)}
       <p>${pick(f, ["message"]) || t("admin.noMessage")}</p>
-      ${feedbackActions(f)}`);
+      ${feedbackActions(f)}`)}`;
   }
   return html`<p class="no-links">${t("admin.empty")}</p>`;
 }

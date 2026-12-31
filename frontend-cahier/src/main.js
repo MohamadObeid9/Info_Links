@@ -270,6 +270,7 @@ const actions = {
   },
   reload: () => loadAll(),
   "admin-tab": (el) => {
+    clearTimeout(adminSearchTimer);
     setAdminTab(el.dataset.tab);
     loadAdminTab().then(() => set({}));
   },
@@ -312,7 +313,27 @@ document.addEventListener("input", (e) => {
   if (d === "admin-search") {
     adminDash.search = e.target.value;
     clearTimeout(adminSearchTimer);
-    adminSearchTimer = setTimeout(() => set({}), 120);
+    const local = adminDash.tab === "courses" || adminDash.tab === "extra";
+    const start = e.target.selectionStart;
+    const end = e.target.selectionEnd;
+    adminSearchTimer = setTimeout(() => {
+      const restore = () => {
+        const box = document.querySelector('input[name="admin-search"]');
+        if (!box) return;
+        box.focus({ preventScroll: true });
+        if (start != null && end != null) box.setSelectionRange(start, end);
+      };
+      if (local) {
+        set({});
+        requestAnimationFrame(restore);
+        return;
+      }
+      adminDash.offset = 0;
+      loadAdminTab().then(() => {
+        set({});
+        requestAnimationFrame(restore);
+      });
+    }, 180);
   }
 });
 

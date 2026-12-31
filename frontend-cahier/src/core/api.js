@@ -38,15 +38,15 @@ export function studentToken() {
   return token;
 }
 
-async function getJSON(url) {
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+async function getJSON(url, { cache } = {}) {
+  const res = await fetch(url, { headers: { Accept: "application/json" }, cache });
   const type = res.headers.get("content-type") || "";
   if (!res.ok || !type.includes("json")) throw new ApiError(res.status, `GET ${url} failed`);
   return res.json();
 }
 
 export function loadContent() {
-  return getJSON("/api/content");
+  return getJSON("/api/content", { cache: "no-store" });
 }
 
 export async function loadCollection(name, embedded) {
