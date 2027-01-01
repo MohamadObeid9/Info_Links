@@ -1,12 +1,19 @@
 import { html } from "../core/html.js";
 import { t } from "../core/i18n.js";
-import { isRegistered } from "../core/state.js";
-import { authenticate, validateIdentity, hasAccountOnDevice } from "../core/session.js";
+import { isRegistered, state } from "../core/state.js";
+import { authenticate, bootstrap, validateIdentity, hasAccountOnDevice } from "../core/session.js";
 import { openModal, closeModal } from "./modal.js";
 import { toast } from "./toast.js";
 import { copyText } from "./links.js";
 
 export function requireStudent(reason, then) {
+  if (!state.sessionReady) {
+    bootstrap().then(() => {
+      if (isRegistered()) then?.();
+      else openAuth({ reason, then });
+    });
+    return false;
+  }
   if (isRegistered()) {
     then?.();
     return true;

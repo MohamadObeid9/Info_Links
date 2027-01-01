@@ -12,12 +12,15 @@ export class ApiError extends Error {
 export const STUDENT_TOKEN_KEY = "infolinks_student_token";
 
 function tokenUsable(token) {
-  if (!token) return false;
+  if (!token || token.split(".").length !== 3) return false;
   try {
-    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    const raw = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(raw + "=".repeat((4 - (raw.length % 4)) % 4)));
     return !payload.exp || payload.exp * 1000 > Date.now();
   } catch {
-    return false;
+    // A token the page cannot read may still be valid for the API. Keep it and
+    // let GET /api/users/me accept or reject it, instead of signing the student out.
+    return true;
   }
 }
 

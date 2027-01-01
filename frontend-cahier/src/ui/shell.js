@@ -80,7 +80,9 @@ export function renderMasthead() {
           )}
         </div>
       </details>
-      ${isRegistered()
+      ${!state.sessionReady
+        ? ""
+        : isRegistered()
         ? html`<details class="account">
             <summary class="btn btn-small"><span class="avatar" aria-hidden="true">${(state.user.first_name || "?")[0]}</span><span class="account-name">${state.user.handle || state.user.first_name}</span></summary>
             <div class="menu">
