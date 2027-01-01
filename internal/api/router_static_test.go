@@ -175,6 +175,7 @@ func TestStaticHandler_cahierServesStudentAndAdminPages(t *testing.T) {
 		body string
 	}{
 		{path: "/", code: http.StatusOK, body: "cahier app"},
+		{path: "/index.html", code: http.StatusOK, body: "cahier app"},
 		{path: "/tips", code: http.StatusOK, body: "cahier app"},
 		{path: "/checklists", code: http.StatusOK, body: "cahier app"},
 		{path: "/report-submit", code: http.StatusOK, body: "cahier app"},
@@ -208,6 +209,14 @@ func TestStaticHandler_cahierServesStudentAndAdminPages(t *testing.T) {
 			}
 			if tt.body != "" && !strings.Contains(rr.Body.String(), tt.body) {
 				t.Fatalf("body: got %q want it to contain %q", rr.Body.String(), tt.body)
+			}
+			if tt.path == "/index.html" && rr.Header().Get("Location") != "" {
+				t.Fatalf("index.html redirected to %q", rr.Header().Get("Location"))
+			}
+			if tt.path == "/sw.js" {
+				if cc := rr.Header().Get("Cache-Control"); cc != cacheControlHTML {
+					t.Fatalf("sw.js Cache-Control: got %q want %q", cc, cacheControlHTML)
+				}
 			}
 		})
 	}

@@ -27,6 +27,7 @@ export const state = {
 
   user: null,
   favorites: new Set(),
+  sessionReady: false,
 
   mobile: false,
 };

@@ -172,6 +172,7 @@ bindAdminUi({
 
 async function loadAll() {
   set({ loading: true, loadError: "" });
+  const session = bootstrap();
   try {
     const content = await loadContent();
     const catalog = buildCatalog(content);
@@ -180,7 +181,7 @@ async function loadAll() {
       loadCollection("companies"),
       loadCollection("checklists"),
     ]);
-    await bootstrap();
+    await session;
     startAnalytics();
     markEnter("first");
     set({
@@ -193,6 +194,7 @@ async function loadAll() {
     });
     if (state.view === "report") prefillReport(new URL(location.href).searchParams);
   } catch {
+    await session.catch(() => {});
     set({ loading: false, loadError: "load" });
   }
 }
@@ -207,7 +209,11 @@ const actions = {
     }
     chooseTheme(el.dataset.value);
   },
-  "sign-in": (el) => openAuth({ reason: el.dataset.reason || "", mode: "login" }),
+  "sign-in": async (el) => {
+    await bootstrap();
+    if (isRegistered()) return;
+    openAuth({ reason: el.dataset.reason || "", mode: "login" });
+  },
   "sign-out": async () => {
     await signOut();
     toast(t("auth.signedOut"));
@@ -493,6 +499,7 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
 
 renderMastheadOnce();
 startRouter(onRoute);
+bootstrap();
 loadAll();
 
 export { parse, href, readTicks };

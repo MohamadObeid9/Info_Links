@@ -67,6 +67,8 @@ async function runBootstrap() {
       return;
     }
     if (!state.user) applyUser(null);
+  } finally {
+    set({ sessionReady: true });
   }
 }
 

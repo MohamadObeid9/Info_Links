@@ -182,12 +182,30 @@ const (
 // Vite (and similar) content hashes: index-CQUV9458.js, inter-latin-400-normal-BYj_oED-.woff2
 var hashedStaticName = regexp.MustCompile(`(?i)-[A-Za-z0-9_-]{8}\.[a-z0-9]+$`)
 
+func serveIndexHTML(w http.ResponseWriter, r *http.Request, path string) {
+	f, err := os.Open(path)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	defer func() { _ = f.Close() }()
+	info, err := f.Stat()
+	if err != nil {
+		http.Error(w, "internal server error", http.StatusInternalServerError)
+		return
+	}
+	http.ServeContent(w, r, "index.html", info.ModTime(), f)
+}
+
 func staticCacheControl(urlPath string, servingHTML bool) string {
 	if servingHTML {
 		return cacheControlHTML
 	}
 	if hashedStaticName.MatchString(filepath.Base(urlPath)) {
 		return cacheControlHashed
+	}
+	if filepath.Base(urlPath) == "sw.js" {
+		return cacheControlHTML
 	}
 	return cacheControlStatic
 }
@@ -233,6 +251,12 @@ func newStaticFileHandler(staticDir string, studentDir ...string) http.Handler {
 				}
 				servingHTML := strings.EqualFold(filepath.Base(path), "index.html")
 				w.Header().Set("Cache-Control", staticCacheControl(r.URL.Path, servingHTML))
+				// net/http redirects any URL ending in /index.html to ./ .
+				// The service worker precaches that URL, so serve the bytes here.
+				if servingHTML {
+					serveIndexHTML(w, r, path)
+					return
+				}
 				servers[i].ServeHTTP(w, r)
 				return
 			}
